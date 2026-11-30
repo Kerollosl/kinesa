@@ -7,7 +7,7 @@ import {
   churchSeason,
   nextFeast,
   dayKey,
-} from "../src/calendar.ts";
+} from "../src/calendar.js";
 
 const d = (y, m, day) => new Date(y, m - 1, day);
 const ymd = (date) => dayKey(date);
