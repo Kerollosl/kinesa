@@ -1160,6 +1160,10 @@ svg {
   color: var(--cat-ink);
   animation: fade 0.25s ease;
 }
+/* The weld ring vanishes on the weld and rust dyes; the dye's own ink always reads on it. */
+.qv :focus-visible {
+  outline-color: var(--cat-ink);
+}
 .qv-top {
   position: relative;
   display: flex;
@@ -1545,6 +1549,9 @@ svg {
 .sheet:focus {
   outline: none;
 }
+.sheet :focus-visible {
+  outline-color: var(--dye-purple-500);
+}
 .sheet-head {
   display: flex;
   align-items: center;
@@ -1901,6 +1908,10 @@ svg {
   color: var(--ink-900);
   box-shadow: 0 4px 0 rgba(20, 8, 26, 0.45);
   animation: rise 0.3s var(--ease-out) backwards;
+}
+/* The weld ring vanishes on cream; the remove button's ring takes the purple ink. */
+.lobby-row :focus-visible {
+  outline-color: var(--dye-purple-500);
 }
 .lobby-row:focus-within {
   box-shadow:

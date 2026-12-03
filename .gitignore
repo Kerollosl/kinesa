@@ -7,3 +7,5 @@ playwright-report/
 !.env.example
 *.log
 .impeccable/review/
+DESIGN.md
+PRODUCT.md

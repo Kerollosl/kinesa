@@ -236,6 +236,9 @@ export default function Mascot({
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
+      // Decorative: no keyboard action. Chrome makes the clipped portrait a
+      // focusable scroller, so keep it out of the tab order; pointer look stays.
+      tabIndex={-1}
       aria-label={`${companion.name}, the ${companion.kind} companion of ${companion.gospel}`}
       className={`mascot mascot-rig mascot-${companion.kind} ${portrait ? "mascot-portrait" : ""} ${className}`}
       data-renderer="painted"
