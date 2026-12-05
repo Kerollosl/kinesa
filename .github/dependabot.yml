@@ -23,3 +23,7 @@ updates:
         update-types: ["minor", "patch"]
       npm-major:
         update-types: ["major"]
+    ignore:
+      # typescript-eslint only supports TypeScript <6.1 (Dec 2026); remove once it supports 7
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
