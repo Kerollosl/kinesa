@@ -1,10 +1,11 @@
 // Classic play: spin, answer, keep your turn while you're right.
 // Every three right answers (or landing on the cross) earns a pick: choose a
 // category and answer one harder question to win it. Win every category first.
-import { categories, questions } from "./data.ts";
+import { categories } from "./data.ts";
 import {
   TIMEOUT,
   assignCompanions,
+  drawQuestion,
   normalizeSettings,
   planBotAnswer,
   scoreAnswer,
@@ -73,22 +74,6 @@ export function createClassic(
 
 export const spinIndex = (random = Math.random) =>
   Math.min(WHEEL.length - 1, Math.floor(random() * WHEEL.length));
-
-// Prefers unseen questions at the wanted difficulty, then any unseen, then any.
-export function drawQuestion(
-  category: string,
-  used: string[],
-  difficulty: string | null,
-  random: Random = Math.random,
-) {
-  const all = questions.filter((q) => q.category === category);
-  const unseen = all.filter((q) => !used.includes(q.id));
-  const wanted = (list: typeof all) =>
-    difficulty ? list.filter((q) => q.difficulty === difficulty) : list;
-  const pool =
-    [wanted(unseen), unseen, wanted(all), all].find((l) => l.length) ?? all;
-  return pool[Math.floor(random() * pool.length)];
-}
 
 // Normal questions follow the tier; a pick asks a step harder.
 const difficultyFor = (tier: Tier, challenge: boolean) =>

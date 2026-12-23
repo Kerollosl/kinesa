@@ -101,6 +101,23 @@ test("the deck avoids seen questions in a category until exhausted", () => {
     assert.ok(getQuestion(c.id, [first.id, second.id], () => 0));
   }
 });
+test("a category round stays in its tier while it can, then moves on without repeating", () => {
+  for (const tier of ["easy", "medium", "hard"])
+    for (const c of categories) {
+      const own = questions.filter(
+        (q) =>
+          q.category === c.id && (tier === "medium" || q.difficulty === tier),
+      ).length;
+      const used = [];
+      for (let i = 0; i < 10; i++) {
+        const q = getQuestion(c.id, used, () => 0.5, tier);
+        assert.equal(q.category, c.id);
+        assert.ok(!used.includes(q.id), `${tier} ${c.id} repeated ${q.id}`);
+        if (tier !== "medium" && i < own) assert.equal(q.difficulty, tier);
+        used.push(q.id);
+      }
+    }
+});
 test("every sample question has valid options, an explanation, and a source note", () => {
   assert.equal(new Set(questions.map((q) => q.id)).size, questions.length);
   for (const q of questions) {

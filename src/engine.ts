@@ -209,21 +209,30 @@ export function scoreAnswer({
   return Math.round(100 * combo) + (settings.combo === false ? 0 : speed);
 }
 
-export function getQuestion(
+// Prefers unseen questions at the wanted difficulty, then any unseen, then any.
+export function drawQuestion(
+  category: string,
+  used: string[],
+  difficulty: string | null,
+  random: Random = Math.random,
+): Question {
+  const all = questions.filter((q) => q.category === category);
+  const unseen = all.filter((q) => !used.includes(q.id));
+  const wanted = (list: Question[]) =>
+    difficulty ? list.filter((q) => q.difficulty === difficulty) : list;
+  const pool =
+    [wanted(unseen), unseen, wanted(all), all].find((l) => l.length) ?? all;
+  return pool[Math.floor(random() * pool.length)];
+}
+
+// Quick rounds: Easy and Hard prefer their own questions; Medium draws from all.
+export const getQuestion = (
   category: string,
   used: string[],
   random: Random = Math.random,
   tier: Tier | null = null,
-): Question {
-  const all = questions.filter((q) => q.category === category);
-  // Easy and Hard play prefer their own pools when those have questions to offer.
-  const tiered =
-    tier && tier !== "medium" ? all.filter((q) => q.difficulty === tier) : all;
-  const source = tiered.length ? tiered : all;
-  const unseen = source.filter((q) => !used.includes(q.id));
-  const pool = unseen.length ? unseen : source;
-  return pool[Math.floor(random() * pool.length)];
-}
+) =>
+  drawQuestion(category, used, tier && tier !== "medium" ? tier : null, random);
 
 function applyAnswer(
   player: Player,
