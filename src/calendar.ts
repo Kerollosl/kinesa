@@ -291,6 +291,12 @@ export const feastCountdown = ({
 // Local calendar day as YYYY-MM-DD.
 export const dayKey = (date = new Date()) =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+// The local day a YYYY-MM-DD key names, or null when it names no real day.
+export function dateFromKey(key: string) {
+  const [year, month, day] = key.split("-").map(Number);
+  const date = new Date(year, month - 1, day);
+  return dayKey(date) === key ? date : null;
+}
 export const isoWeek = (date = new Date()) => {
   const d = new Date(
     Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()),

@@ -17,6 +17,7 @@ import {
 import { isClassic } from "../classic.ts";
 import {
   churchSeason,
+  dayKey,
   feastCountdown,
   formatCoptic,
   nextFeast,
@@ -45,7 +46,7 @@ function ResumeCard({
           : "Your turn"
         : `${player.name}’s turn`;
   else if (game.settings?.daily)
-    status = `Today’s five · ${currentRound(game)} of ${roundCount(game)}`;
+    status = `${game.settings.daily === dayKey() ? "Today’s five" : "Earlier five"} · ${currentRound(game)} of ${roundCount(game)}`;
   else if (isSimultaneous(game))
     status = `${categories.find((c) => c.id === game.settings?.category)?.name || "Practice"} · ${currentRound(game)} of ${roundCount(game)}`;
   else status = `${player.name}’s turn · round ${currentRound(game)}`;

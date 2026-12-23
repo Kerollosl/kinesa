@@ -1,5 +1,5 @@
 import { categories, questions } from "./data.ts";
-import { dayKey, isoWeek } from "./calendar.ts";
+import { dateFromKey, dayKey, isoWeek } from "./calendar.ts";
 import type { DailyResult, Stats } from "./types.ts";
 
 export const DAILY_LENGTH = 5;
@@ -62,7 +62,14 @@ export function dailyStatus(stats: Stats, date = new Date()) {
   };
 }
 
-// Records today's result once. A missed day spends a streak freeze if one is saved;
+// The day a daily game counts for: the date it was dealt for, however late it
+// is finished. A date still to come counts as today.
+export function playedOn(key: string | null, now = new Date()) {
+  const own = key ? dateFromKey(key) : null;
+  return own && own <= now ? own : now;
+}
+
+// Records a day's result once. A missed day spends a streak freeze if one is saved;
 // every seventh day in a row earns a freeze (up to two).
 export function recordDaily(
   stats: Stats,
@@ -73,6 +80,26 @@ export function recordDaily(
   const daily = stats.daily;
   if (daily.results[key])
     return { stats, usedFreeze: false, earnedFreeze: false };
+  // Keep two months of results on the device.
+  const results = {
+    ...Object.fromEntries(
+      Object.entries(daily.results)
+        .sort(([a], [b]) => (a < b ? 1 : -1))
+        .slice(0, 59),
+    ),
+    [key]: { correct, total, score },
+  };
+  // A day before the last one on record keeps its result; the streak has moved on.
+  if (daily.lastDate && daily.lastDate > key)
+    return {
+      stats: {
+        ...stats,
+        xp: stats.xp + DAILY_XP,
+        daily: { ...daily, results },
+      },
+      usedFreeze: false,
+      earnedFreeze: false,
+    };
   const yesterday = dayKey(shift(date, -1));
   const dayBefore = dayKey(shift(date, -2));
   let streak = 1;
@@ -86,12 +113,6 @@ export function recordDaily(
   }
   const earnedFreeze = streak % 7 === 0 && freezes < 2;
   if (earnedFreeze) freezes += 1;
-  // Keep two months of results on the device.
-  const recent = Object.fromEntries(
-    Object.entries(daily.results)
-      .sort(([a], [b]) => (a < b ? 1 : -1))
-      .slice(0, 59),
-  );
   return {
     stats: {
       ...stats,
@@ -101,7 +122,7 @@ export function recordDaily(
         streak,
         best: Math.max(daily.best, streak),
         freezes,
-        results: { ...recent, [key]: { correct, total, score } },
+        results,
       },
     },
     usedFreeze,

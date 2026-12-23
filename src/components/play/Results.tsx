@@ -36,6 +36,7 @@ import {
 } from "../../engine.ts";
 import { classicWinners, isClassic, standings } from "../../classic.ts";
 import { levelInfo, masteryFor } from "../../progress.ts";
+import { dailyStatus } from "../../daily.ts";
 import { renderShareCard, shareResult } from "../game/share-card.ts";
 import { CategoryPips } from "./Pips.tsx";
 import { Avatar, BotTag } from "./Parts.tsx";
@@ -259,16 +260,20 @@ const Results = forwardRef<
             ? `${winners[0].name} wins`
             : `You placed ${ordinal(myRank)}`
         : `${winners[0].name} wins!`;
+  // A five finished on a later day counted for its own date; today's is still open.
+  const today = dailyStatus(stats);
   const sub = daily
     ? matchMeta?.dailyOutcome?.usedFreeze
       ? "A streak freeze covered the day you missed."
       : matchMeta?.dailyOutcome?.earnedFreeze
         ? "Seven days in a row: you earned a streak freeze."
-        : "New five tomorrow."
+        : today.done
+          ? "New five tomorrow."
+          : "Today’s five is ready."
     : null;
   // The winner takes the spotlight; on a shared win, you do.
   const hero = daily || winners.includes(me) ? me : winners[0];
-  const streak = stats.daily?.streak ?? 0;
+  const streak = today.streak;
   const gained = matchMeta ? stats.xp - matchMeta.xpStart : 0;
   const [sharing, setSharing] = useState(false);
   const shareArt = useRef<HTMLDivElement>(null);

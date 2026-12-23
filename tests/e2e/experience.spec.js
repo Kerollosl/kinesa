@@ -1,5 +1,8 @@
 import { test, expect } from "@playwright/test";
-import { answerRight, currentQuestion, saved } from "./helpers.js";
+import { createGame } from "../../src/engine.ts";
+import { dailyPlan } from "../../src/daily.ts";
+import { dayKey } from "../../src/calendar.ts";
+import { answerRight, currentQuestion, saved, seed } from "./helpers.js";
 
 test("a category opens a short card and plays ten of its questions", async ({
   page,
@@ -32,12 +35,53 @@ test("Today’s five plays once a day and then shows done", async ({ page }) => 
   await expect(
     page.getByRole("heading", { name: "Perfect five!" }),
   ).toBeVisible();
+  await expect(page.locator(".results-sub")).toHaveText("New five tomorrow.");
   await page.getByRole("button", { name: "Home" }).click();
   await expect(
     page.getByRole("button", { name: /Today’s five: done, 5 of 5/ }),
   ).toBeVisible();
   const { stats } = await saved(page);
   expect(stats.daily.streak).toBe(1);
+});
+
+test("a daily five left unfinished counts for its own day, not today", async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date(2027, 2, 10, 12));
+  const yesterday = new Date(2027, 2, 9);
+  const game = createGame([{ name: "You" }], () => 0.5, {
+    structure: "simultaneous",
+    settings: {
+      tier: "medium",
+      questions: 5,
+      plan: dailyPlan(yesterday),
+      daily: dayKey(yesterday),
+    },
+  });
+  await seed(page, game, "daily");
+  await expect(page.locator(".resume-status")).toHaveText(
+    "Earlier five · 1 of 5",
+  );
+  await page.getByRole("button", { name: /Continue/ }).click();
+  for (let i = 0; i < 5; i++) {
+    await answerRight(page);
+    await page
+      .getByRole("button", { name: i === 4 ? "See results" : "Next question" })
+      .click();
+  }
+  await expect(
+    page.getByRole("heading", { name: "Perfect five!" }),
+  ).toBeVisible();
+  await expect(page.locator(".results-sub")).toHaveText(
+    "Today’s five is ready.",
+  );
+  const { stats } = await saved(page);
+  expect(Object.keys(stats.daily.results)).toEqual(["2027-03-09"]);
+  expect(stats.daily.lastDate).toBe("2027-03-09");
+  await page.getByRole("button", { name: "Home" }).click();
+  await expect(
+    page.getByRole("button", { name: "Play today’s five" }),
+  ).toBeVisible();
 });
 
 test("Home counts down to the next feast across the Coptic leap day", async ({

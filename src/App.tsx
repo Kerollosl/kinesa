@@ -75,6 +75,7 @@ import {
   SPOTLIGHT_MULTIPLIER,
   dailyPlan,
   dailyStatus,
+  playedOn,
   recordDaily,
   spotlight,
 } from "./daily.ts";
@@ -697,19 +698,28 @@ export default function App() {
       winners[0] === human;
     let nextStats = recordMatch(statsRef.current, { won }).stats;
     if (matchMode === "daily" && human) {
-      const outcome = recordDaily(nextStats, {
-        correct: human.correct,
-        total: next.settings.questions,
-        score: human.score,
-      });
-      nextStats = outcome.stats;
-      setMatchMeta((meta) => ({
-        ...(meta as MatchMeta),
-        dailyOutcome: {
-          usedFreeze: outcome.usedFreeze,
-          earnedFreeze: outcome.earnedFreeze,
+      const outcome = recordDaily(
+        nextStats,
+        {
+          correct: human.correct,
+          total: next.settings.questions,
+          score: human.score,
         },
-      }));
+        // A five resumed on a later day still counts for its own date.
+        playedOn(next.settings.daily),
+      );
+      nextStats = outcome.stats;
+      // A save restored without its baseline has nothing to add this to.
+      setMatchMeta(
+        (meta) =>
+          meta && {
+            ...meta,
+            dailyOutcome: {
+              usedFreeze: outcome.usedFreeze,
+              earnedFreeze: outcome.earnedFreeze,
+            },
+          },
+      );
     }
     setStats(nextStats);
     play("finish");

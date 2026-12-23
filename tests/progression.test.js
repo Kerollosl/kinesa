@@ -321,6 +321,48 @@ test("the daily challenge deals the same five questions for a date and tracks a 
   assert.equal(dailyStatus(covered.stats, new Date(2026, 10, 25)).streak, 0);
 });
 
+test("a daily finished late counts for the day it was dealt", async () => {
+  const { playedOn, recordDaily, dailyStatus } =
+    await import("../src/daily.ts");
+  const { dateFromKey, dayKey } = await import("../src/calendar.ts");
+  const now = new Date(2026, 10, 10, 9, 30);
+  assert.equal(dayKey(playedOn("2026-11-09", now)), "2026-11-09");
+  assert.equal(dayKey(playedOn("2026-11-10", now)), "2026-11-10");
+  assert.equal(dayKey(playedOn(null, now)), "2026-11-10");
+  assert.equal(dayKey(playedOn("2026-13-45", now)), "2026-11-10");
+  assert.equal(
+    dayKey(playedOn("2026-11-12", now)),
+    "2026-11-10",
+    "a date still to come counts as today",
+  );
+  assert.equal(dateFromKey("2026-02-30"), null);
+
+  const result = { correct: 4, total: 5, score: 500 };
+  let stats = recordDaily(
+    migrateStats(null),
+    result,
+    new Date(2026, 10, 8),
+  ).stats;
+  // Yesterday's five, finished this morning: yesterday's streak, today still open.
+  stats = recordDaily(stats, result, playedOn("2026-11-09", now)).stats;
+  assert.deepEqual(Object.keys(stats.daily.results).sort(), [
+    "2026-11-08",
+    "2026-11-09",
+  ]);
+  assert.equal(stats.daily.lastDate, "2026-11-09");
+  assert.equal(stats.daily.streak, 2);
+  assert.equal(dailyStatus(stats, now).done, false);
+  stats = recordDaily(stats, result, now).stats;
+  assert.equal(stats.daily.streak, 3);
+  // A day before the last one on record keeps its result and leaves the streak alone.
+  const late = recordDaily(stats, result, new Date(2026, 10, 5));
+  assert.deepEqual(late.stats.daily.results["2026-11-05"], result);
+  assert.equal(late.stats.daily.lastDate, "2026-11-10");
+  assert.equal(late.stats.daily.streak, 3);
+  assert.equal(late.stats.xp, stats.xp + 30);
+  assert.deepEqual([late.usedFreeze, late.earnedFreeze], [false, false]);
+});
+
 test("question plans survive save and restore and must reference real questions", () => {
   const plan = [
     questions[0].id,
