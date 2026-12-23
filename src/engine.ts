@@ -209,19 +209,36 @@ export function scoreAnswer({
   return Math.round(100 * combo) + (settings.combo === false ? 0 : speed);
 }
 
+// Among equally good questions, ones the player has not seen lately come
+// first; when every one was seen, the ones seen longest ago.
+function freshest(pool: Question[], recent: string[]) {
+  if (!recent.length) return pool;
+  const fresh = pool.filter((q) => !recent.includes(q.id));
+  if (fresh.length) return fresh;
+  const oldestFirst = [...pool].sort(
+    (a, b) => recent.lastIndexOf(a.id) - recent.lastIndexOf(b.id),
+  );
+  return oldestFirst.slice(0, Math.ceil(oldestFirst.length / 2));
+}
+
 // Prefers unseen questions at the wanted difficulty, then any unseen, then any.
+// `used` is this game's questions; `recent` is what the player saw in earlier
+// games (oldest first) and only breaks ties.
 export function drawQuestion(
   category: string,
   used: string[],
   difficulty: string | null,
   random: Random = Math.random,
+  recent: string[] = [],
 ): Question {
   const all = questions.filter((q) => q.category === category);
   const unseen = all.filter((q) => !used.includes(q.id));
   const wanted = (list: Question[]) =>
     difficulty ? list.filter((q) => q.difficulty === difficulty) : list;
-  const pool =
-    [wanted(unseen), unseen, wanted(all), all].find((l) => l.length) ?? all;
+  const pool = freshest(
+    [wanted(unseen), unseen, wanted(all), all].find((l) => l.length) ?? all,
+    recent,
+  );
   return pool[Math.floor(random() * pool.length)];
 }
 
@@ -231,8 +248,15 @@ export const getQuestion = (
   used: string[],
   random: Random = Math.random,
   tier: Tier | null = null,
+  recent: string[] = [],
 ) =>
-  drawQuestion(category, used, tier && tier !== "medium" ? tier : null, random);
+  drawQuestion(
+    category,
+    used,
+    tier && tier !== "medium" ? tier : null,
+    random,
+    recent,
+  );
 
 function applyAnswer(
   player: Player,

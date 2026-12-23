@@ -90,12 +90,14 @@ export function askQuestion(
   category: string,
   random: Random = Math.random,
   challenge = false,
+  recent: string[] = [],
 ): ClassicGame {
   const question = drawQuestion(
     category,
     game.used,
     difficultyFor(game.settings.tier, challenge),
     random,
+    recent,
   );
   return {
     ...game,
@@ -109,16 +111,17 @@ export function askQuestion(
   };
 }
 
-// The wheel stopped on WHEEL[index].
+// The wheel stopped on WHEEL[index]. `recent` is what the player saw lately.
 export function landOn(
   game: ClassicGame,
   index: number,
   random: Random = Math.random,
+  recent: string[] = [],
 ): ClassicGame {
   if (game.phase !== "spin") return game;
   const id = WHEEL[index];
   if (id === PICK) return { ...game, phase: "pick" };
-  return askQuestion(game, id, random, false);
+  return askQuestion(game, id, random, false, recent);
 }
 
 export const pickable = (player: ClassicPlayer) =>
@@ -128,10 +131,11 @@ export function choosePick(
   game: ClassicGame,
   category: string,
   random: Random = Math.random,
+  recent: string[] = [],
 ): ClassicGame {
   if (game.phase !== "pick") return game;
   if (!pickable(game.players[game.turn]).includes(category)) return game;
-  return askQuestion(game, category, random, true);
+  return askQuestion(game, category, random, true, recent);
 }
 
 // 50/50: hides two wrong options for this question.

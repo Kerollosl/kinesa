@@ -55,7 +55,7 @@ Questions that need a subject-matter check wait in `src/content/review-queue.jso
 
 ## Frontend scope
 
-This is a local-first app, not an online service. Practice play uses bots; friends play on one device. There are no accounts, remote rooms or backend. Saved games (version 2: classic games, quick rounds, and older turn-based saves, migrating version 1), progress, preferences and the daily streak live in browser local storage and stay on the device. The classic rules live in `src/classic.ts` (pure functions, unit-tested in `tests/classic.test.js`).
+This is a local-first app, not an online service. Practice play uses bots; friends play on one device. There are no accounts, remote rooms or backend. Saved games (version 2: classic games, quick rounds, and older turn-based saves, migrating version 1), progress, preferences, the daily streak and a list of recently shown questions (so a new game starts with others) live in browser local storage and stay on the device. The classic rules live in `src/classic.ts` (pure functions, unit-tested in `tests/classic.test.js`).
 
 ## Verification
 

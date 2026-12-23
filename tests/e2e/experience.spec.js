@@ -2,7 +2,14 @@ import { test, expect } from "@playwright/test";
 import { createGame } from "../../src/engine.ts";
 import { dailyPlan } from "../../src/daily.ts";
 import { dayKey } from "../../src/calendar.ts";
-import { answerRight, currentQuestion, saved, seed } from "./helpers.js";
+import {
+  answerRight,
+  currentQuestion,
+  questions,
+  saved,
+  seed,
+  spinToQuestion,
+} from "./helpers.js";
 
 test("a category opens a short card and plays ten of its questions", async ({
   page,
@@ -21,6 +28,55 @@ test("a category opens a short card and plays ten of its questions", async ({
   await expect(
     page.getByRole("button", { name: /Next question/ }),
   ).toBeVisible();
+});
+
+test("a new round starts with a question you have not just seen", async ({
+  page,
+}) => {
+  const feasts = questions.filter((q) => q.category === "feasts");
+  const fresh = feasts[7];
+  await page.addInitScript(
+    (ids) => {
+      if (!localStorage.getItem("kinesa-seen"))
+        localStorage.setItem(
+          "kinesa-seen",
+          JSON.stringify({ version: 1, ids }),
+        );
+    },
+    feasts.filter((q) => q !== fresh).map((q) => q.id),
+  );
+  await page.goto("/#categories");
+  await page.getByRole("button", { name: /Feasts & Fasts/ }).click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: /Play 10 questions/ })
+    .click();
+  expect((await currentQuestion(page)).id).toBe(fresh.id);
+  const ring = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("kinesa-seen")),
+  );
+  expect(ring.version).toBe(1);
+  expect(ring.ids.at(-1)).toBe(fresh.id);
+  expect(ring.ids).toHaveLength(feasts.length);
+  // The ring is its own record: the saved game lists only its own questions.
+  expect((await saved(page)).match.game.used).toEqual([fresh.id]);
+});
+
+test("Play remembers each question it shows", async ({ page }) => {
+  await page.goto("/");
+  expect(
+    await page.evaluate(() => localStorage.getItem("kinesa-seen")),
+  ).toBeNull();
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await spinToQuestion(page);
+  const first = await answerRight(page);
+  await page.getByRole("button", { name: "Spin again" }).click();
+  await spinToQuestion(page);
+  const second = await currentQuestion(page);
+  const ring = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("kinesa-seen")),
+  );
+  expect(ring).toEqual({ version: 1, ids: [first.id, second.id] });
 });
 
 test("Today’s five plays once a day and then shows done", async ({ page }) => {

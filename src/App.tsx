@@ -70,6 +70,7 @@ import {
 } from "./progress.ts";
 import { createSound } from "./sound.ts";
 import { botNames, loadPrefs } from "./prefs.ts";
+import { loadSeen, rememberSeen, saveSeen } from "./seen.ts";
 import {
   DAILY_LENGTH,
   SPOTLIGHT_MULTIPLIER,
@@ -219,6 +220,17 @@ export default function App() {
   const updateGame = (next: AnyGame | null) => {
     gameRef.current = next;
     setGame(next);
+  };
+  // Questions shown lately, so the next game starts with others.
+  const seenRef = useRef<string[] | null>(null);
+  const recentlySeen = () => (seenRef.current ??= loadSeen());
+  // Puts a newly drawn question on screen and remembers that it was shown.
+  const showQuestion = (next: AnyGame) => {
+    if (next.phase === "question" && next.question) {
+      seenRef.current = rememberSeen(recentlySeen(), next.question.id);
+      saveSeen(seenRef.current);
+    }
+    updateGame(next);
   };
   const navigate = (p: Page) => {
     if (p !== "game") cancelSpin();
@@ -386,8 +398,9 @@ export default function App() {
         current.used,
         Math.random,
         current.settings?.tier,
+        recentlySeen(),
       );
-    updateGame({
+    showQuestion({
       ...current,
       phase: "question",
       question: q,
@@ -438,7 +451,7 @@ export default function App() {
         () => {
           const g = gameRef.current;
           if (g && isClassic(g) && g.phase === "spin")
-            updateGame(landOn(g, index));
+            showQuestion(landOn(g, index, Math.random, recentlySeen()));
           setLanded(null);
           spinningRef.current = false;
         },
@@ -449,7 +462,7 @@ export default function App() {
   const pick = (categoryId: string) => {
     const current = gameRef.current;
     if (!isClassic(current)) return;
-    updateGame(choosePick(current, categoryId));
+    showQuestion(choosePick(current, categoryId, Math.random, recentlySeen()));
   };
 
   // ---- Question clock ---------------------------------------------------
