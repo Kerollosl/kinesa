@@ -391,3 +391,17 @@ test("question plans survive save and restore and must reference real questions"
     null,
   );
 });
+
+test("only real addresses become About links", async () => {
+  const { PRIVACY_URL, SUPPORT_URL, isLink } =
+    await import("../src/appInfo.ts");
+  assert.equal(isLink("TODO_PRIVACY_URL"), false);
+  assert.equal(isLink(""), false);
+  assert.equal(isLink("https://"), false);
+  assert.equal(isLink("javascript:alert(1)"), false);
+  assert.equal(isLink("https://example.org/privacy"), true);
+  assert.equal(isLink("mailto:help@example.org"), true);
+  // Until the store listing has real pages, neither link is shown.
+  for (const url of [PRIVACY_URL, SUPPORT_URL])
+    if (url.startsWith("TODO_")) assert.equal(isLink(url), false);
+});

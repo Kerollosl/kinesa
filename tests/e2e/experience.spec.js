@@ -120,6 +120,16 @@ test("Trophies show real progress and survive a refresh", async ({ page }) => {
   await expect(page.locator(".level-card")).toContainText("Level 2");
 });
 
+test("placeholder privacy and support links stay hidden", async ({ page }) => {
+  await page.goto("/#collection");
+  await expect(page.locator(".fine.about")).toContainText("Coptic Trivia");
+  await expect(page.locator("a[href*='TODO']")).toHaveCount(0);
+  await page.getByRole("button", { name: "Settings" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.locator(".fine")).toContainText("Coptic Trivia");
+  await expect(dialog.getByRole("link")).toHaveCount(0);
+});
+
 test("Settings save level and length, and the next game uses them", async ({
   page,
 }) => {
