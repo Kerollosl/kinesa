@@ -10,7 +10,9 @@ import type {
 } from "../../types.ts";
 import {
   Award,
+  BookOpen,
   Check,
+  ChevronDown,
   Flame,
   Home as HomeIcon,
   Play,
@@ -26,7 +28,7 @@ import Mascot, { MASCOTS } from "../Mascot.tsx";
 import Companion from "../Companion.tsx";
 import { CategoryIcon } from "../Wheel.tsx";
 import { InterlaceRing } from "../Ornaments.tsx";
-import { categories } from "../../data.ts";
+import { categories, questions } from "../../data.ts";
 import {
   getWinners,
   isSimultaneous,
@@ -189,6 +191,61 @@ function LevelRow({
         </ul>
       )}
     </section>
+  );
+}
+
+// The questions missed this game, each with its answer and why. Closed until asked for.
+function Review({ ids }: { ids: string[] }) {
+  const missed = ids.flatMap((id) => questions.find((q) => q.id === id) ?? []);
+  if (!missed.length) return null;
+  return (
+    <details className="review">
+      <summary>
+        <BookOpen size={20} aria-hidden="true" />
+        Review {missed.length} missed
+        <ChevronDown size={20} aria-hidden="true" className="review-chevron" />
+      </summary>
+      <ol className="review-list">
+        {missed.map((q) => {
+          const c = categories.find((x) => x.id === q.category);
+          return (
+            <li
+              key={q.id}
+              style={
+                c && {
+                  "--cat": c.color,
+                  "--cat-ink": c.ink,
+                  "--cat-pale": c.pale,
+                }
+              }
+            >
+              {c && (
+                <p className="review-cat">
+                  <span aria-hidden="true">
+                    <CategoryIcon category={c} size={14} />
+                  </span>
+                  {c.name}
+                </p>
+              )}
+              <h2>{q.text}</h2>
+              <p className="review-answer">
+                <Check size={18} strokeWidth={3} aria-hidden="true" />
+                <span className="sr-only">Answer: </span>
+                {q.answers[q.correct]}
+              </p>
+              <div className="sheet-fact">
+                <p>{q.explanation}</p>
+                <p className="sheet-source">
+                  <BookOpen size={14} aria-hidden="true" />
+                  <span className="sr-only">Source: </span>
+                  {q.source}
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </details>
   );
 }
 
@@ -437,6 +494,7 @@ const Results = forwardRef<
       {matchMeta && (
         <LevelRow stats={stats} meta={matchMeta} showUnlocks={humans === 1} />
       )}
+      <Review ids={game.missed ?? []} />
 
       <div className="play-actions results-actions">
         {daily ? (

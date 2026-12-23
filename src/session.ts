@@ -2,6 +2,7 @@ import { categories, questions } from "./data.ts";
 import { HELPS, LENGTHS, METER_MAX } from "./classic.ts";
 import {
   isCompanionKind,
+  MISSED_LIMIT,
   ROUNDS,
   TIMEOUT,
   matchLength,
@@ -28,6 +29,17 @@ const PHASES: string[] = ["spin", "question", "reveal", "handoff", "standings"];
 const isCount = (n: unknown, max = Infinity): n is number =>
   Number.isInteger(n) && (n as number) >= 0 && (n as number) <= max;
 const validCategory = (id: unknown) => categories.some((c) => c.id === id);
+// The missed-question list was added to version 2 saves as an optional field:
+// a save from before it has none and loads with an empty list. Only known
+// questions are kept, once each.
+const restoreMissed = (value: unknown): string[] =>
+  Array.isArray(value)
+    ? [
+        ...new Set<string>(
+          value.filter((id) => questions.some((q) => q.id === id)),
+        ),
+      ].slice(-MISSED_LIMIT)
+    : [];
 
 // Version 1 matches were turn-based with flat 100-point answers. Carry them
 // forward exactly: untimed, no combo, and correct counts derived from score.
@@ -163,6 +175,7 @@ export function restoreMatch(value: any): SavedMatch | null {
     question: asking ? question : null,
     selected: g.phase === "reveal" ? g.selected : null,
     answers,
+    missed: restoreMissed(g.missed),
   };
   return { mode: value.mode, game };
 }
@@ -279,6 +292,7 @@ function restoreClassic(mode: MatchMode, g: any): SavedMatch | null {
     answers,
     selected,
     rival: g.phase === "rival" ? { player: g.turn, steps } : null,
+    missed: restoreMissed(g.missed),
   };
   return { mode, game };
 }

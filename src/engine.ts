@@ -21,6 +21,11 @@ export const COMPANION_KINDS: CompanionKind[] = [
 export const isCompanionKind = (kind: unknown): kind is CompanionKind =>
   COMPANION_KINDS.includes(kind as CompanionKind);
 export const TIMEOUT = -1;
+// The most missed questions a game keeps for its review: the latest ones.
+export const MISSED_LIMIT = 60;
+// Lists a question a person got wrong, once.
+export const addMissed = (missed: string[] = [], id: string) =>
+  missed.includes(id) ? missed : [...missed, id].slice(-MISSED_LIMIT);
 export const TIERS: Record<
   Tier,
   { label: string; seconds: number; botAccuracy: number }
@@ -153,6 +158,7 @@ export function createGame(
     question: null,
     selected: null,
     answers: {},
+    missed: [],
   };
 }
 
@@ -335,12 +341,16 @@ export function revealAnswers(game: Game): Game {
     return player;
   });
   const human = activeIndex(game);
+  const slipped = players.some(
+    (p, i) => !p.isBot && answers[i] && !answers[i].correct,
+  );
   return {
     ...game,
     players,
     phase: "reveal",
     answers,
     selected: answers[human]?.choice ?? TIMEOUT,
+    missed: slipped ? addMissed(game.missed, question.id) : (game.missed ?? []),
   };
 }
 

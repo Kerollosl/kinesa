@@ -4,6 +4,7 @@
 import { categories } from "./data.ts";
 import {
   TIMEOUT,
+  addMissed,
   assignCompanions,
   drawQuestion,
   normalizeSettings,
@@ -69,6 +70,7 @@ export function createClassic(
     answers: {},
     selected: null,
     rival: null,
+    missed: [],
   };
 }
 
@@ -217,6 +219,11 @@ export function answerClassic(
     answers: {
       [game.turn]: { choice, correct, points, streak, challenge: !!challenge },
     },
+    // A bot's questions are never shown, so only a person's misses are kept.
+    missed:
+      !player.isBot && !correct
+        ? addMissed(game.missed, q.id)
+        : (game.missed ?? []),
   };
 }
 

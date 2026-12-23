@@ -80,6 +80,9 @@ export interface Game {
   question: Question | null;
   selected: number | null;
   answers: Record<number, AnswerEntry>;
+  // Questions a person got wrong, for the review on the results screen.
+  // Optional: games saved before the review have none.
+  missed?: string[];
 }
 
 export type ClassicPhase =
@@ -105,6 +108,7 @@ export interface ClassicGame {
   answers: Record<number, AnswerEntry>;
   selected: number | null;
   rival: { player: number; steps: RivalStep[] } | null;
+  missed?: string[];
 }
 
 export type AnyGame = Game | ClassicGame;

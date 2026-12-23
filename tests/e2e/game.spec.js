@@ -112,6 +112,7 @@ test("winning every category ends the game with results and a fresh rematch", as
   await answerRight(page);
   await page.getByRole("button", { name: "See results" }).click();
   await expect(page.getByRole("heading", { name: "You win!" })).toBeVisible();
+  await expect(page.locator(".review")).toHaveCount(0);
   expect((await saved(page)).stats.wins).toBe(1);
   await page.getByRole("button", { name: /Rematch/ }).click();
   await expect(page.getByRole("heading", { name: "Your turn" })).toBeVisible();
@@ -141,6 +142,35 @@ test("the bot’s turn at the round limit leads to results, not another turn", a
   await expect(page.locator(".play-actions .btn")).toHaveText("See results");
   await page.getByRole("button", { name: "See results" }).click();
   await expect(page.locator(".results h1")).toBeVisible();
+});
+
+test("results offer a review of missed questions, also on a save from before it", async ({
+  page,
+}) => {
+  const question = questions[20];
+  // The last round, as an older build saved it: no list of misses yet.
+  const old = vsBot({ question, round: 15 });
+  delete old.missed;
+  await seed(page, old);
+  await page.getByRole("button", { name: /Continue/ }).click();
+  await answerWrong(page);
+  await page.getByRole("button", { name: "Mina’s turn" }).click();
+  await page.getByRole("button", { name: "See results" }).click();
+  await expect(page.locator(".results h1")).toBeVisible();
+  const review = page.locator(".review");
+  await expect(review.locator("summary")).toHaveText("Review 1 missed");
+  await expect(review.locator(".review-list")).toBeHidden();
+  await review.locator("summary").click();
+  const item = review.locator(".review-list li");
+  await expect(item).toHaveCount(1);
+  await expect(item.locator("h2")).toHaveText(question.text);
+  await expect(item.locator(".review-answer")).toContainText(
+    question.answers[question.correct],
+  );
+  await expect(item).toContainText(question.explanation);
+  await expect(item).toContainText(question.source);
+  // One primary action stays on the screen.
+  await expect(page.locator(".results .btn-go")).toHaveCount(1);
 });
 
 test("friends pass the phone between turns behind a cover", async ({

@@ -4,6 +4,7 @@ import { dailyPlan } from "../../src/daily.ts";
 import { dayKey } from "../../src/calendar.ts";
 import {
   answerRight,
+  answerWrong,
   currentQuestion,
   questions,
   saved,
@@ -98,6 +99,27 @@ test("Today’s five plays once a day and then shows done", async ({ page }) => 
   ).toBeVisible();
   const { stats } = await saved(page);
   expect(stats.daily.streak).toBe(1);
+});
+
+test("Today’s five reviews the ones you missed", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /today’s five/i }).click();
+  const missed = await answerWrong(page);
+  await page.getByRole("button", { name: "Next question" }).click();
+  for (let i = 1; i < 5; i++) {
+    await answerRight(page);
+    await page
+      .getByRole("button", { name: i === 4 ? "See results" : "Next question" })
+      .click();
+  }
+  await expect(page.getByRole("heading", { name: "4 of 5" })).toBeVisible();
+  const review = page.locator(".review");
+  await expect(review.locator("summary")).toHaveText("Review 1 missed");
+  await review.locator("summary").press("Enter");
+  await expect(review.locator(".review-list h2")).toHaveText([missed.text]);
+  await expect(review.locator(".review-answer")).toContainText(
+    missed.answers[missed.correct],
+  );
 });
 
 test("a daily five left unfinished counts for its own day, not today", async ({
