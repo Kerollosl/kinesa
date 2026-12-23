@@ -9,6 +9,7 @@ import {
   choosePick,
   classicWinners,
   createClassic,
+  endsAfterTurn,
   landOn,
   nextStep,
   fiftyFifty,
@@ -99,6 +100,25 @@ test("the round limit ends the game and most categories wins", () => {
     classicWinners(g).map((p) => p.name),
     ["P2"],
   );
+});
+
+test("the last seat of the final round knows the game ends next", () => {
+  let g = createClassic(
+    [{ name: "You" }, { name: "Mina", isBot: true }],
+    () => 0,
+    { settings: { length: "quick" } },
+  );
+  assert.equal(endsAfterTurn({ ...g, turn: 1, round: 7 }), false);
+  assert.equal(endsAfterTurn({ ...g, turn: 0, round: 8 }), false);
+  assert.equal(endsAfterTurn({ ...g, turn: 1, round: 8 }), true);
+  // The bot's turn at the limit is replayed, then the game finishes.
+  g = nextStep(wrong(landOn({ ...g, round: 8 }, 0)));
+  assert.equal(g.phase, "rival");
+  assert.equal(endsAfterTurn(g), true);
+  assert.equal(nextStep(g).phase, "finished");
+  const won = friends(2, { length: "quick" });
+  won.players[0].won = ["bible", "history", "saints"];
+  assert.equal(endsAfterTurn(won), true);
 });
 
 test("50/50 hides two wrong options once per question and costs one help", () => {

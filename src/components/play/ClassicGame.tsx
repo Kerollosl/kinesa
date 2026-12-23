@@ -9,7 +9,7 @@ import type {
 } from "../../types.ts";
 import { categories } from "../../data.ts";
 import { TIMEOUT } from "../../engine.ts";
-import { METER_MAX, goalOf, roundLimit } from "../../classic.ts";
+import { METER_MAX, endsAfterTurn, goalOf } from "../../classic.ts";
 import { CategoryIcon } from "../Wheel.tsx";
 import Board from "./Board.tsx";
 import Pick from "./Pick.tsx";
@@ -32,9 +32,8 @@ function nextLabel(game: ClassicGameState) {
     return !game.challenge && player.meter >= METER_MAX
       ? "Pick a category"
       : "Spin again";
-  const seat = (game.turn + 1) % game.players.length;
-  if (seat === 0 && game.round + 1 > roundLimit(game)) return "See results";
-  const next = game.players[seat];
+  if (endsAfterTurn(game)) return "See results";
+  const next = game.players[(game.turn + 1) % game.players.length];
   if (!next) return "See results";
   return next.isBot ? `${next.name}’s turn` : `Pass to ${next.name}`;
 }

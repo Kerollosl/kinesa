@@ -4,7 +4,7 @@ import { ArrowRight, Check, X } from "lucide-react";
 import { categories } from "../../data.ts";
 import { CategoryIcon } from "../Wheel.tsx";
 import Companion from "../Companion.tsx";
-import { goalOf } from "../../classic.ts";
+import { endsAfterTurn } from "../../classic.ts";
 import { Scoreboard } from "./Board.tsx";
 import { PlayTop } from "./Parts.tsx";
 
@@ -23,7 +23,7 @@ const Rival = forwardRef<
   if (!rival || !bot) return null;
   const steps = rival.steps;
   const won = steps.filter((s) => s.challenge && s.correct);
-  const over = bot.won.length >= goalOf(game);
+  const over = endsAfterTurn(game);
   const summary = won.length
     ? `Won ${won.map((s) => categories.find((c) => c.id === s.category)?.name).join(" and ")}!`
     : steps.length > 1

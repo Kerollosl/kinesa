@@ -119,6 +119,30 @@ test("winning every category ends the game with results and a fresh rematch", as
   expect(match.game.players.every((p) => p.won.length === 0)).toBe(true);
 });
 
+test("the bot’s turn at the round limit leads to results, not another turn", async ({
+  page,
+}) => {
+  await seed(
+    page,
+    vsBot({
+      turn: 1,
+      round: 15,
+      phase: "rival",
+      rival: {
+        player: 1,
+        steps: [{ category: "bible", correct: false, challenge: false }],
+      },
+    }),
+  );
+  await page.getByRole("button", { name: /Continue/ }).click();
+  await expect(
+    page.getByRole("heading", { name: "Mina’s turn" }),
+  ).toBeVisible();
+  await expect(page.locator(".play-actions .btn")).toHaveText("See results");
+  await page.getByRole("button", { name: "See results" }).click();
+  await expect(page.locator(".results h1")).toBeVisible();
+});
+
 test("friends pass the phone between turns behind a cover", async ({
   page,
 }) => {

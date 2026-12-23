@@ -225,6 +225,12 @@ const finish = (game: ClassicGame): ClassicGame => ({
 });
 const someoneWon = (game: ClassicGame) =>
   game.players.some((p) => p.won.length >= goalOf(game));
+// True when passing the turn now ends the game: someone has every category,
+// or the last seat has just played the final round.
+export const endsAfterTurn = (game: ClassicGame) =>
+  someoneWon(game) ||
+  ((game.turn + 1) % game.players.length === 0 &&
+    game.round >= roundLimit(game));
 
 // Plays one practice bot's whole turn at once and records what happened.
 export function playBotTurn(
