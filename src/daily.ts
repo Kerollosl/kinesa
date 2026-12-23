@@ -62,6 +62,20 @@ export function dailyStatus(stats: Stats, date = new Date()) {
   };
 }
 
+// The last seven days, oldest first and today last, each with its result.
+export function dailyWeek(stats: Stats, date = new Date(), days = 7) {
+  return Array.from({ length: days }, (_, i) => {
+    const day = shift(date, i - (days - 1));
+    const key = dayKey(day);
+    return {
+      key,
+      date: day,
+      result: stats.daily.results[key] ?? null,
+      today: i === days - 1,
+    };
+  });
+}
+
 // The day a daily game counts for: the date it was dealt for, however late it
 // is finished. A date still to come counts as today.
 export function playedOn(key: string | null, now = new Date()) {

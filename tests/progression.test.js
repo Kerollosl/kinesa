@@ -363,6 +363,45 @@ test("a daily finished late counts for the day it was dealt", async () => {
   assert.deepEqual([late.usedFreeze, late.earnedFreeze], [false, false]);
 });
 
+test("the last seven days line up with their daily results, today last", async () => {
+  const { dailyWeek } = await import("../src/daily.ts");
+  const { dayKey } = await import("../src/calendar.ts");
+  const stats = migrateStats(null);
+  stats.daily.results = {
+    "2027-03-01": { correct: 5, total: 5, score: 700 },
+    "2027-02-27": { correct: 2, total: 5, score: 200 },
+    // Older than a week: not on the strip.
+    "2027-02-20": { correct: 4, total: 5, score: 400 },
+  };
+  // 3 March 2027, across the end of February.
+  const week = dailyWeek(stats, new Date(2027, 2, 3, 22, 15));
+  assert.deepEqual(
+    week.map((d) => d.key),
+    [
+      "2027-02-25",
+      "2027-02-26",
+      "2027-02-27",
+      "2027-02-28",
+      "2027-03-01",
+      "2027-03-02",
+      "2027-03-03",
+    ],
+  );
+  assert.deepEqual(
+    week.map((d) => d.result?.correct ?? null),
+    [null, null, 2, null, 5, null, null],
+  );
+  assert.deepEqual(
+    week.map((d) => d.today),
+    [false, false, false, false, false, false, true],
+  );
+  assert.deepEqual(
+    week.map((d) => dayKey(d.date)),
+    week.map((d) => d.key),
+  );
+  assert.equal(dailyWeek(migrateStats(null)).length, 7);
+});
+
 test("question plans survive save and restore and must reference real questions", () => {
   const plan = [
     questions[0].id,

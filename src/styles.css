@@ -2358,6 +2358,78 @@ svg {
   line-height: 1.2;
   opacity: 0.8;
 }
+.daily-card h2 {
+  margin-bottom: 12px;
+}
+.week,
+.daily-facts {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.week {
+  grid-template-columns: repeat(7, 1fr);
+  padding: 14px 10px 12px;
+  border-radius: 22px 22px 0 0;
+  background: rgba(255, 255, 255, 0.08);
+}
+.week li {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+.week-day {
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0.8;
+}
+.week-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.week .is-played .week-mark {
+  border-color: var(--linen-50);
+  background: var(--linen-50);
+  color: var(--ink-900);
+}
+.week .is-today .week-day {
+  color: #fff;
+  opacity: 1;
+}
+.week .is-today:not(.is-played) .week-mark {
+  border-color: #fff;
+}
+.daily-facts {
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0 10px 14px;
+  border-radius: 0 0 22px 22px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.daily-facts li {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  text-align: center;
+}
+.daily-facts strong {
+  color: #fff;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.daily-facts span {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  opacity: 0.8;
+}
 .medal-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

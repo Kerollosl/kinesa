@@ -10,11 +10,57 @@ import {
 import { categories } from "../data.ts";
 import { CategoryIcon } from "./Wheel.tsx";
 import { MASTERY, levelInfo, masteryFor, nextMastery } from "../progress.ts";
-import { dailyStatus } from "../daily.ts";
+import { dailyStatus, dailyWeek } from "../daily.ts";
 import AboutLinks from "./AboutLinks.tsx";
 import type { Stats } from "../types.ts";
 
-// Level, a few numbers, and Bronze → Silver → Gold in every category.
+const weekday = (date: Date, width: "narrow" | "long") =>
+  new Intl.DateTimeFormat("en", { weekday: width }).format(date);
+
+// Today's 5 over the last week: right answers on the days played, then the streak.
+function DailyWeek({ stats }: { stats: Stats }) {
+  const daily = dailyStatus(stats);
+  return (
+    <section className="daily-card" aria-labelledby="daily-title">
+      <h2 id="daily-title">Today’s 5</h2>
+      <ol className="week" aria-label="Last 7 days">
+        {dailyWeek(stats).map(({ key, date, result, today }) => (
+          <li
+            key={key}
+            className={`${result ? "is-played" : ""} ${today ? "is-today" : ""}`}
+          >
+            <span className="week-day" aria-hidden="true">
+              {weekday(date, "narrow")}
+            </span>
+            <span className="week-mark" aria-hidden="true">
+              {result ? result.correct : ""}
+            </span>
+            <span className="sr-only">
+              {today ? "Today" : weekday(date, "long")}:{" "}
+              {result ? `${result.correct} of ${result.total}` : "not played"}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <ul className="daily-facts">
+        {(
+          [
+            [daily.streak, "Day streak"],
+            [daily.best, "Longest"],
+            [daily.freezes, daily.freezes === 1 ? "Freeze" : "Freezes"],
+          ] as [number, string][]
+        ).map(([value, label]) => (
+          <li key={label}>
+            <strong>{value}</strong>
+            <span>{label}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+// Level, a few numbers, the daily week, and Bronze → Silver → Gold in every category.
 export default function Collection({
   stats,
   onPlay,
@@ -23,7 +69,6 @@ export default function Collection({
   onPlay: () => void;
 }) {
   const level = levelInfo(stats.xp);
-  const daily = dailyStatus(stats);
   const gold = MASTERY[0].min;
   return (
     <div className="page trophies">
@@ -55,7 +100,7 @@ export default function Collection({
             [Gamepad2, stats.games, "Games"],
             [Trophy, stats.wins, "Wins"],
             [Zap, stats.correct, "Right answers"],
-            [Flame, daily.streak, "Day streak"],
+            [Flame, stats.bestStreak, "Best run"],
           ] as [LucideIcon, number, string][]
         ).map(([Icon, value, label]) => (
           <li key={label}>
@@ -65,6 +110,7 @@ export default function Collection({
           </li>
         ))}
       </ul>
+      <DailyWeek stats={stats} />
       <h2>Category medals</h2>
       <ul className="medal-list">
         {categories.map((c) => {

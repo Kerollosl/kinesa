@@ -176,6 +176,66 @@ test("Trophies show real progress and survive a refresh", async ({ page }) => {
   await expect(page.locator(".level-card")).toContainText("Level 2");
 });
 
+test("Trophies show the daily week, streaks, freezes and best run", async ({
+  page,
+}) => {
+  // Wednesday 10 March 2027.
+  await page.clock.setFixedTime(new Date(2027, 2, 10, 12));
+  await page.addInitScript(() =>
+    localStorage.setItem(
+      "kinesa-stats",
+      JSON.stringify({
+        version: 2,
+        games: 9,
+        wins: 4,
+        correct: 61,
+        badges: ["bible"],
+        xp: 900,
+        bestStreak: 7,
+        categoryCorrect: { bible: 6 },
+        daily: {
+          lastDate: "2027-03-09",
+          streak: 3,
+          best: 9,
+          freezes: 1,
+          results: {
+            "2027-03-09": { correct: 4, total: 5, score: 520 },
+            "2027-03-08": { correct: 5, total: 5, score: 700 },
+            "2027-03-07": { correct: 2, total: 5, score: 220 },
+            "2027-03-04": { correct: 3, total: 5, score: 320 },
+            "2027-02-20": { correct: 1, total: 5, score: 100 },
+          },
+        },
+      }),
+    ),
+  );
+  await page.goto("/#collection");
+  await expect(page.locator(".stat-grid")).toContainText("7Best run");
+  await expect(
+    page.getByRole("heading", { name: "Today’s 5", level: 2 }),
+  ).toBeVisible();
+  const days = page.locator(".week li");
+  await expect(days).toHaveCount(7);
+  // Thursday to Wednesday, oldest first: 3 · · 2 5 4 and today still open.
+  await expect(page.locator(".week-mark")).toHaveText([
+    "3",
+    "",
+    "",
+    "2",
+    "5",
+    "4",
+    "",
+  ]);
+  await expect(days.nth(0)).toContainText("Thursday: 3 of 5");
+  await expect(days.nth(1)).toContainText("Friday: not played");
+  await expect(days.nth(6)).toContainText("Today: not played");
+  await expect(days.nth(6)).toHaveClass(/is-today/);
+  const facts = page.locator(".daily-facts");
+  await expect(facts).toContainText("3Day streak");
+  await expect(facts).toContainText("9Longest");
+  await expect(facts).toContainText("1Freeze");
+});
+
 test("placeholder privacy and support links stay hidden", async ({ page }) => {
   await page.goto("/#collection");
   await expect(page.locator(".fine.about")).toContainText("Coptic Trivia");
