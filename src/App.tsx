@@ -607,6 +607,20 @@ export default function App() {
       }
       botPlans.current = { key: questionKey, plans };
     }
+    // A reload during the lock beat saves a locked-in pick with no reveal on
+    // the way. Without a clock nothing else would end the question, so reveal
+    // it when play resumes.
+    if (
+      current?.phase === "question" &&
+      isSimultaneous(current) &&
+      current.answers[activeIndex(current)]
+    ) {
+      clearTimeout(revealTimer.current);
+      revealTimer.current = setTimeout(
+        reveal,
+        reducedMotion() ? 120 : LOCK_BEAT_MS,
+      );
+    }
     let warned = 0;
     const tick = () => {
       const g = gameRef.current;

@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { createGame } from "../../src/engine.ts";
 import { questions, saved, seed, vsBot } from "./helpers.js";
 
 test("rapid keyboard input credits one answer once", async ({ page }) => {
@@ -84,4 +85,29 @@ test("a new game never replaces an unfinished one without asking", async ({
     .getByRole("button", { name: "New game" })
     .click();
   await expect(page.getByRole("heading", { name: "Your turn" })).toBeVisible();
+});
+
+test("a reload after locking an answer still reveals it", async ({ page }) => {
+  // What a reload during the lock beat saves: the pick is in, nothing is
+  // revealed yet. Easy play has no clock to end the question instead.
+  const question = questions.find((q) => q.category === "feasts");
+  const game = {
+    ...createGame([{ name: "You" }, { name: "Mina", isBot: true }], () => 0.5, {
+      structure: "simultaneous",
+      settings: { tier: "easy", category: "feasts", questions: 10 },
+    }),
+    phase: "question",
+    question,
+    used: [question.id],
+    answers: { 0: { choice: question.correct, msLeft: 0 } },
+  };
+  await seed(page, game);
+  await page.getByRole("button", { name: /Continue/ }).click();
+  await expect(page.locator(".qv-card h1")).toHaveText(question.text);
+  await expect(page.locator(".sheet h2")).toHaveText("Correct!");
+  const { match, stats } = await saved(page);
+  expect(match.game.players[0].correct).toBe(1);
+  expect(stats.correct).toBe(1);
+  await page.getByRole("button", { name: /Next question/ }).click();
+  await expect(page.locator(".answer:not([disabled])")).toHaveCount(4);
 });
