@@ -40,6 +40,17 @@ test("Today’s five plays once a day and then shows done", async ({ page }) => 
   expect(stats.daily.streak).toBe(1);
 });
 
+test("Home counts down to the next feast across the Coptic leap day", async ({
+  page,
+}) => {
+  // 6 Nasie 1743: Nayrouz is the next day.
+  await page.clock.setFixedTime(new Date(2027, 8, 11, 12));
+  await page.goto("/");
+  await expect(page.locator(".home-day")).toHaveText(
+    "6 Nasie 1743 AM · Nayrouz tomorrow",
+  );
+});
+
 test("Trophies show real progress and survive a refresh", async ({ page }) => {
   await page.addInitScript(() =>
     localStorage.setItem(

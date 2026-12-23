@@ -15,7 +15,12 @@ import {
   roundCount,
 } from "../engine.ts";
 import { isClassic } from "../classic.ts";
-import { churchSeason, formatCoptic, nextFeast } from "../calendar.ts";
+import {
+  churchSeason,
+  feastCountdown,
+  formatCoptic,
+  nextFeast,
+} from "../calendar.ts";
 import { DAILY_LENGTH, dailyStatus } from "../daily.ts";
 import { CategoryPips } from "./play/Pips.tsx";
 import { Avatar, BotTag } from "./play/Parts.tsx";
@@ -99,9 +104,7 @@ export default function Home({
   const { coptic, feast, season } = churchSeason(today);
   const coming = !feast && !season ? nextFeast(today) : null;
   const note =
-    feast?.name ||
-    season?.name ||
-    (coming ? `${coming.name} in ${coming.days} days` : "");
+    feast?.name || season?.name || (coming ? feastCountdown(coming) : "");
   return (
     <div className="home">
       <h1 className="sr-only">Kinesa: Coptic trivia</h1>

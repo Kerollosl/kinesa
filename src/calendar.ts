@@ -251,13 +251,25 @@ export function churchSeason(date = new Date()) {
 // Days until the next fixed feast, for a gentle "coming up" line.
 export function nextFeast(date = new Date()) {
   const today = toFixed(date);
-  const candidates = FIXED_FEASTS.flatMap((f) => {
-    const thisYear = toFixed(feastDate(f, date));
-    const nextYear = toFixed(feastDate(f, addDays(date, 366)));
-    return [thisYear, nextYear]
+  const { year } = copticDate(date);
+  // This year's date and next year's, counted in each feast's own calendar:
+  // a fixed number of days ahead can step over a whole year at its turn.
+  const candidates = FIXED_FEASTS.flatMap((f) =>
+    [0, 1]
+      .map((n) =>
+        f.gregorian
+          ? toFixed(
+              new Date(
+                date.getFullYear() + n,
+                f.gregorian[0] - 1,
+                f.gregorian[1],
+              ),
+            )
+          : fixedFromCoptic(year + n, f.month, f.day),
+      )
       .filter((rd) => rd > today)
-      .map((rd) => ({ ...f, rd }));
-  });
+      .map((rd) => ({ ...f, rd })),
+  );
   const soonest = candidates.sort((a, b) => a.rd - b.rd)[0];
   return soonest
     ? {
@@ -267,6 +279,14 @@ export function nextFeast(date = new Date()) {
       }
     : null;
 }
+// "Nayrouz tomorrow", "Nayrouz in 12 days".
+export const feastCountdown = ({
+  name,
+  days,
+}: {
+  name: string;
+  days: number;
+}) => (days === 1 ? `${name} tomorrow` : `${name} in ${days} days`);
 
 // Local calendar day as YYYY-MM-DD.
 export const dayKey = (date = new Date()) =>

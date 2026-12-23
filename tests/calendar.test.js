@@ -6,6 +6,7 @@ import {
   orthodoxPascha,
   churchSeason,
   nextFeast,
+  feastCountdown,
   dayKey,
 } from "../src/calendar.ts";
 
@@ -75,4 +76,50 @@ test("the next fixed feast is counted in days", () => {
   assert.equal(next.name, "Feast of the Nativity");
   assert.equal(ymd(next.date), "2027-01-07");
   assert.equal(next.days, 61);
+});
+
+test("the next feast is found across the turn of the Gregorian and Coptic years", () => {
+  // The year after 2026 is not a leap year: 366 days on skips 7 January 2027.
+  const nativity = nextFeast(d(2026, 12, 31));
+  assert.equal(nativity.name, "Feast of the Nativity");
+  assert.equal(ymd(nativity.date), "2027-01-07");
+  assert.equal(nativity.days, 7);
+  // 6 Nasie 1743, the leap day before Nayrouz.
+  const nayrouz = nextFeast(d(2027, 9, 11));
+  assert.equal(nayrouz.name, "Nayrouz");
+  assert.equal(ymd(nayrouz.date), "2027-09-12");
+  assert.equal(nayrouz.days, 1);
+  // Day by day for ten years: the countdown falls by one until the feast.
+  for (
+    let day = d(2023, 1, 1);
+    day < d(2033, 1, 1);
+    day = d(day.getFullYear(), day.getMonth() + 1, day.getDate() + 1)
+  ) {
+    const next = nextFeast(day);
+    const tomorrow = d(
+      day.getFullYear(),
+      day.getMonth() + 1,
+      day.getDate() + 1,
+    );
+    assert.ok(next.days >= 1, ymd(day));
+    if (next.days === 1)
+      assert.equal(churchSeason(tomorrow).feast?.name, next.name, ymd(day));
+    else
+      assert.deepEqual(
+        [nextFeast(tomorrow).name, nextFeast(tomorrow).days],
+        [next.name, next.days - 1],
+        ymd(day),
+      );
+  }
+});
+
+test("a feast one day away reads as tomorrow", () => {
+  assert.equal(
+    feastCountdown({ name: "Nayrouz", days: 1 }),
+    "Nayrouz tomorrow",
+  );
+  assert.equal(
+    feastCountdown({ name: "Nayrouz", days: 12 }),
+    "Nayrouz in 12 days",
+  );
 });
