@@ -15,6 +15,7 @@ import type {
   AnyGame,
   ClassicGame,
   Game,
+  MatchMeta,
   MatchMode,
   RivalStep,
   SavedMatch,
@@ -24,6 +25,7 @@ import type {
 // functions below take it as `any`, check every field and return typed games.
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const KEY = "kinesa-match";
+const META_KEY = "kinesa-match-meta";
 export const MATCH_VERSION = 2;
 const PHASES: string[] = ["spin", "question", "reveal", "handoff", "standings"];
 const isCount = (n: unknown, max = Infinity): n is number =>
@@ -299,6 +301,44 @@ function restoreClassic(mode: MatchMode, g: any): SavedMatch | null {
 /* eslint-enable @typescript-eslint/no-explicit-any */
 
 export const loadMatch = () => restoreMatch(readSaved(KEY, null));
+
+// Where the player's progress stood when the match began, for the results
+// screen. Checked like the match itself: a damaged one is dropped, not shown.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function restoreMeta(value: any): MatchMeta | null {
+  if (
+    !value ||
+    typeof value !== "object" ||
+    !isCount(value.xpStart) ||
+    !Array.isArray(value.badgesStart) ||
+    !value.categoryStart ||
+    typeof value.categoryStart !== "object" ||
+    Array.isArray(value.categoryStart)
+  )
+    return null;
+  const outcome = value.dailyOutcome;
+  return {
+    xpStart: value.xpStart,
+    badgesStart: [...new Set<string>(value.badgesStart.filter(validCategory))],
+    categoryStart: Object.fromEntries(
+      Object.entries(value.categoryStart).filter(
+        (entry): entry is [string, number] =>
+          validCategory(entry[0]) && isCount(entry[1]),
+      ),
+    ),
+    ...(outcome &&
+    typeof outcome.usedFreeze === "boolean" &&
+    typeof outcome.earnedFreeze === "boolean"
+      ? {
+          dailyOutcome: {
+            usedFreeze: outcome.usedFreeze,
+            earnedFreeze: outcome.earnedFreeze,
+          },
+        }
+      : {}),
+  };
+}
+export const loadMeta = () => restoreMeta(readSaved(META_KEY, null));
 export function persistMatch(game: AnyGame | null, mode: MatchMode) {
   return saveLocal(
     KEY,

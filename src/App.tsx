@@ -31,7 +31,7 @@ import {
 } from "./components/Dialogs.tsx";
 import { rotationFor } from "./components/Wheel.tsx";
 import { CopticCross } from "./components/Ornaments.tsx";
-import { loadMatch, persistMatch } from "./session.ts";
+import { loadMatch, loadMeta, persistMatch } from "./session.ts";
 import { categories, questions } from "./data.ts";
 import {
   TIMEOUT,
@@ -156,11 +156,9 @@ export default function App() {
     if (!saveStats(next)) warnStorage();
     setStatsState(next);
   };
-  // Saved metadata is only trusted as far as the screens that read it.
+  // The saved baseline is checked on load; a damaged one is dropped.
   const [matchMeta, setMatchMeta] = useState<MatchMeta | null>(() =>
-    savedMatch
-      ? (readSaved("kinesa-match-meta", null) as MatchMeta | null)
-      : null,
+    savedMatch ? loadMeta() : null,
   );
   const [canSave, setCanSave] = useState(true);
   const [tabActive, setTabActive] = useState(() => !document.hidden);

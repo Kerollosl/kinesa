@@ -173,6 +173,26 @@ test("results offer a review of missed questions, also on a save from before it"
   await expect(page.locator(".results .btn-go")).toHaveCount(1);
 });
 
+for (const [name, meta, levelRows] of [
+  ["damaged", {}, 0],
+  ["sound", { xpStart: 0, badgesStart: [], categoryStart: {} }, 1],
+])
+  test(`results open with a ${name} saved baseline`, async ({ page }) => {
+    await page.addInitScript(
+      (value) =>
+        localStorage.setItem("kinesa-match-meta", JSON.stringify(value)),
+      meta,
+    );
+    await seed(page, vsBot({ question: questions[20], round: 15 }));
+    await page.getByRole("button", { name: /Continue/ }).click();
+    await answerWrong(page);
+    await page.getByRole("button", { name: "Mina’s turn" }).click();
+    await page.getByRole("button", { name: "See results" }).click();
+    await expect(page.locator(".results h1")).toBeVisible();
+    await expect(page.locator(".level-row")).toHaveCount(levelRows);
+    await expect(page.getByText("Something went wrong")).toHaveCount(0);
+  });
+
 test("friends pass the phone between turns behind a cover", async ({
   page,
 }) => {

@@ -429,6 +429,47 @@ test("a freeze is only spent on a streak that is still alive", async () => {
   }
 });
 
+test("a saved match baseline is checked on load and dropped when damaged", async () => {
+  const { restoreMeta } = await import("../src/session.ts");
+  const good = {
+    xpStart: 300,
+    badgesStart: ["bible"],
+    categoryStart: { bible: 4 },
+  };
+  assert.deepEqual(restoreMeta(good), good);
+  const outcome = { usedFreeze: true, earnedFreeze: false };
+  assert.deepEqual(restoreMeta({ ...good, dailyOutcome: outcome }), {
+    ...good,
+    dailyOutcome: outcome,
+  });
+  for (const damaged of [
+    null,
+    undefined,
+    {},
+    [],
+    "meta",
+    7,
+    { ...good, xpStart: "300" },
+    { ...good, xpStart: -1 },
+    { ...good, badgesStart: "bible" },
+    { ...good, badgesStart: undefined },
+    { ...good, categoryStart: null },
+    { ...good, categoryStart: [4] },
+  ])
+    assert.equal(restoreMeta(damaged), null, JSON.stringify(damaged));
+  // Unknown entries are dropped; the rest is kept.
+  assert.deepEqual(
+    restoreMeta({
+      xpStart: 300,
+      badgesStart: ["bible", "made-up", 7, "bible"],
+      categoryStart: { bible: 4, "made-up": 2, history: -1, saints: "3" },
+      dailyOutcome: { usedFreeze: "yes" },
+      extra: true,
+    }),
+    good,
+  );
+});
+
 test("a daily finished late counts for the day it was dealt", async () => {
   const { playedOn, recordDaily, dailyStatus } =
     await import("../src/daily.ts");
