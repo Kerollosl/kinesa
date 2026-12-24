@@ -275,6 +275,40 @@ for (const lastDate of ["2027-03-24", "9999-99-99"])
     expect([daily.lastDate, daily.streak]).toEqual(["2027-03-10", 1]);
   });
 
+for (const [name, day, headline] of [
+  ["today’s five", new Date(2027, 2, 10), "Today: 5/5"],
+  ["an earlier day’s five", new Date(2027, 2, 9), "Daily: 5/5"],
+])
+  test(`the share image for ${name} says "${headline}"`, async ({ page }) => {
+    await page.clock.setFixedTime(new Date(2027, 2, 10, 12));
+    // Note every line of text drawn on a canvas.
+    await page.addInitScript(() => {
+      const draw = CanvasRenderingContext2D.prototype.fillText;
+      window.drawn = [];
+      CanvasRenderingContext2D.prototype.fillText = function (text, ...rest) {
+        window.drawn.push(String(text));
+        return draw.call(this, text, ...rest);
+      };
+    });
+    await seedDaily(page, day, {
+      lastDate: null,
+      streak: 0,
+      best: 0,
+      freezes: 0,
+      results: {},
+    });
+    await page.getByRole("button", { name: /Continue/ }).click();
+    await finishFive(page);
+    const download = page.waitForEvent("download");
+    await page.getByRole("button", { name: "Share result" }).click();
+    await download;
+    const drawn = await page.evaluate(() => window.drawn);
+    expect(drawn).toContain(headline);
+    expect(drawn.filter((text) => /^(Today|Daily):/.test(text))).toEqual([
+      headline,
+    ]);
+  });
+
 test("Home counts down to the next feast across the Coptic leap day", async ({
   page,
 }) => {

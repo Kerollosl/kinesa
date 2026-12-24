@@ -319,6 +319,7 @@ const Results = forwardRef<
         : `${winners[0].name} wins!`;
   // A five finished on a later day counted for its own date; today's is still open.
   const today = dailyStatus(stats);
+  const ownDay = game.settings?.daily ?? today.key;
   const sub = daily
     ? matchMeta?.dailyOutcome?.usedFreeze
       ? "A streak freeze covered the day you missed."
@@ -344,7 +345,7 @@ const Results = forwardRef<
     try {
       const blob = await renderShareCard({
         headline: daily
-          ? `Today: ${me.correct}/${total}`
+          ? `${ownDay === today.key ? "Today" : "Daily"}: ${me.correct}/${total}`
           : classic
             ? tie
               ? "A tie!"
