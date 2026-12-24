@@ -49,10 +49,16 @@ function afterFirstPaint(then: () => void): () => void {
 // connection with this. Returns a way to call it off, for a player who leaves
 // Home first.
 export function warmCompanionArtWhenIdle(): () => void {
-  const connection = (navigator as { connection?: { saveData?: boolean } })
-    .connection;
-  if (warmed || connection?.saveData || typeof Image !== "function")
-    return () => {};
+  const connection = (
+    navigator as {
+      connection?: { saveData?: boolean; effectiveType?: string };
+    }
+  ).connection;
+  // Not for someone saving data, or on a connection too slow to spare it.
+  const sparing =
+    connection?.saveData ||
+    ["slow-2g", "2g"].includes(connection?.effectiveType ?? "");
+  if (warmed || sparing || typeof Image !== "function") return () => {};
   let off = false;
   let cancel = () => {};
   const idle = () => {

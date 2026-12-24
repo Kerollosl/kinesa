@@ -285,22 +285,29 @@ test("Home fetches the companion art once idle, so a game starts with it", async
   expect(art).toHaveLength(3);
 });
 
-test("with Save-Data on, the art waits for a screen that shows it", async ({
-  page,
-}) => {
-  await page.addInitScript(() =>
-    Object.defineProperty(navigator, "connection", {
-      value: { saveData: true },
-      configurable: true,
-    }),
-  );
-  const art = watchArt(page);
-  await page.goto("/");
-  await expect(
-    page.getByRole("button", { name: "Play", exact: true }),
-  ).toBeVisible();
-  await page.waitForTimeout(3000);
-  expect(art).toHaveLength(0);
-  await page.getByRole("button", { name: "Play", exact: true }).click();
-  await expect.poll(() => art.length).toBeGreaterThan(0);
-});
+for (const [name, connection] of [
+  ["Save-Data on", { saveData: true, effectiveType: "4g" }],
+  ["a 2g connection", { saveData: false, effectiveType: "2g" }],
+  ["a slow-2g connection", { saveData: false, effectiveType: "slow-2g" }],
+])
+  test(`with ${name}, the art waits for a screen that shows it`, async ({
+    page,
+  }) => {
+    await page.addInitScript(
+      (value) =>
+        Object.defineProperty(navigator, "connection", {
+          value,
+          configurable: true,
+        }),
+      connection,
+    );
+    const art = watchArt(page);
+    await page.goto("/");
+    await expect(
+      page.getByRole("button", { name: "Play", exact: true }),
+    ).toBeVisible();
+    await page.waitForTimeout(3000);
+    expect(art).toHaveLength(0);
+    await page.getByRole("button", { name: "Play", exact: true }).click();
+    await expect.poll(() => art.length).toBeGreaterThan(0);
+  });
