@@ -7,6 +7,7 @@ import { spotlight } from "../daily.ts";
 import { questions } from "../data.ts";
 import { activeIndex } from "../engine.ts";
 import { Avatar } from "./play/Parts.tsx";
+import { APP_NAME, SUPPORT_URL, isLink } from "../appInfo.ts";
 import type { AnyGame, Category, Stats } from "../types.ts";
 
 const RULES: [LucideIcon | ComponentType<{ size?: number }>, string][] = [
@@ -35,6 +36,43 @@ export function HelpDialog({ onDone }: { onDone: () => void }) {
       </ol>
       <p className="fine">
         Stuck? 50/50 removes two wrong answers, twice a game.
+      </p>
+      <button className="btn btn-go btn-block" onClick={onDone}>
+        Got it
+      </button>
+    </div>
+  );
+}
+
+// Every sentence describes what the code does; change them together.
+export function PrivacyDialog({ onDone }: { onDone: () => void }) {
+  return (
+    <div className="dialog privacy">
+      <h2 id="modal-title">Privacy</h2>
+      <p className="dialog-lead">
+        {APP_NAME} saves your progress, settings, nickname, recently seen
+        questions and unfinished game on this device. An unfinished game
+        includes the names of everyone playing.
+      </p>
+      <p className="dialog-lead">
+        There are no accounts, ads, analytics or tracking, and the game does not
+        contact any outside service.
+      </p>
+      <p className="dialog-lead">
+        If you share a result, its picture and a line of text go only where you
+        choose. They can include the winner’s name. If sharing is not available,
+        the picture is downloaded instead.
+      </p>
+      {isLink(SUPPORT_URL) && (
+        <p className="dialog-lead">
+          The support form is separate: what you write there, and an email
+          address if you choose to give one, goes to the developer through
+          Google Forms.
+        </p>
+      )}
+      <p className="dialog-lead">
+        To delete the saved data, clear this site’s data in your browser
+        settings.
       </p>
       <button className="btn btn-go btn-block" onClick={onDone}>
         Got it

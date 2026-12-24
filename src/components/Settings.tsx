@@ -11,11 +11,13 @@ export default function Settings({
   sound,
   onSound,
   onHelp,
+  onPrivacy,
   onDone,
 }: {
   sound: boolean;
   onSound: (on: boolean) => void;
   onHelp: () => void;
+  onPrivacy: () => void;
   onDone: () => void;
 }) {
   const prefs = loadPrefs();
@@ -77,7 +79,7 @@ export default function Settings({
         <HelpCircle size={18} aria-hidden="true" /> How to play
       </button>
       <p className="fine">
-        Progress stays on this device. <AboutLinks />
+        Progress stays on this device. <AboutLinks onPrivacy={onPrivacy} />
       </p>
     </form>
   );

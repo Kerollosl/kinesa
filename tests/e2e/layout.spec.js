@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { questions, seed, vsBot } from "./helpers.js";
+import { questions, seed, vsBot, withSupportUrl } from "./helpers.js";
 
 // No sideways scroll, readable text and thumb-sized targets on every screen.
 async function check(page) {
@@ -52,6 +52,8 @@ for (const [width, height] of [
 ]) {
   test(`screens fit at ${width}×${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
+    // The support link and its sentence make these screens their longest.
+    await withSupportUrl(page, "https://example.org/support");
     // A long daily streak and a two-digit level: the widest the header gets.
     await page.addInitScript(() => {
       const now = new Date();
@@ -107,6 +109,26 @@ for (const [width, height] of [
       );
       await expect(page.getByRole("heading", { name: tab })).toBeVisible();
       await check(page);
+    }
+    // Privacy, first from Trophies and then from Settings, all of it in reach.
+    for (const fromSettings of [false, true]) {
+      if (fromSettings)
+        await page.getByRole("button", { name: "Settings" }).click();
+      const open = page.getByRole("button", { name: "Privacy" }).last();
+      const target = await open.boundingBox();
+      expect(Math.min(target.width, target.height)).toBeGreaterThanOrEqual(40);
+      await open.click();
+      const dialog = page.getByRole("dialog", { name: "Privacy" });
+      await expect(dialog).toBeVisible();
+      await check(page);
+      const modal = await dialog.boundingBox();
+      expect(modal.y).toBeGreaterThanOrEqual(0);
+      expect(modal.y + modal.height).toBeLessThanOrEqual(height);
+      expect(
+        await dialog.evaluate((el) => el.scrollWidth - el.clientWidth),
+      ).toBeLessThanOrEqual(0);
+      await dialog.getByRole("button", { name: "Got it" }).click();
+      await expect(dialog).toHaveCount(0);
     }
   });
 }

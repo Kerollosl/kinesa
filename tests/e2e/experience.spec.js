@@ -10,6 +10,7 @@ import {
   saved,
   seed,
   spinToQuestion,
+  withSupportUrl,
 } from "./helpers.js";
 
 test("a category opens a short card and plays ten of its questions", async ({
@@ -405,14 +406,146 @@ test("Trophies show the daily week, streaks, freezes and best run", async ({
   await expect(facts).toContainText("1Freeze");
 });
 
-test("placeholder privacy and support links stay hidden", async ({ page }) => {
+const SUPPORT_SENTENCE =
+  "The support form is separate: what you write there, and an email address if you choose to give one, goes to the developer through Google Forms.";
+
+for (const [name, url, count] of [
+  ["a placeholder support address is not mentioned", "TODO_SUPPORT_URL", 0],
+  [
+    "a real support address is linked and explained",
+    "https://example.org/support",
+    1,
+  ],
+]) {
+  test(name, async ({ page }) => {
+    await withSupportUrl(page, url);
+    await page.goto("/#collection");
+    const about = page.locator(".fine.about");
+    await expect(about).toContainText("Coptic Trivia");
+    await expect(about.getByRole("link")).toHaveCount(count);
+    await expect(page.locator("a[href*='TODO']")).toHaveCount(0);
+    if (count)
+      await expect(
+        about.getByRole("link", { name: "Support" }),
+      ).toHaveAttribute("href", url);
+    await page.getByRole("button", { name: "Settings" }).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.locator(".fine")).toContainText("Coptic Trivia");
+    await expect(dialog.getByRole("link")).toHaveCount(count);
+    await dialog.getByRole("button", { name: "Privacy" }).click();
+    await expect(dialog).toContainText("There are no accounts");
+    await expect(dialog.getByText(SUPPORT_SENTENCE)).toHaveCount(count);
+    await expect(dialog.getByText(/support/i)).toHaveCount(count);
+  });
+}
+
+test("Privacy opens offline from Trophies and gives focus back", async ({
+  page,
+  context,
+}) => {
   await page.goto("/#collection");
-  await expect(page.locator(".fine.about")).toContainText("Coptic Trivia");
-  await expect(page.locator("a[href*='TODO']")).toHaveCount(0);
-  await page.getByRole("button", { name: "Settings" }).click();
+  await page.evaluate(() => document.fonts.ready);
+  await context.setOffline(true);
+  const privacy = page.getByRole("button", { name: "Privacy" });
+  const dialog = page.getByRole("dialog", { name: "Privacy" });
+  await privacy.focus();
+  await page.keyboard.press("Enter");
+  await expect(dialog).toContainText("saves your progress");
+  await expect(dialog).toBeFocused();
+  // Tab goes round inside the dialog and never reaches the page behind it.
+  const close = dialog.getByRole("button", { name: "Close" });
+  const done = dialog.getByRole("button", { name: "Got it" });
+  await page.keyboard.press("Tab");
+  await expect(close).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(done).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(close).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(done).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(dialog).toHaveCount(0);
+  await expect(privacy).toBeFocused();
+  await privacy.click();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(privacy).toBeFocused();
+});
+
+test("Privacy replaces Settings, takes focus, and closes to the page", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const settings = page.getByRole("button", { name: "Settings" });
+  await settings.click();
   const dialog = page.getByRole("dialog");
-  await expect(dialog.locator(".fine")).toContainText("Coptic Trivia");
-  await expect(dialog.getByRole("link")).toHaveCount(0);
+  await dialog.getByLabel("Your name").fill("Kiro");
+  await dialog.getByRole("button", { name: "Privacy" }).focus();
+  await page.keyboard.press("Enter");
+  // One dialog, not two stacked, and the keyboard is inside it.
+  await expect(dialog).toHaveCount(1);
+  await expect(dialog).toHaveAccessibleName("Privacy");
+  await expect(dialog).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(dialog.getByRole("button", { name: "Got it" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(settings).toBeFocused();
+  // The name typed before opening it was kept.
+  await settings.click();
+  await expect(dialog.getByLabel("Your name")).toHaveValue("Kiro");
+});
+
+// What the Privacy dialog says, checked against the running app.
+test("the game asks only its own address for anything", async ({ page }) => {
+  const outside = [];
+  const own = [];
+  await page.addInitScript(() => {
+    // No share sheet, so the picture is made and downloaded.
+    Object.defineProperty(navigator, "canShare", { value: undefined });
+  });
+  await page.goto("/");
+  const { host } = new URL(page.url());
+  const note = (address) => {
+    const url = new URL(address);
+    if (["blob:", "data:"].includes(url.protocol)) return;
+    (url.host === host ? own : outside).push(address);
+  };
+  page.on("request", (request) => note(request.url()));
+  page.on("websocket", (socket) => note(socket.url()));
+  await page.reload();
+  await page.getByRole("button", { name: "Today’s 5" }).click();
+  for (;;) {
+    await answerWrong(page);
+    const next = page.locator(".sheet .btn");
+    const last = (await next.textContent()).includes("See results");
+    await next.click();
+    if (last) break;
+    await expect(page.locator(".qv-card h1")).toBeVisible();
+  }
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: /Share/ }).click();
+  expect((await download).suggestedFilename()).toBe("kinesa-result.png");
+  expect(own.length).toBeGreaterThan(0);
+  expect(outside).toEqual([]);
+  expect(await page.context().cookies()).toEqual([]);
+});
+
+test("names of friends are saved only with the unfinished game", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Friends/ }).click();
+  await page.locator(".lobby-row input").nth(0).fill("Kiro");
+  await page.locator(".lobby-row input").nth(1).fill("Marina-Friend");
+  await page.getByRole("button", { name: "Start" }).click();
+  await expect(page.locator(".scoreboard .seat")).toHaveCount(2);
+  const holding = await page.evaluate(() =>
+    Object.keys(localStorage).filter((key) =>
+      localStorage.getItem(key).includes("Marina-Friend"),
+    ),
+  );
+  expect(holding).toEqual(["kinesa-match"]);
 });
 
 test("Settings save level and length, and the next game uses them", async ({

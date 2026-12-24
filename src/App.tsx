@@ -26,6 +26,7 @@ import Collection from "./components/Collection.tsx";
 import Settings from "./components/Settings.tsx";
 import {
   HelpDialog,
+  PrivacyDialog,
   CategoryDialog,
   ReplaceDialog,
 } from "./components/Dialogs.tsx";
@@ -107,6 +108,7 @@ const isPage = (value: string): value is Page => PAGES.includes(value);
 type ModalState =
   | { type: "settings" }
   | { type: "help" }
+  | { type: "privacy" }
   | { type: "category"; category: Category }
   | { type: "replace-match"; prepared: AnyGame; nextMode: MatchMode };
 
@@ -925,7 +927,13 @@ export default function App() {
             onOpen={(category) => setModal({ type: "category", category })}
           />
         )}
-        {page === "collection" && <Collection stats={stats} onPlay={playNow} />}
+        {page === "collection" && (
+          <Collection
+            stats={stats}
+            onPlay={playNow}
+            onPrivacy={() => setModal({ type: "privacy" })}
+          />
+        )}
         {page === "game" &&
           game &&
           (isClassic(game) ? (
@@ -997,6 +1005,7 @@ export default function App() {
       </div>
       {modal && (
         <Modal
+          view={modal.type}
           onClose={() => setModal(null)}
           returnFocus={modalTrigger.current}
         >
@@ -1005,11 +1014,15 @@ export default function App() {
               sound={sound}
               onSound={(on) => setSound(on)}
               onHelp={() => setModal({ type: "help" })}
+              onPrivacy={() => setModal({ type: "privacy" })}
               onDone={() => setModal(null)}
             />
           )}
           {modal.type === "help" && (
             <HelpDialog onDone={() => setModal(null)} />
+          )}
+          {modal.type === "privacy" && (
+            <PrivacyDialog onDone={() => setModal(null)} />
           )}
           {modal.type === "category" && (
             <CategoryDialog
@@ -1035,10 +1048,12 @@ export default function App() {
 }
 
 function Modal({
+  view,
   children,
   onClose,
   returnFocus,
 }: {
+  view: string;
   children: ReactNode;
   onClose: () => void;
   returnFocus: Element | null;
@@ -1050,7 +1065,6 @@ function Modal({
     const previous = returnFocus || document.activeElement;
     const old = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    ref.current?.focus();
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") callback.current();
       if (e.key === "Tab") {
@@ -1084,6 +1098,12 @@ function Modal({
           ?.focus({ preventScroll: true });
     };
   }, []);
+  // Settings can hand over to another dialog in place. The button that was
+  // pressed is gone then, so start again at the top of the new one.
+  useEffect(() => {
+    ref.current?.scrollTo(0, 0);
+    ref.current?.focus();
+  }, [view]);
   return (
     <div
       className="modal-backdrop"

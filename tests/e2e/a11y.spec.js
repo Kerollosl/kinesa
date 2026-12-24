@@ -7,6 +7,7 @@ import {
   seed,
   spinToQuestion,
   vsBot,
+  withSupportUrl,
 } from "./helpers.js";
 
 // An automated accessibility scan of every main screen with axe's default
@@ -46,6 +47,8 @@ const stats = {
 };
 
 test("Home, the tabs and the dialogs pass the scan", async ({ page }) => {
+  // With the support link and its sentence, so they are scanned too.
+  await withSupportUrl(page, "https://example.org/support");
   await page.clock.setFixedTime(new Date(2027, 2, 10, 9));
   await page.addInitScript(
     (value) => localStorage.setItem("kinesa-stats", JSON.stringify(value)),
@@ -59,6 +62,9 @@ test("Home, the tabs and the dialogs pass the scan", async ({ page }) => {
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Settings" }).click();
   await scan(page, "Settings");
+  await page.getByRole("button", { name: "Privacy" }).click();
+  await expect(page.getByRole("dialog", { name: "Privacy" })).toBeVisible();
+  await scan(page, "Privacy");
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Categories" }).last().click();
   await scan(page, "Categories");

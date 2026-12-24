@@ -34,6 +34,16 @@ export async function seed(page, game, mode = "random", version = 2) {
   );
   await page.goto("/");
 }
+// Serves the app with this support address, whatever src/appInfo.ts holds.
+export async function withSupportUrl(page, url) {
+  await page.route("**/src/appInfo.ts*", async (route) => {
+    const response = await route.fetch();
+    const code = await response.text();
+    const body = code.replace(/(SUPPORT_URL = )"[^"]*"/, `$1"${url}"`);
+    expect(body).toContain(`SUPPORT_URL = "${url}"`);
+    await route.fulfill({ response, body });
+  });
+}
 export const saved = (page) =>
   page.evaluate(() => ({
     match: JSON.parse(localStorage.getItem("kinesa-match")),
