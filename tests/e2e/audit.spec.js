@@ -228,3 +228,56 @@ test("the remove-player button is a full touch target", async ({ page }) => {
     ),
   ).toBe(0);
 });
+
+const watchArt = (page) => {
+  const art = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/characters/")) art.push(request.url());
+  });
+  return art;
+};
+
+test("Home fetches the companion art once idle, so a game starts with it", async ({
+  page,
+}) => {
+  const art = watchArt(page);
+  await page.goto("/");
+  await expect.poll(() => art.length, { timeout: 10_000 }).toBe(3);
+  // Never ahead of the page itself: after it has loaded and painted.
+  const timing = await page.evaluate(() => ({
+    art: Math.min(
+      ...performance
+        .getEntriesByType("resource")
+        .filter((entry) => entry.name.includes("/characters/"))
+        .map((entry) => entry.startTime),
+    ),
+    load: performance.getEntriesByType("navigation")[0].loadEventEnd,
+    paint: performance.getEntriesByName("first-contentful-paint")[0].startTime,
+  }));
+  expect(timing.art).toBeGreaterThan(timing.load);
+  expect(timing.art).toBeGreaterThan(timing.paint);
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await expect(page.locator(".scoreboard .seat")).toHaveCount(2);
+  await page.waitForTimeout(500);
+  expect(art).toHaveLength(3);
+});
+
+test("with Save-Data on, the art waits for a screen that shows it", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, "connection", {
+      value: { saveData: true },
+      configurable: true,
+    }),
+  );
+  const art = watchArt(page);
+  await page.goto("/");
+  await expect(
+    page.getByRole("button", { name: "Play", exact: true }),
+  ).toBeVisible();
+  await page.waitForTimeout(3000);
+  expect(art).toHaveLength(0);
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await expect.poll(() => art.length).toBeGreaterThan(0);
+});

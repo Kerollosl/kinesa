@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import {
   ArrowRight,
   CalendarDays,
@@ -25,6 +26,7 @@ import {
 import { DAILY_LENGTH, dailyStatus } from "../daily.ts";
 import { CategoryPips } from "./play/Pips.tsx";
 import { Avatar, BotTag } from "./play/Parts.tsx";
+import { warmCompanionArtWhenIdle } from "./companion-warm.ts";
 import type { AnyGame, Stats } from "../types.ts";
 
 // The game you left: who's playing, where it stands, whose turn.
@@ -98,6 +100,7 @@ export default function Home({
   onFriends: () => void;
   onDaily: () => void;
 }) {
+  useEffect(warmCompanionArtWhenIdle, []);
   const ongoing = game && game.phase !== "finished";
   const daily = dailyStatus(stats);
   const got = daily.result?.correct ?? 0;
