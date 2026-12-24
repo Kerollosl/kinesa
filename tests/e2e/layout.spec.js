@@ -52,8 +52,36 @@ for (const [width, height] of [
 ]) {
   test(`screens fit at ${width}×${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
+    // A long daily streak and a two-digit level: the widest the header gets.
+    await page.addInitScript(() => {
+      const now = new Date();
+      const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+        .map((n) => String(n).padStart(2, "0"))
+        .join("-");
+      localStorage.setItem(
+        "kinesa-stats",
+        JSON.stringify({
+          version: 2,
+          games: 400,
+          wins: 200,
+          correct: 4000,
+          badges: [],
+          xp: 60000,
+          bestStreak: 12,
+          categoryCorrect: {},
+          daily: {
+            lastDate: today,
+            streak: 365,
+            best: 365,
+            freezes: 2,
+            results: { [today]: { correct: 5, total: 5, score: 900 } },
+          },
+        }),
+      );
+    });
     await seed(page, vsBot({ question: questions[10] }));
     await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator(".streak-pill")).toHaveText("365");
     await check(page);
     await page.getByRole("button", { name: /Continue/ }).click();
     await expect(page.locator(".answer")).toHaveCount(4);
