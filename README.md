@@ -71,7 +71,7 @@ npm run build
 
 ## App Store
 
-`capacitor.config.ts`, `resources/` (icon and splash sources) and `docs/STORE-CHECKLIST.md` prepare a Capacitor iOS wrapper for "Coptic Trivia". Privacy and support URLs are placeholders in `src/appInfo.ts`. Nothing has been built for iOS.
+`capacitor.config.ts`, `resources/` (icon and splash sources) and `docs/STORE-CHECKLIST.md` prepare a Capacitor iOS wrapper for "Coptic Trivia". The privacy text is in the app (**Privacy**, in Settings and at the bottom of Trophies); the App Store still needs a public privacy page. The support address in `src/appInfo.ts` is a placeholder, and the Support link stays hidden until it is set. Nothing has been built for iOS.
 
 ## Credits
 

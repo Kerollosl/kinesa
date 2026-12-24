@@ -3,8 +3,14 @@
 Everything below is preparation. Nothing has been run: no `cap add ios`, no Xcode build, no signing, no upload.
 
 ## Placeholders to fill (search the repo for `TODO_`)
-- `TODO_PRIVACY_URL` and `TODO_SUPPORT_URL` in `src/appInfo.js`. They appear in Collection (bottom) and in the How to play dialog. Apple requires a working privacy policy URL and a support URL in App Store Connect.
+- `TODO_SUPPORT_URL` in `src/appInfo.ts`. The link will come from a support form the owner sets up (Google Forms). Until it is a real address, the Support link and the sentence about the form in the Privacy dialog stay hidden. App Store Connect also asks for a support URL; the same form can serve.
 - `TODO_BUNDLE_ID` in `capacitor.config.ts`.
+
+## Privacy page (needed before submission)
+- The app has its own privacy text: **Privacy**, in Settings and at the bottom of Trophies (`PrivacyDialog` in `src/components/Dialogs.tsx`). It works offline.
+- That is not enough for the App Store, which needs a privacy policy at a public web address. No such page exists yet. The in-app text can be its source.
+- The last paragraph tells players to clear the site's data in their browser settings. An iOS app has no such setting, so change it for the wrapper (deleting the app deletes its data) and check it on a device.
+- If the app ever stores or sends something new, change the text in the same commit.
 
 ## Wrapper setup (when you are ready)
 1. `npm i @capacitor/core @capacitor/ios @capacitor/status-bar @capacitor/splash-screen` and `npm i -D @capacitor/cli @capacitor/assets`.
