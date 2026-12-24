@@ -199,7 +199,7 @@ for (const [device, options] of Object.entries(VIEWPORTS)) {
     await playMatch(page, shot);
   });
   await session(`${device}-daily`, options, async (page, shot) => {
-    await page.getByRole("button", { name: /today’s five/i }).click();
+    await page.getByRole("button", { name: "Today’s 5" }).click();
     await playMatch(page, shot);
     await page.goto(base, { waitUntil: "networkidle" });
     await shot("home-after");

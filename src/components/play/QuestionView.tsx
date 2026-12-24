@@ -209,7 +209,7 @@ export default function QuestionView({
               >
                 <span className="answer-letter" aria-hidden="true">
                   {LETTERS[i]}
-                </span>
+                </span>{" "}
                 <span className="answer-text">{text}</span>
                 {who.length > 0 && (
                   <span className="answer-pickers" aria-hidden="true">

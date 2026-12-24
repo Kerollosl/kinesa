@@ -82,7 +82,7 @@ test("Play remembers each question it shows", async ({ page }) => {
 
 test("Today’s five plays once a day and then shows done", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: /today’s five/i }).click();
+  await page.getByRole("button", { name: "Today’s 5" }).click();
   for (let i = 0; i < 5; i++) {
     await answerRight(page);
     await page
@@ -95,7 +95,7 @@ test("Today’s five plays once a day and then shows done", async ({ page }) => 
   await expect(page.locator(".results-sub")).toHaveText("New five tomorrow.");
   await page.getByRole("button", { name: "Home" }).click();
   await expect(
-    page.getByRole("button", { name: /Today’s five: done, 5 of 5/ }),
+    page.getByRole("button", { name: "Today’s 5: done, 5 of 5" }),
   ).toBeVisible();
   const { stats } = await saved(page);
   expect(stats.daily.streak).toBe(1);
@@ -103,7 +103,7 @@ test("Today’s five plays once a day and then shows done", async ({ page }) => 
 
 test("Today’s five reviews the ones you missed", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: /today’s five/i }).click();
+  await page.getByRole("button", { name: "Today’s 5" }).click();
   const missed = await answerWrong(page);
   await page.getByRole("button", { name: "Next question" }).click();
   for (let i = 1; i < 5; i++) {
@@ -158,7 +158,7 @@ test("a daily five left unfinished counts for its own day, not today", async ({
   expect(stats.daily.lastDate).toBe("2027-03-09");
   await page.getByRole("button", { name: "Home" }).click();
   await expect(
-    page.getByRole("button", { name: "Play today’s five" }),
+    page.getByRole("button", { name: "Today’s 5", exact: true }),
   ).toBeVisible();
 });
 

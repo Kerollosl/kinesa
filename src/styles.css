@@ -2810,6 +2810,10 @@ svg {
   color: #fff;
   box-shadow: 0 3px 0 var(--dye-purple-900);
 }
+/* On linen the small line needs more ink to stay readable (5.1:1). */
+.modal .segmented small {
+  opacity: 0.85;
+}
 .switch {
   position: relative;
   display: flex;

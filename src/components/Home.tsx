@@ -142,8 +142,8 @@ export default function Home({
           onClick={onDaily}
           aria-label={
             daily.done
-              ? `Today’s five: done, ${got} of ${DAILY_LENGTH}`
-              : "Play today’s five"
+              ? `Today’s 5: done, ${got} of ${DAILY_LENGTH}`
+              : undefined
           }
         >
           <span className="mode-icon" aria-hidden="true">

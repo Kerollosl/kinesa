@@ -207,11 +207,11 @@ export default function ClassicGame({
             className="help-btn"
             onClick={onHelp}
             disabled={player.helps < 1 || game.hidden.length > 0}
-            aria-label={`50/50: remove two wrong answers. ${player.helps} left`}
+            aria-label={`50/50, ${player.helps} left: remove two wrong answers`}
           >
             <span className="help-btn-face" aria-hidden="true">
               50/50
-            </span>
+            </span>{" "}
             <span className="help-btn-count" aria-hidden="true">
               {player.helps}
             </span>

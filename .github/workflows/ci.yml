@@ -12,14 +12,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
       - run: npm test
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run test:e2e
       - run: npx playwright test --config playwright.webkit.config.js
       - run: npm run build
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: assignment-layout-review
-          path: test-results/**/assignment.png
-          if-no-files-found: ignore

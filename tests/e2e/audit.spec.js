@@ -116,7 +116,7 @@ test("Enter or Space continues after the answer is shown, once", async ({
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: /today’s five/i }).click();
+  await page.getByRole("button", { name: "Today’s 5" }).click();
   const count = page.locator(".qv-count");
   await expect(count).toHaveText("1/5");
   await page.keyboard.press("a");

@@ -62,7 +62,7 @@ This is a local-first app, not an online service. Practice play uses bots; frien
 ```sh
 npm test                      # question validator + unit tests
 npx playwright install chromium
-npm run test:e2e              # browser tests (KINESA_PORT overrides port 5173)
+npm run test:e2e              # browser tests and an axe accessibility scan (KINESA_PORT overrides port 5173)
 npm run play-through          # plays classic, friends, daily and category games at 390×844 and 1280×800
 npm run build
 ```

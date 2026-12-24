@@ -463,8 +463,13 @@ const Results = forwardRef<
                 className={`${won ? "is-winner" : ""} ${p === me && humans === 1 ? "is-me" : ""}`}
                 style={{ "--row": i }}
               >
-                <span className="results-rank" aria-label={ordinal(i + 1)}>
-                  {won ? <Trophy size={18} aria-hidden="true" /> : i + 1}
+                <span className="results-rank">
+                  {won ? (
+                    <Trophy size={18} aria-hidden="true" />
+                  ) : (
+                    <span aria-hidden="true">{i + 1}</span>
+                  )}
+                  <span className="sr-only">{ordinal(i + 1)}</span>
                 </span>
                 <Avatar kind={p.kind} size="sm" />
                 <span className="results-name">
@@ -476,12 +481,10 @@ const Results = forwardRef<
                 ) : (
                   <>
                     <span className="results-score">{p.score}</span>
-                    <span
-                      className="results-right"
-                      aria-label={`${p.correct} right`}
-                    >
+                    <span className="results-right">
                       <Check size={14} aria-hidden="true" />
                       {p.correct}
+                      <span className="sr-only"> right</span>
                     </span>
                   </>
                 )}
