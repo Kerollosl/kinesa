@@ -725,6 +725,7 @@ export default function App() {
       winners[0] === human;
     let nextStats = recordMatch(statsRef.current, { won }).stats;
     if (matchMode === "daily" && human) {
+      const now = new Date();
       const outcome = recordDaily(
         nextStats,
         {
@@ -733,7 +734,8 @@ export default function App() {
           score: human.score,
         },
         // A five resumed on a later day still counts for its own date.
-        playedOn(next.settings.daily),
+        playedOn(next.settings.daily, now),
+        now,
       );
       nextStats = outcome.stats;
       // A save restored without its baseline has nothing to add this to.

@@ -84,13 +84,16 @@ export function playedOn(key: string | null, now = new Date()) {
 }
 
 // Records a day's result once. A missed day spends a streak freeze if one is saved;
-// every seventh day in a row earns a freeze (up to two).
+// every seventh day in a row earns a freeze (up to two). `date` is the day the
+// five was dealt for and `now` is when it was finished, which can be days later.
 export function recordDaily(
   stats: Stats,
   { correct, total, score }: DailyResult,
   date = new Date(),
+  now = date,
 ): { stats: Stats; usedFreeze: boolean; earnedFreeze: boolean } {
   const key = dayKey(date);
+  const today = dayKey(now);
   const daily = stats.daily;
   if (daily.results[key])
     return { stats, usedFreeze: false, earnedFreeze: false };
@@ -104,7 +107,9 @@ export function recordDaily(
     [key]: { correct, total, score },
   };
   // A day before the last one on record keeps its result; the streak has moved on.
-  if (daily.lastDate && daily.lastDate > key)
+  // A last day after today is a clock that once ran ahead: it must not hold the
+  // streak until that day comes, so the streak starts again from this one.
+  if (daily.lastDate && daily.lastDate > key && daily.lastDate <= today)
     return {
       stats: {
         ...stats,
@@ -119,8 +124,10 @@ export function recordDaily(
   let streak = 1;
   let freezes = daily.freezes;
   let usedFreeze = false;
+  // A freeze saves a streak that is still alive: one finished two days late has ended.
+  const alive = key === today || key === dayKey(shift(now, -1));
   if (daily.lastDate === yesterday) streak = daily.streak + 1;
-  else if (daily.lastDate === dayBefore && freezes > 0) {
+  else if (daily.lastDate === dayBefore && freezes > 0 && alive) {
     streak = daily.streak + 1;
     freezes -= 1;
     usedFreeze = true;

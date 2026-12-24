@@ -162,6 +162,119 @@ test("a daily five left unfinished counts for its own day, not today", async ({
   ).toBeVisible();
 });
 
+// A daily five dealt for `day`, saved one question in, with the stats to go with it.
+async function seedDaily(page, day, daily) {
+  const game = createGame([{ name: "You" }], () => 0.5, {
+    structure: "simultaneous",
+    settings: {
+      tier: "medium",
+      questions: 5,
+      plan: dailyPlan(day),
+      daily: dayKey(day),
+    },
+  });
+  await page.addInitScript((value) => {
+    if (sessionStorage.getItem("kinesa-seeded")) return;
+    localStorage.setItem(
+      "kinesa-stats",
+      JSON.stringify({
+        version: 2,
+        games: 9,
+        wins: 0,
+        correct: 30,
+        badges: [],
+        xp: 400,
+        bestStreak: 3,
+        categoryCorrect: {},
+        daily: value,
+      }),
+    );
+    localStorage.setItem(
+      "kinesa-match-meta",
+      JSON.stringify({ xpStart: 400, badgesStart: [], categoryStart: {} }),
+    );
+  }, daily);
+  await seed(page, game, "daily");
+}
+async function finishFive(page) {
+  for (let i = 0; i < 5; i++) {
+    await answerRight(page);
+    await page
+      .getByRole("button", { name: i === 4 ? "See results" : "Next question" })
+      .click();
+  }
+  await expect(page.locator(".results h1")).toBeVisible();
+}
+const played = { correct: 4, total: 5, score: 500 };
+
+test("an old five finished late spends no freeze on a streak that has ended", async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date(2027, 2, 10, 12));
+  await seedDaily(page, new Date(2027, 2, 7), {
+    lastDate: "2027-03-05",
+    streak: 4,
+    best: 4,
+    freezes: 1,
+    results: { "2027-03-05": played },
+  });
+  await page.getByRole("button", { name: /Continue/ }).click();
+  await finishFive(page);
+  await expect(page.locator(".results-sub")).toHaveText(
+    "Today’s five is ready.",
+  );
+  await expect(page.locator(".results-stats")).toContainText("0day streak");
+  const { daily } = (await saved(page)).stats;
+  expect([daily.lastDate, daily.streak, daily.freezes]).toEqual([
+    "2027-03-07",
+    1,
+    1,
+  ]);
+});
+
+test("yesterday’s five finished after today’s leaves the streak alone", async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date(2027, 2, 10, 12));
+  await seedDaily(page, new Date(2027, 2, 9), {
+    lastDate: "2027-03-10",
+    streak: 5,
+    best: 5,
+    freezes: 0,
+    results: { "2027-03-08": played, "2027-03-10": played },
+  });
+  await page.getByRole("button", { name: /Continue/ }).click();
+  await finishFive(page);
+  await expect(page.locator(".results-sub")).toHaveText("New five tomorrow.");
+  await expect(page.locator(".results-stats")).toContainText("5day streak");
+  const { daily } = (await saved(page)).stats;
+  expect([daily.lastDate, daily.streak]).toEqual(["2027-03-10", 5]);
+  expect(Object.keys(daily.results).sort()).toEqual([
+    "2027-03-08",
+    "2027-03-09",
+    "2027-03-10",
+  ]);
+});
+
+for (const lastDate of ["2027-03-24", "9999-99-99"])
+  test(`a last-played date of ${lastDate} does not hold the streak back`, async ({
+    page,
+  }) => {
+    await page.clock.setFixedTime(new Date(2027, 2, 10, 12));
+    await seedDaily(page, new Date(2027, 2, 10), {
+      lastDate,
+      streak: 3,
+      best: 3,
+      freezes: 0,
+      results: {},
+    });
+    await page.getByRole("button", { name: /Continue/ }).click();
+    await finishFive(page);
+    await expect(page.locator(".results-stats")).toContainText("1day streak");
+    const { daily } = (await saved(page)).stats;
+    expect([daily.lastDate, daily.streak]).toEqual(["2027-03-10", 1]);
+  });
+
 test("Home counts down to the next feast across the Coptic leap day", async ({
   page,
 }) => {

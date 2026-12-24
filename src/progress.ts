@@ -1,5 +1,6 @@
 import { categories } from "./data.ts";
 import { readSaved, saveLocal } from "./engine.ts";
+import { dateFromKey } from "./calendar.ts";
 import type { DailyResult, Stats } from "./types.ts";
 
 export const STATS_KEY = "kinesa-stats";
@@ -64,12 +65,7 @@ export function migrateStats(raw: any): Stats {
   const results: Record<string, DailyResult> = {};
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   for (const [date, r] of Object.entries<any>(daily.results || {}))
-    if (
-      /^\d{4}-\d{2}-\d{2}$/.test(date) &&
-      r &&
-      isCount(r.correct) &&
-      isCount(r.total)
-    )
+    if (dateFromKey(date) && r && isCount(r.correct) && isCount(r.total))
       results[date] = {
         correct: r.correct,
         total: r.total,
@@ -86,8 +82,7 @@ export function migrateStats(raw: any): Stats {
     categoryCorrect,
     daily: {
       lastDate:
-        typeof daily.lastDate === "string" &&
-        /^\d{4}-\d{2}-\d{2}$/.test(daily.lastDate)
+        typeof daily.lastDate === "string" && dateFromKey(daily.lastDate)
           ? daily.lastDate
           : null,
       streak: isCount(daily.streak) ? daily.streak : 0,

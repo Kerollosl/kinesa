@@ -321,6 +321,114 @@ test("the daily challenge deals the same five questions for a date and tracks a 
   assert.equal(dailyStatus(covered.stats, new Date(2026, 10, 25)).streak, 0);
 });
 
+test("a last-played date ahead of today never freezes the streak", async () => {
+  const { recordDaily, dailyStatus } = await import("../src/daily.ts");
+  const result = { correct: 4, total: 5, score: 500 };
+  const today = new Date(2026, 10, 10, 9, 30);
+  // One daily was played with the clock a fortnight ahead.
+  const ahead = recordDaily(
+    recordDaily(migrateStats(null), result, new Date(2026, 10, 23)).stats,
+    result,
+    new Date(2026, 10, 24),
+  ).stats;
+  assert.equal(ahead.daily.lastDate, "2026-11-24");
+  let stats = recordDaily(ahead, result, today, today).stats;
+  assert.equal(stats.daily.lastDate, "2026-11-10", "today takes over");
+  assert.equal(stats.daily.streak, 1);
+  assert.equal(dailyStatus(stats, today).streak, 1);
+  const tomorrow = new Date(2026, 10, 11, 8);
+  stats = recordDaily(stats, result, tomorrow, tomorrow).stats;
+  assert.equal(stats.daily.streak, 2, "and the streak grows again");
+  assert.equal(stats.daily.best, 2);
+  assert.deepEqual(Object.keys(stats.daily.results).sort(), [
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-23",
+    "2026-11-24",
+  ]);
+  // The same when an earlier day's five is finished late.
+  const late = recordDaily(ahead, result, new Date(2026, 10, 9), today).stats;
+  assert.equal(late.daily.lastDate, "2026-11-09");
+  assert.equal(late.daily.streak, 1);
+});
+
+test("saved stats drop dates that name no real day and keep the rest", () => {
+  const saved = {
+    version: 2,
+    games: 12,
+    wins: 5,
+    correct: 140,
+    badges: ["bible"],
+    xp: 2520,
+    bestStreak: 7,
+    categoryCorrect: { bible: 26 },
+    daily: {
+      lastDate: "9999-99-99",
+      streak: 4,
+      best: 9,
+      freezes: 1,
+      results: {
+        "2026-11-09": { correct: 4, total: 5, score: 500 },
+        "2026-02-30": { correct: 5, total: 5, score: 900 },
+        "9999-99-99": { correct: 5, total: 5, score: 900 },
+      },
+    },
+  };
+  const stats = migrateStats(saved);
+  assert.equal(stats.daily.lastDate, null);
+  assert.deepEqual(Object.keys(stats.daily.results), ["2026-11-09"]);
+  assert.deepEqual(
+    [stats.games, stats.wins, stats.correct, stats.xp, stats.bestStreak],
+    [12, 5, 140, 2520, 7],
+  );
+  assert.deepEqual([stats.daily.best, stats.daily.freezes], [9, 1]);
+  assert.deepEqual(stats.badges, ["bible"]);
+  // A real date is kept as it is.
+  assert.equal(
+    migrateStats({
+      ...saved,
+      daily: { ...saved.daily, lastDate: "2026-11-09" },
+    }).daily.lastDate,
+    "2026-11-09",
+  );
+});
+
+test("a freeze is only spent on a streak that is still alive", async () => {
+  const { recordDaily, dailyStatus } = await import("../src/daily.ts");
+  const result = { correct: 4, total: 5, score: 500 };
+  const base = migrateStats(null);
+  // Played on the 5th with one freeze saved; the 6th was missed.
+  const stats = {
+    ...base,
+    daily: { ...base.daily, lastDate: "2026-11-05", streak: 4, freezes: 1 },
+  };
+  const seventh = new Date(2026, 10, 7);
+  // Finished the same day, or the morning after: the freeze covers the gap.
+  for (const now of [new Date(2026, 10, 7, 20), new Date(2026, 10, 8, 9)]) {
+    const kept = recordDaily(stats, result, seventh, now);
+    assert.equal(kept.usedFreeze, true);
+    assert.deepEqual(
+      [kept.stats.daily.streak, kept.stats.daily.freezes],
+      [5, 0],
+    );
+    assert.equal(dailyStatus(kept.stats, now).streak, 5);
+  }
+  // Finished later than that, the streak has already ended: nothing to save.
+  for (const [now, shown] of [
+    [new Date(2026, 10, 9, 9), 1],
+    [new Date(2026, 10, 12, 9), 0],
+  ]) {
+    const lapsed = recordDaily(stats, result, seventh, now);
+    assert.equal(lapsed.usedFreeze, false);
+    assert.equal(lapsed.earnedFreeze, false);
+    assert.equal(lapsed.stats.daily.freezes, 1, "the freeze is kept");
+    assert.equal(lapsed.stats.daily.streak, 1, "a new streak, from that day");
+    assert.deepEqual(lapsed.stats.daily.results["2026-11-07"], result);
+    // Two days on, the kept freeze still holds the new one-day streak.
+    assert.equal(dailyStatus(lapsed.stats, now).streak, shown);
+  }
+});
+
 test("a daily finished late counts for the day it was dealt", async () => {
   const { playedOn, recordDaily, dailyStatus } =
     await import("../src/daily.ts");
@@ -355,7 +463,7 @@ test("a daily finished late counts for the day it was dealt", async () => {
   stats = recordDaily(stats, result, now).stats;
   assert.equal(stats.daily.streak, 3);
   // A day before the last one on record keeps its result and leaves the streak alone.
-  const late = recordDaily(stats, result, new Date(2026, 10, 5));
+  const late = recordDaily(stats, result, new Date(2026, 10, 5), now);
   assert.deepEqual(late.stats.daily.results["2026-11-05"], result);
   assert.equal(late.stats.daily.lastDate, "2026-11-10");
   assert.equal(late.stats.daily.streak, 3);
