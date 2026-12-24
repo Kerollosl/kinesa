@@ -38,9 +38,32 @@ test("browser Back and Forward move between tabs and focus the heading", async (
   await expect(page.getByRole("heading", { name: "Trophies" })).toBeFocused();
 });
 
-test("the rules dialog pauses the clock and returns focus", async ({
+test("a dialog open when the question arrives holds its clock", async ({
   page,
 }) => {
+  await page.clock.install({ time: new Date(2027, 2, 10, 12) });
+  await page.goto("/");
+  await page.clock.pauseAt(new Date(2027, 2, 10, 12, 0, 5));
+  await page.getByRole("button", { name: "Today’s 5" }).click();
+  // The board shown for a moment before each question has the rules button.
+  await page.getByRole("button", { name: "How to play" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  // The timed question is dealt behind the open dialog and waits there.
+  await page.clock.runFor(1000);
+  await expect
+    .poll(async () => (await saved(page)).match.game.phase)
+    .toBe("question");
+  await page.clock.runFor(3000);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  const timer = page.getByRole("timer");
+  await expect(timer).toHaveAccessibleName("20 seconds left");
+  // And from then on it runs.
+  await page.clock.runFor(2000);
+  await expect(timer).toHaveAccessibleName("18 seconds left");
+});
+
+test("the rules dialog returns focus to its button", async ({ page }) => {
   await seed(page, vsBot({ phase: "spin" }));
   await page.getByRole("button", { name: /Continue/ }).click();
   const rules = page.getByRole("button", { name: "How to play" });
