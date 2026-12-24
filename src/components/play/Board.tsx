@@ -35,11 +35,6 @@ export function Scoreboard({
           </span>
         </li>
       ))}
-      {two && (
-        <span className="versus" aria-hidden="true">
-          vs
-        </span>
-      )}
     </ol>
   );
 }

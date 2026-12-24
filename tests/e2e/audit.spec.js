@@ -111,3 +111,120 @@ test("a reload after locking an answer still reveals it", async ({ page }) => {
   await page.getByRole("button", { name: /Next question/ }).click();
   await expect(page.locator(".answer:not([disabled])")).toHaveCount(4);
 });
+
+test("Enter or Space continues after the answer is shown, once", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /today’s five/i }).click();
+  const count = page.locator(".qv-count");
+  await expect(count).toHaveText("1/5");
+  await page.keyboard.press("a");
+  await expect(page.locator(".sheet")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(count).toHaveText("2/5");
+  await expect(page.locator(".sheet")).toHaveCount(0);
+
+  await page.keyboard.press("2");
+  await expect(page.locator(".sheet")).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(count).toHaveText("3/5");
+
+  // A held key, a key with a modifier, and other keys do nothing.
+  await page.keyboard.press("c");
+  await expect(page.locator(".sheet")).toBeFocused();
+  await page.evaluate(() =>
+    document.activeElement.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "Enter",
+        repeat: true,
+        bubbles: true,
+      }),
+    ),
+  );
+  await page.keyboard.press("Control+Enter");
+  await page.keyboard.press("x");
+  await expect(count).toHaveText("3/5");
+  // Nor does Enter while a dialog is open over the game.
+  await page.evaluate(() => {
+    const dialog = document.createElement("div");
+    dialog.setAttribute("role", "dialog");
+    document.body.append(dialog);
+    window.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+    );
+    dialog.remove();
+  });
+  await expect(count).toHaveText("3/5");
+  await expect(page.locator(".sheet")).toBeVisible();
+  // On the button itself the key is the button's own: one step, not two.
+  await page.getByRole("button", { name: "Next question" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(count).toHaveText("4/5");
+  await expect(page.locator(".sheet")).toHaveCount(0);
+  // Another button keeps its key too: Enter on "Leave game" only leaves.
+  await page.keyboard.press("d");
+  await expect(page.locator(".sheet")).toBeFocused();
+  await page.getByRole("button", { name: "Leave game" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: /Continue/ })).toBeVisible();
+  const { game } = (await saved(page)).match;
+  expect([game.phase, game.turn]).toEqual(["reveal", 3]);
+});
+
+test("two quick key presses on a reveal move one step, not past the rival", async ({
+  page,
+}) => {
+  const question = questions[0];
+  await seed(page, vsBot({ question }));
+  await page.getByRole("button", { name: /Continue/ }).click();
+  await page.keyboard.press(String(((question.correct + 1) % 4) + 1));
+  await expect(page.locator(".sheet")).toBeFocused();
+  // Both can arrive before React commits the first update.
+  await page.evaluate(() => {
+    for (let i = 0; i < 2; i++)
+      document.activeElement.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      );
+  });
+  await expect(page.locator(".rival")).toBeVisible();
+  expect((await saved(page)).match.game.phase).toBe("rival");
+});
+
+test("the two-player scoreboard is a list of players only", async ({
+  page,
+}) => {
+  await seed(page, vsBot({ phase: "spin" }));
+  await page.getByRole("button", { name: /Continue/ }).click();
+  const board = page.locator("ol.scoreboard.is-versus");
+  await expect(board.locator("> li")).toHaveCount(2);
+  await expect(board.locator("> :not(li)")).toHaveCount(0);
+  // The "vs" between them is decoration: still drawn, never read out.
+  expect(
+    await board.evaluate((el) => getComputedStyle(el, "::before").content),
+  ).toContain("vs");
+  expect(await board.ariaSnapshot()).not.toMatch(/\bvs\b/i);
+});
+
+test("the remove-player button is a full touch target", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto("/");
+  await page.getByRole("button", { name: /Friends/ }).click();
+  await page.getByRole("button", { name: /Add player/ }).click();
+  const remove = page.getByRole("button", { name: "Remove player 3" });
+  const box = await remove.boundingBox();
+  expect(box.width).toBeGreaterThanOrEqual(44);
+  expect(box.height).toBeGreaterThanOrEqual(44);
+  // The row keeps its height and nothing spills at the narrowest width.
+  const rows = await page
+    .locator(".lobby-row")
+    .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
+  expect(new Set(rows).size).toBe(1);
+  expect(
+    await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth -
+        document.documentElement.clientWidth,
+    ),
+  ).toBe(0);
+});

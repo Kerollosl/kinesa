@@ -267,9 +267,7 @@ svg {
   transform: translateY(4px);
   box-shadow: var(--lip-pressed) var(--linen-300);
 }
-.icon-btn.is-small {
-  width: 40px;
-  height: 40px;
+.icon-btn.is-quiet {
   color: var(--ink-600);
 }
 .icon-btn-space {
@@ -821,7 +819,11 @@ svg {
 .scoreboard.is-versus .seat:first-child {
   order: 1;
 }
-.scoreboard.is-versus .versus {
+/* The "vs" between the two is drawn here, so the list holds only players.
+   The empty alternative text keeps it from being read out. */
+.scoreboard.is-versus::before {
+  content: "vs";
+  content: "vs" / "";
   order: 2;
   align-self: center;
   font-size: 15px;

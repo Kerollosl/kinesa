@@ -166,7 +166,7 @@ export default function Lobby({
             />
             {i > 1 && (
               <button
-                className="icon-btn is-small"
+                className="icon-btn is-quiet"
                 onClick={() => remove(i)}
                 aria-label={`Remove player ${i + 1}`}
               >

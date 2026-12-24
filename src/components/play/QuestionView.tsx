@@ -279,6 +279,31 @@ export const RevealSheet = forwardRef<
     if (ref && typeof ref !== "function")
       ref.current?.focus({ preventScroll: true });
   }, []);
+  // Enter or Space continues, once. A focused button or link keeps its own key.
+  const continued = useRef(false);
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if (
+        (e.key !== "Enter" && e.key !== " ") ||
+        continued.current ||
+        e.repeat ||
+        e.altKey ||
+        e.ctrlKey ||
+        e.metaKey ||
+        document.querySelector('[role="dialog"]') ||
+        (e.target instanceof HTMLElement &&
+          e.target.closest(
+            "button,a,summary,input,textarea,select,[contenteditable='true']",
+          ))
+      )
+        return;
+      e.preventDefault();
+      continued.current = true;
+      onAction();
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [onAction]);
   return (
     <div className={`sheet is-${tone}`} role="status" ref={ref} tabIndex={-1}>
       <div className="sheet-head">
