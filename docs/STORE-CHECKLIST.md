@@ -3,7 +3,7 @@
 Everything below is preparation. Nothing has been run: no `cap add ios`, no Xcode build, no signing, no upload.
 
 ## Placeholders to fill (search the repo for `TODO_`)
-- `TODO_SUPPORT_URL` in `src/appInfo.ts`. The link will come from a support form the owner sets up (Google Forms). Until it is a real address, the Support link and the sentence about the form in the Privacy dialog stay hidden. App Store Connect also asks for a support URL; the same form can serve.
+- `TODO_SUPPORT_URL` in `src/appInfo.ts`: the `/exec` address of the support script (`docs/support-mail.gs` in the Mafia repo, which serves both apps). Until it is a real address, Contact support and its sentence in the Privacy dialog stay hidden. App Store Connect also asks for a public support web page; the in-app box is not one. Check whether messages people send have to be declared in App Privacy.
 - `TODO_BUNDLE_ID` in `capacitor.config.ts`.
 
 ## Privacy page (needed before submission)

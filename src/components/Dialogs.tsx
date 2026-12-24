@@ -56,7 +56,7 @@ export function PrivacyDialog({ onDone }: { onDone: () => void }) {
       </p>
       <p className="dialog-lead">
         There are no accounts, ads, analytics or tracking, and the game does not
-        contact any outside service.
+        contact any outside service{isLink(SUPPORT_URL) && " while you play"}.
       </p>
       <p className="dialog-lead">
         If you share a result, its picture and a line of text go only where you
@@ -65,9 +65,9 @@ export function PrivacyDialog({ onDone }: { onDone: () => void }) {
       </p>
       {isLink(SUPPORT_URL) && (
         <p className="dialog-lead">
-          The support form is separate: what you write there, and an email
-          address if you choose to give one, goes to the developer through
-          Google Forms.
+          If you send a message with Contact support, what you write, the app’s
+          name and any email address you add go through Google to the
+          developer’s email. Nothing is sent until you press Send.
         </p>
       )}
       <p className="dialog-lead">

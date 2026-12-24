@@ -30,6 +30,7 @@ import {
   CategoryDialog,
   ReplaceDialog,
 } from "./components/Dialogs.tsx";
+import SupportDialog from "./components/SupportDialog.tsx";
 import { rotationFor } from "./components/Wheel.tsx";
 import { CopticCross } from "./components/Ornaments.tsx";
 import { loadMatch, loadMeta, persistMatch } from "./session.ts";
@@ -109,6 +110,7 @@ type ModalState =
   | { type: "settings" }
   | { type: "help" }
   | { type: "privacy" }
+  | { type: "support" }
   | { type: "category"; category: Category }
   | { type: "replace-match"; prepared: AnyGame; nextMode: MatchMode };
 
@@ -932,6 +934,7 @@ export default function App() {
             stats={stats}
             onPlay={playNow}
             onPrivacy={() => setModal({ type: "privacy" })}
+            onSupport={() => setModal({ type: "support" })}
           />
         )}
         {page === "game" &&
@@ -1015,6 +1018,7 @@ export default function App() {
               onSound={(on) => setSound(on)}
               onHelp={() => setModal({ type: "help" })}
               onPrivacy={() => setModal({ type: "privacy" })}
+              onSupport={() => setModal({ type: "support" })}
               onDone={() => setModal(null)}
             />
           )}
@@ -1023,6 +1027,9 @@ export default function App() {
           )}
           {modal.type === "privacy" && (
             <PrivacyDialog onDone={() => setModal(null)} />
+          )}
+          {modal.type === "support" && (
+            <SupportDialog onDone={() => setModal(null)} />
           )}
           {modal.type === "category" && (
             <CategoryDialog

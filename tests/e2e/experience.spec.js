@@ -407,12 +407,12 @@ test("Trophies show the daily week, streaks, freezes and best run", async ({
 });
 
 const SUPPORT_SENTENCE =
-  "The support form is separate: what you write there, and an email address if you choose to give one, goes to the developer through Google Forms.";
+  "If you send a message with Contact support, what you write, the app’s name and any email address you add go through Google to the developer’s email. Nothing is sent until you press Send.";
 
 for (const [name, url, count] of [
-  ["a placeholder support address is not mentioned", "TODO_SUPPORT_URL", 0],
+  ["a placeholder support address is not offered", "TODO_SUPPORT_URL", 0],
   [
-    "a real support address is linked and explained",
+    "a real support address is offered and explained",
     "https://example.org/support",
     1,
   ],
@@ -422,16 +422,12 @@ for (const [name, url, count] of [
     await page.goto("/#collection");
     const about = page.locator(".fine.about");
     await expect(about).toContainText("Coptic Trivia");
-    await expect(about.getByRole("link")).toHaveCount(count);
-    await expect(page.locator("a[href*='TODO']")).toHaveCount(0);
-    if (count)
-      await expect(
-        about.getByRole("link", { name: "Support" }),
-      ).toHaveAttribute("href", url);
+    const contact = { name: "Contact support" };
+    await expect(about.getByRole("button", contact)).toHaveCount(count);
     await page.getByRole("button", { name: "Settings" }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog.locator(".fine")).toContainText("Coptic Trivia");
-    await expect(dialog.getByRole("link")).toHaveCount(count);
+    await expect(dialog.getByRole("button", contact)).toHaveCount(count);
     await dialog.getByRole("button", { name: "Privacy" }).click();
     await expect(dialog).toContainText("There are no accounts");
     await expect(dialog.getByText(SUPPORT_SENTENCE)).toHaveCount(count);
@@ -586,4 +582,35 @@ test("friends setup is just names and clears the retired room preview", async ({
   await expect(page.getByRole("button", { name: /Add player/ })).toHaveCount(0);
   await page.getByRole("button", { name: "Remove player 4" }).click();
   await expect(page.locator(".lobby-row")).toHaveCount(3);
+});
+
+test("a support message is sent from inside the app", async ({ page }) => {
+  await withSupportUrl(page, "https://example.org/support");
+  const sent = [];
+  let ok = false;
+  await page.route("https://example.org/support", (route) => {
+    sent.push(route.request().postDataJSON());
+    return route.fulfill({
+      headers: { "access-control-allow-origin": "*" },
+      json: { ok },
+    });
+  });
+  await page.goto("/#collection");
+  await page.getByRole("button", { name: "Contact support" }).click();
+  const dialog = page.getByRole("dialog", { name: "Contact support" });
+  await dialog.getByLabel("What happened?").fill("The wheel stuck");
+  await dialog.getByRole("button", { name: "Send message" }).click();
+  await expect(dialog.getByRole("alert")).toBeVisible();
+  await expect(dialog.getByLabel("What happened?")).toHaveValue(
+    "The wheel stuck",
+  );
+  ok = true;
+  await dialog.getByRole("button", { name: "Send message" }).click();
+  await expect(dialog.getByRole("status")).toContainText("was sent");
+  expect(sent[1]).toEqual({
+    app: "Coptic Trivia",
+    message: "The wheel stuck",
+    reply: "",
+    website: "",
+  });
 });

@@ -65,10 +65,12 @@ export default function Collection({
   stats,
   onPlay,
   onPrivacy,
+  onSupport,
 }: {
   stats: Stats;
   onPlay: () => void;
   onPrivacy: () => void;
+  onSupport: () => void;
 }) {
   const level = levelInfo(stats.xp);
   const gold = MASTERY[0].min;
@@ -176,7 +178,7 @@ export default function Collection({
         </button>
       )}
       <p className="fine about">
-        Saved on this device. <AboutLinks onPrivacy={onPrivacy} />
+        Saved on this device. <AboutLinks onPrivacy={onPrivacy} onSupport={onSupport} />
       </p>
     </div>
   );

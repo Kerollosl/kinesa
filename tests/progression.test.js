@@ -580,14 +580,14 @@ test("question plans survive save and restore and must reference real questions"
   );
 });
 
-test("only a real address becomes the Support link", async () => {
+test("only a real address turns Contact support on", async () => {
   const { SUPPORT_URL, isLink } = await import("../src/appInfo.ts");
   assert.equal(isLink("TODO_SUPPORT_URL"), false);
   assert.equal(isLink(""), false);
   assert.equal(isLink("https://"), false);
   assert.equal(isLink("javascript:alert(1)"), false);
   assert.equal(isLink("https://example.org/support"), true);
-  assert.equal(isLink("mailto:help@example.org"), true);
+  assert.equal(isLink("mailto:help@example.org"), false);
   // It is either still the placeholder, which hides the link, or a real one.
   assert.equal(isLink(SUPPORT_URL), !SUPPORT_URL.startsWith("TODO_"));
 });

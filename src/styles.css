@@ -2806,6 +2806,22 @@ svg {
   font-size: 18px;
   font-weight: 700;
 }
+.field textarea {
+  padding: 12px 14px;
+  border: 2px solid var(--linen-200);
+  border-radius: 14px;
+  outline: none;
+  background: var(--linen-50);
+  color: var(--ink-900);
+  font: inherit;
+  font-size: 16px;
+  resize: vertical;
+}
+.support-trap {
+  position: absolute;
+  left: -9999px;
+}
+.field textarea:focus,
 .field input:focus {
   border-color: var(--dye-purple-500);
 }
