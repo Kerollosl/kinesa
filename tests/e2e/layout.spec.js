@@ -1,48 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { questions, seed, vsBot, withSupportUrl } from "./helpers.js";
-
-// No sideways scroll, readable text and thumb-sized targets on every screen.
-async function check(page) {
-  await page.evaluate(() =>
-    Promise.all(
-      document
-        .getAnimations()
-        .filter((a) => a.effect?.getTiming().iterations !== Infinity)
-        .map((a) => a.finished.catch(() => {})),
-    ),
-  );
-  const report = await page.evaluate(() => {
-    const doc = document.documentElement;
-    const small = [];
-    const tiny = [];
-    for (const el of document.querySelectorAll("button, a[href], input")) {
-      const box = el.getBoundingClientRect();
-      if (!box.width || getComputedStyle(el).visibility === "hidden") continue;
-      if (el.closest(".is-hidden, .sr-only, .skip-link")) continue;
-      if (box.height < 40 || box.width < 40)
-        small.push(
-          `${el.className || el.tagName}:${Math.round(box.width)}x${Math.round(box.height)}`,
-        );
-    }
-    const walker = document.createTreeWalker(
-      document.body,
-      NodeFilter.SHOW_TEXT,
-    );
-    while (walker.nextNode()) {
-      const node = walker.currentNode;
-      const el = node.parentElement;
-      if (!node.textContent.trim() || !el || el.closest(".sr-only, svg"))
-        continue;
-      const size = parseFloat(getComputedStyle(el).fontSize);
-      if (size < 13 && el.getClientRects().length)
-        tiny.push(`${node.textContent.trim()}:${size}`);
-    }
-    return { overflow: doc.scrollWidth - doc.clientWidth, small, tiny };
-  });
-  expect(report.overflow, "horizontal overflow").toBeLessThanOrEqual(0);
-  expect(report.small, "tap targets under 40px").toEqual([]);
-  expect(report.tiny, "text under 13px").toEqual([]);
-}
+import { check, questions, seed, vsBot, withSupportUrl } from "./helpers.js";
 
 for (const [width, height] of [
   [360, 640],

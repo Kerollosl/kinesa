@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { createGame } from "../../src/engine.ts";
-import { questions, saved, seed, vsBot } from "./helpers.js";
+import { openCategories, questions, saved, seed, vsBot } from "./helpers.js";
 
 test("rapid keyboard input credits one answer once", async ({ page }) => {
   const question = questions[0];
@@ -28,12 +28,14 @@ test("browser Back and Forward move between tabs and focus the heading", async (
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Categories" }).last().click();
-  await expect(page.getByRole("heading", { name: "Categories" })).toBeFocused();
+  await openCategories(page);
   await page.getByRole("button", { name: "Trophies" }).last().click();
   await expect(page.getByRole("heading", { name: "Trophies" })).toBeFocused();
   await page.goBack();
   await expect(page.getByRole("heading", { name: "Categories" })).toBeFocused();
+  await page.goBack();
+  await expect(page.getByRole("heading", { name: "Arcade" })).toBeFocused();
+  await page.goForward();
   await page.goForward();
   await expect(page.getByRole("heading", { name: "Trophies" })).toBeFocused();
 });

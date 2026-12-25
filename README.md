@@ -26,7 +26,7 @@ npm run build
 npm run preview
 ```
 
-Deploy `dist/` to any static host at the origin root. The app uses hash navigation and needs no routing rewrites or API keys. Categories (`#categories`) and Trophies (`#collection`) support direct links; unfinished games resume from Home.
+Deploy `dist/` to any static host at the origin root. The app uses hash navigation and needs no routing rewrites or API keys. Arcade (`#arcade`, or one game such as `#arcade/emoji`), Categories (`#categories`) and Trophies (`#collection`) support direct links; unfinished games resume from Home.
 
 ## The experience
 
@@ -34,8 +34,19 @@ Deploy `dist/` to any static host at the origin root. The app uses hash navigati
 - **50/50:** twice a game, remove two wrong answers.
 - **Friends:** 2–4 players on one phone, same rules, with a full-screen pass-the-phone cover between turns. Setup is just names, game length and level.
 - **Today's 5:** five daily questions from five categories, the same for everyone on a date, with a day streak and streak freezes (earned every seven days, up to two).
-- **Categories:** six category cards; each plays ten questions against practice bots.
-- **Trophies:** level and XP, games, wins, right answers, day streak, and Bronze (5) / Silver (15) / Gold (30) per category. One category a week earns 1.5× XP.
+- **Arcade:** seven short games. On your own:
+  - **Emoji Guess:** read the emojis and spell the answer from a bank of letters. Five puzzles, two hints each.
+  - **Lightning:** as many right answers as you can in 60 seconds; a wrong one costs 3 seconds.
+  - **Who Said It?** ten verses, four speakers each.
+  - **Timeline:** place seven events in order with three lives, by tapping a gap, dragging, or keyboard.
+  - **Daily Word:** one word a day, six tries, and a grid to share that never gives the word away.
+
+  Together, on one phone:
+  - **Quiz Board:** six categories at 100, 200 and 300 with one hidden double, for 2–4 players or teams. It saves and resumes.
+  - **Top Answers:** two teams fill a list; three strikes and the others can steal. A reader holds the phone and taps the answers they hear.
+
+- **Categories:** the "Practice a category" card in the Arcade; each category plays ten questions against practice bots.
+- **Trophies:** level and XP (right answers in the arcade's solo games and Quiz Board count too), games, wins, right answers, day streak, and Bronze (5) / Silver (15) / Gold (30) per category. One category a week earns 1.5× XP.
 - **Every answer teaches:** the reveal shows a short explanation and its source.
 - **Coptic calendar:** Home shows today's Coptic date and the current or next feast, fast or season.
 - **Companions:** Leo the lion (Mark), Lou the ox (Luke), Juno the eagle (John) and Mattie the human (Matthew) are dealt at random each game and appear as avatars and in reveal moments. They are fictional companions inspired by the traditional Gospel symbols, not portraits of the evangelists.
@@ -51,11 +62,23 @@ The visual world comes from Coptic woven tunics (Akhmim tapestry): a purple-dyed
 
 The bank lives in `src/content/questions.json`: 125 source-noted questions, at least 20 per category, each with a difficulty, four options, one answer, an explanation and a verifiable source. `npm run validate:questions` (also part of `npm test`) checks unique ids, exactly four distinct options, a single valid answer, explanations, sources and the per-category minimum.
 
+The arcade has its own files, checked by the same validator. Every entry has a source:
+
+| File               | Entries | Used by      |
+| ------------------ | ------- | ------------ |
+| `emoji.json`       | 68      | Emoji Guess  |
+| `quotes.json`      | 58      | Who Said It? |
+| `events.json`      | 69      | Timeline     |
+| `words.json`       | 130     | Daily Word   |
+| `top-answers.json` | 35      | Top Answers  |
+
+Quotes are worded as in the World English Bible (public domain). Timeline leaves out events whose order is disputed. Top Answers lists are facts with a source, never a survey. Lightning and Quiz Board use the question bank. Arcade entries that need a check wait in `src/content/arcade-review-queue.json` and never ship.
+
 Questions that need a subject-matter check wait in `src/content/review-queue.json` and never ship until they are reviewed and moved into the bank.
 
 ## Frontend scope
 
-This is a local-first app, not an online service. Practice play uses bots; friends play on one device. There are no accounts, remote rooms or backend. Saved games (version 2: classic games, quick rounds, and older turn-based saves, migrating version 1), progress, preferences, the daily streak and a list of recently shown questions (so a new game starts with others) live in browser local storage and stay on the device. The classic rules live in `src/classic.ts` (pure functions, unit-tested in `tests/classic.test.js`).
+This is a local-first app, not an online service. Practice play uses bots; friends play on one device. There are no accounts, remote rooms or backend. Saved games (version 2: classic games, quick rounds, and older turn-based saves, migrating version 1), progress, preferences, the daily streak and a list of recently shown questions (so a new game starts with others) live in browser local storage and stay on the device. Arcade bests are part of progress; Quiz Board (`kinesa-arcade-board`) and Daily Word (`kinesa-arcade-word`) save under their own keys, apart from the classic game. The classic rules live in `src/classic.ts` (pure functions, unit-tested in `tests/classic.test.js`). Each arcade game is a pure reducer plus a screen in its own folder under `src/arcade/`, loaded when it is opened; `src/arcade/games.ts` lists them.
 
 ## Verification
 

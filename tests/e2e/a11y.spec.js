@@ -1,28 +1,15 @@
 import { test, expect } from "@playwright/test";
-import { AxeBuilder } from "@axe-core/playwright";
 import {
   answerRight,
   answerWrong,
+  openCategories,
   questions,
+  scan,
   seed,
   spinToQuestion,
   vsBot,
   withSupportUrl,
 } from "./helpers.js";
-
-// An automated accessibility scan of every main screen with axe's default
-// rules (WCAG A and AA plus best practice), none switched off. It cannot judge
-// everything: axe leaves the contrast of text drawn straight on the purple
-// gradient as "needs review", so that is still checked by hand.
-async function scan(page, name) {
-  // Entrances have ended (motion is reduced in these tests), so colours are final.
-  await page.waitForTimeout(250);
-  const { violations } = await new AxeBuilder({ page }).analyze();
-  const found = violations.flatMap((v) =>
-    v.nodes.map((n) => `${name}: ${v.id} ${n.target.join(" ")}`),
-  );
-  expect.soft(found, found.join("\n")).toEqual([]);
-}
 
 const stats = {
   version: 2,
@@ -66,7 +53,7 @@ test("Home, the tabs and the dialogs pass the scan", async ({ page }) => {
   await expect(page.getByRole("dialog", { name: "Privacy" })).toBeVisible();
   await scan(page, "Privacy");
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "Categories" }).last().click();
+  await openCategories(page);
   await scan(page, "Categories");
   await page.locator(".cat-tile").first().click();
   await expect(page.getByRole("dialog")).toBeVisible();
@@ -171,7 +158,7 @@ test("Today’s five passes the scan", async ({ page }) => {
 
 test("a category round against bots passes the scan", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Categories" }).last().click();
+  await openCategories(page);
   await page.locator(".cat-tile").first().click();
   await page.getByRole("dialog").getByRole("button", { name: /Play/ }).click();
   await playThrough(page, "Category round");
