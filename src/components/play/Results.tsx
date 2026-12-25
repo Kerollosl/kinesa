@@ -6,6 +6,7 @@ import type {
   MatchMeta,
   MatchMode,
   Player,
+  Question,
   Stats,
 } from "../../types.ts";
 import {
@@ -195,8 +196,12 @@ function LevelRow({
 }
 
 // The questions missed this game, each with its answer and why. Closed until asked for.
-function Review({ ids }: { ids: string[] }) {
-  const missed = ids.flatMap((id) => questions.find((q) => q.id === id) ?? []);
+const Review = ({ ids }: { ids: string[] }) => (
+  <ReviewMissed
+    missed={ids.flatMap((id) => questions.find((q) => q.id === id) ?? [])}
+  />
+);
+export function ReviewMissed({ missed }: { missed: Question[] }) {
   if (!missed.length) return null;
   return (
     <details className="review">

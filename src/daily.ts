@@ -7,7 +7,7 @@ export const DAILY_XP = 30;
 export const SPOTLIGHT_MULTIPLIER = 1.5;
 
 // FNV-1a hash into mulberry32: the same date always deals the same set.
-function seeded(text: string) {
+export function seeded(text: string) {
   let h = 2166136261;
   for (const ch of text) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
   let a = h >>> 0;

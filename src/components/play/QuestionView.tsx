@@ -256,7 +256,7 @@ export const RevealSheet = forwardRef<
     note?: string | null;
     badge?: ReactNode;
     kind?: CompanionKind | null;
-    question: Question;
+    question: Pick<Question, "explanation" | "source">;
     action: string;
     onAction: () => void;
     actionIcon?: ReactNode;

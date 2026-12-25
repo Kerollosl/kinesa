@@ -1,7 +1,7 @@
 import { categories } from "./data.ts";
 import { readSaved, saveLocal } from "./engine.ts";
 import { dateFromKey } from "./calendar.ts";
-import type { DailyResult, Stats } from "./types.ts";
+import type { ArcadeBest, DailyResult, Stats } from "./types.ts";
 
 export const STATS_KEY = "kinesa-stats";
 export const STATS_VERSION = 2;
@@ -9,6 +9,13 @@ export const MASTERY = [
   { id: "gold", label: "Gold", min: 30 },
   { id: "silver", label: "Silver", min: 15 },
   { id: "bronze", label: "Bronze", min: 5 },
+];
+export const ARCADE_BESTS: ArcadeBest[] = [
+  "emoji",
+  "lightning",
+  "who",
+  "timeline",
+  "word",
 ];
 export const XP = { correct: 10, streakStep: 2, match: 25, win: 25 };
 
@@ -71,6 +78,9 @@ export function migrateStats(raw: any): Stats {
         total: r.total,
         score: isCount(r.score) ? r.score : 0,
       };
+  const arcade: Stats["arcade"] = {};
+  for (const id of ARCADE_BESTS)
+    if (isCount(raw.arcade?.[id])) arcade[id] = raw.arcade[id];
   return {
     ...base,
     games: raw.games,
@@ -90,6 +100,7 @@ export function migrateStats(raw: any): Stats {
       freezes: isCount(daily.freezes) ? Math.min(2, daily.freezes) : 0,
       results,
     },
+    ...(Object.keys(arcade).length ? { arcade } : {}),
   };
 }
 export const loadStats = () => migrateStats(readSaved(STATS_KEY, null));
@@ -145,6 +156,17 @@ export function recordCorrect(
       masteryFor(count)?.id !== masteryFor(count - 1)?.id
         ? masteryFor(count)
         : null,
+  };
+}
+
+// Keeps the best result in one arcade game. A first zero is not a record.
+export function recordBest(stats: Stats, id: ArcadeBest, score: number) {
+  const beaten = score > (stats.arcade?.[id] ?? 0);
+  return {
+    stats: beaten
+      ? { ...stats, arcade: { ...stats.arcade, [id]: score } }
+      : stats,
+    beaten,
   };
 }
 

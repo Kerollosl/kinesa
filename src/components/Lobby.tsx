@@ -58,37 +58,17 @@ export const TIER_OPTIONS = (
   t.seconds ? `${t.seconds}s` : "No clock",
 ]);
 
-// Pass-and-play setup: names, length, level. Companions are dealt at random.
-export default function Lobby({
-  onBack,
-  onBegin,
-  initialPlayers,
+// Two to four names on one phone, each an editable row.
+export function NameFields({
+  names,
+  onChange,
 }: {
-  onBack: () => void;
-  onBegin: (game: ClassicGame, mode: MatchMode) => void;
-  initialPlayers?: { name: string }[] | null;
+  names: string[];
+  onChange: (names: string[]) => void;
 }) {
-  const prefs = loadPrefs();
-  const [names, setNames] = useState(() => {
-    const first = readSaved("kinesa-nickname", "") || "";
-    return initialPlayers && initialPlayers.length >= 2
-      ? initialPlayers.map((p) => p.name)
-      : [typeof first === "string" && first ? first.slice(0, 20) : "", ""];
-  });
-  const [length, setLength] = useState(prefs.settings.length);
-  const [tier, setTier] = useState(prefs.settings.tier);
   const [status, setStatus] = useState("");
   const inputs = useRef<(HTMLInputElement | null)[]>([]);
   const focusNext = useRef<number | null>(null);
-  const title = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
-    title.current?.focus();
-    try {
-      localStorage.removeItem(LEGACY_ROOM_KEY);
-    } catch {
-      /* Storage may be blocked; nothing to clean. */
-    }
-  }, []);
   useEffect(() => {
     if (focusNext.current === null) return;
     inputs.current[focusNext.current]?.focus();
@@ -97,41 +77,18 @@ export default function Lobby({
   const add = () => {
     if (names.length >= 4) return;
     focusNext.current = names.length;
-    setNames((n) => [...n, ""]);
+    onChange([...names, ""]);
     setStatus(`Player ${names.length + 1} added.`);
   };
   const remove = (i: number) => {
-    setNames((n) => n.filter((_, j) => j !== i));
+    onChange(names.filter((_, j) => j !== i));
     setStatus(`Player ${i + 1} removed.`);
   };
-  const start = () => {
-    const roster = names.map((n, i) => n.trim() || `Player ${i + 1}`);
-    const settings = { ...prefs.settings, length, tier, timed: true };
-    savePrefs({ name: names[0].trim() || prefs.name, settings });
-    onBegin(
-      createClassic(
-        roster.map((name) => ({ name })),
-        Math.random,
-        { settings },
-      ),
-      "friends",
-    );
-  };
   return (
-    <section className="lobby" aria-labelledby="lobby-title">
+    <>
       <span className="sr-only" role="status">
         {status}
       </span>
-      <header className="play-top">
-        <button className="icon-btn" onClick={onBack} aria-label="Back">
-          <ArrowLeft size={24} />
-        </button>
-        <div className="play-top-main" />
-        <span className="icon-btn-space" aria-hidden="true" />
-      </header>
-      <h1 id="lobby-title" ref={title} tabIndex={-1}>
-        Who’s playing?
-      </h1>
       <ol className="lobby-list">
         {names.map((n, i) => (
           <li key={i} className="lobby-row">
@@ -152,9 +109,7 @@ export default function Lobby({
               spellCheck={false}
               enterKeyHint={i === names.length - 1 ? "done" : "next"}
               onChange={(e) =>
-                setNames((all) =>
-                  all.map((v, j) => (j === i ? e.target.value : v)),
-                )
+                onChange(names.map((v, j) => (j === i ? e.target.value : v)))
               }
               onKeyDown={(e) => {
                 if (e.key !== "Enter") return;
@@ -183,6 +138,64 @@ export default function Lobby({
           </li>
         )}
       </ol>
+    </>
+  );
+}
+
+// Pass-and-play setup: names, length, level. Companions are dealt at random.
+export default function Lobby({
+  onBack,
+  onBegin,
+  initialPlayers,
+}: {
+  onBack: () => void;
+  onBegin: (game: ClassicGame, mode: MatchMode) => void;
+  initialPlayers?: { name: string }[] | null;
+}) {
+  const prefs = loadPrefs();
+  const [names, setNames] = useState(() => {
+    const first = readSaved("kinesa-nickname", "") || "";
+    return initialPlayers && initialPlayers.length >= 2
+      ? initialPlayers.map((p) => p.name)
+      : [typeof first === "string" && first ? first.slice(0, 20) : "", ""];
+  });
+  const [length, setLength] = useState(prefs.settings.length);
+  const [tier, setTier] = useState(prefs.settings.tier);
+  const title = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    title.current?.focus();
+    try {
+      localStorage.removeItem(LEGACY_ROOM_KEY);
+    } catch {
+      /* Storage may be blocked; nothing to clean. */
+    }
+  }, []);
+  const start = () => {
+    const roster = names.map((n, i) => n.trim() || `Player ${i + 1}`);
+    const settings = { ...prefs.settings, length, tier, timed: true };
+    savePrefs({ name: names[0].trim() || prefs.name, settings });
+    onBegin(
+      createClassic(
+        roster.map((name) => ({ name })),
+        Math.random,
+        { settings },
+      ),
+      "friends",
+    );
+  };
+  return (
+    <section className="lobby" aria-labelledby="lobby-title">
+      <header className="play-top">
+        <button className="icon-btn" onClick={onBack} aria-label="Back">
+          <ArrowLeft size={24} />
+        </button>
+        <div className="play-top-main" />
+        <span className="icon-btn-space" aria-hidden="true" />
+      </header>
+      <h1 id="lobby-title" ref={title} tabIndex={-1}>
+        Who’s playing?
+      </h1>
+      <NameFields names={names} onChange={setNames} />
       <div className="lobby-options">
         <Segmented
           label="Game"

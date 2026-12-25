@@ -9,11 +9,14 @@ export function PlayTop({
   onRules,
   children,
   tone = "dark",
+  saved = true,
 }: {
   onExit: () => void;
   onRules?: (() => void) | null;
   children?: ReactNode;
   tone?: string;
+  // Whether leaving keeps the game to come back to.
+  saved?: boolean;
 }) {
   return (
     <header className={`play-top is-${tone}`}>
@@ -21,7 +24,7 @@ export function PlayTop({
         className="icon-btn"
         onClick={onExit}
         aria-label="Leave game"
-        title="Leave game (it’s saved)"
+        title={saved ? "Leave game (it’s saved)" : "Leave game"}
       >
         <ArrowLeft size={24} />
       </button>

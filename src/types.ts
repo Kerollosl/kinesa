@@ -156,4 +156,7 @@ export interface Stats {
     freezes: number;
     results: Record<string, DailyResult>;
   };
+  // Best result in each solo arcade game; absent until one is played.
+  arcade?: Partial<Record<ArcadeBest, number>>;
 }
+export type ArcadeBest = "emoji" | "lightning" | "who" | "timeline" | "word";
