@@ -9,9 +9,9 @@ import {
   Check,
   CloudOff,
   Flame,
+  Gamepad2,
   Home as HomeIcon,
   HelpCircle,
-  LayoutGrid,
   Settings as SettingsIcon,
   Trophy,
   X,
@@ -24,6 +24,9 @@ import Lobby from "./components/Lobby.tsx";
 import Discover from "./components/Discover.tsx";
 import Collection from "./components/Collection.tsx";
 import Settings from "./components/Settings.tsx";
+import Arcade from "./arcade/Arcade.tsx";
+import ArcadeHome from "./arcade/ArcadeHome.tsx";
+import { arcadeGame, type ArcadeId } from "./arcade/games.ts";
 import {
   HelpDialog,
   PrivacyDialog,
@@ -66,6 +69,7 @@ import {
 import {
   levelInfo,
   loadStats,
+  recordBest,
   recordCorrect,
   recordMatch,
   saveStats,
@@ -102,9 +106,20 @@ const SPIN_QUICK_MS = 900;
 // A short beat after everyone locks in, so the reveal lands as one moment.
 const LOCK_BEAT_MS = 650;
 const TOPIC_LENGTH = 10;
-const PAGES = ["home", "categories", "collection", "lobby", "game"];
-type Page = "home" | "categories" | "collection" | "lobby" | "game";
-const isPage = (value: string): value is Page => PAGES.includes(value);
+const PAGES = ["home", "arcade", "categories", "collection", "lobby", "game"];
+// Each arcade game has its own address: #arcade/emoji and so on.
+type Page =
+  | "home"
+  | "arcade"
+  | "categories"
+  | "collection"
+  | "lobby"
+  | "game"
+  | `arcade/${ArcadeId}`;
+const arcadeAt = (page: string) =>
+  page.startsWith("arcade/") ? arcadeGame(page.slice(7)) : undefined;
+const isPage = (value: string): value is Page =>
+  PAGES.includes(value) || !!arcadeAt(value);
 
 type ModalState =
   | { type: "settings" }
@@ -129,7 +144,7 @@ export default function App() {
   );
   const [page, setPage] = useState<Page>(() => {
     const hash = location.hash.slice(1);
-    return hash === "categories" || hash === "collection" ? hash : "home";
+    return isPage(hash) && hash !== "game" && hash !== "lobby" ? hash : "home";
   });
   const [modal, setModalState] = useState<ModalState | null>(null);
   const modalTrigger = useRef<Element | null>(null);
@@ -226,12 +241,13 @@ export default function App() {
   // Questions shown lately, so the next game starts with others.
   const seenRef = useRef<string[] | null>(null);
   const recentlySeen = () => (seenRef.current ??= loadSeen());
+  const markSeen = (id: string) => {
+    seenRef.current = rememberSeen(recentlySeen(), id);
+    saveSeen(seenRef.current);
+  };
   // Puts a newly drawn question on screen and remembers that it was shown.
   const showQuestion = (next: AnyGame) => {
-    if (next.phase === "question" && next.question) {
-      seenRef.current = rememberSeen(recentlySeen(), next.question.id);
-      saveSeen(seenRef.current);
-    }
+    if (next.phase === "question" && next.question) markSeen(next.question.id);
     updateGame(next);
   };
   const navigate = (p: Page) => {
@@ -257,7 +273,7 @@ export default function App() {
     return () => window.removeEventListener("popstate", back);
   }, []);
   useEffect(() => {
-    if (["game", "lobby"].includes(page)) return;
+    if (["game", "lobby"].includes(page) || arcadeAt(page)) return;
     const title = mainRef.current?.querySelector("h1");
     title?.setAttribute("tabindex", "-1");
     title?.focus({ preventScroll: true });
@@ -543,6 +559,22 @@ export default function App() {
     }
     if (unlocked && !focus?.challenge) play("unlock");
   };
+  // The arcade earns the same XP and category progress as a trivia answer.
+  const arcadeCorrect = (category: string, streak: number) =>
+    setStats(
+      recordCorrect(
+        statsRef.current,
+        category,
+        streak,
+        category === spotlight().id ? SPOTLIGHT_MULTIPLIER : 1,
+      ).stats,
+    );
+  const arcadeBest = (id: ArcadeId, score: number) => {
+    if (id === "board" || id === "top") return false;
+    const { stats: next, beaten } = recordBest(statsRef.current, id, score);
+    if (beaten) setStats(next);
+    return beaten;
+  };
   const reveal = () => {
     clearTimeout(revealTimer.current);
     const current = gameRef.current;
@@ -827,12 +859,15 @@ export default function App() {
   };
   const daily = dailyStatus(stats);
   const level = levelInfo(stats.xp).level;
-  const inPlay = ["game", "lobby"].includes(page);
+  const arcadeInfo = arcadeAt(page);
+  const inPlay = ["game", "lobby"].includes(page) || !!arcadeInfo;
   const navItems: [Page, LucideIcon, string][] = [
     ["home", HomeIcon, "Home"],
-    ["categories", LayoutGrid, "Categories"],
+    ["arcade", Gamepad2, "Arcade"],
     ["collection", Trophy, "Trophies"],
   ];
+  // Categories is opened from the Arcade, so its tab stays lit there.
+  const tab = page === "categories" ? "arcade" : page;
   return (
     <div className={`app ${inPlay ? "is-playing" : ""}`} data-page={page}>
       <a className="skip-link" href="#main-content">
@@ -855,8 +890,10 @@ export default function App() {
               <button
                 key={id}
                 onClick={() => navigate(id)}
-                className={page === id ? "is-active" : ""}
-                aria-current={page === id ? "page" : undefined}
+                className={tab === id ? "is-active" : ""}
+                aria-current={
+                  tab === id ? (page === id ? "page" : "true") : undefined
+                }
               >
                 <Icon size={22} aria-hidden="true" />
                 <span>{label}</span>
@@ -903,7 +940,7 @@ export default function App() {
         ref={mainRef}
         tabIndex={-1}
         inert={!!modal}
-        className={`main page-${page}`}
+        className={`main page-${page.replace("/", "-")}`}
       >
         {page === "home" && (
           <Home
@@ -921,6 +958,33 @@ export default function App() {
             onBack={() => navigate("home")}
             onBegin={begin}
             initialPlayers={rematchPlayers}
+          />
+        )}
+        {page === "arcade" && (
+          <ArcadeHome
+            stats={stats}
+            onOpen={(id) => navigate(`arcade/${id}`)}
+            onPractice={() => navigate("categories")}
+          />
+        )}
+        {arcadeInfo && (
+          <Arcade
+            key={arcadeInfo.id}
+            info={arcadeInfo}
+            best={
+              arcadeInfo.id === "board" || arcadeInfo.id === "top"
+                ? 0
+                : (stats.arcade?.[arcadeInfo.id] ?? 0)
+            }
+            paused={!!modal || !tabActive}
+            onCorrect={arcadeCorrect}
+            onBest={(score) => arcadeBest(arcadeInfo.id, score)}
+            play={play}
+            onToast={setToast}
+            onUnsaved={warnStorage}
+            onExit={() => navigate("arcade")}
+            recent={recentlySeen}
+            onSeen={markSeen}
           />
         )}
         {page === "categories" && (
@@ -981,8 +1045,10 @@ export default function App() {
             <button
               key={id}
               onClick={() => navigate(id)}
-              className={page === id ? "is-active" : ""}
-              aria-current={page === id ? "page" : undefined}
+              className={tab === id ? "is-active" : ""}
+              aria-current={
+                tab === id ? (page === id ? "page" : "true") : undefined
+              }
             >
               <Icon size={24} aria-hidden="true" />
               <span>{label}</span>

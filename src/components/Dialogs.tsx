@@ -51,8 +51,8 @@ export function PrivacyDialog({ onDone }: { onDone: () => void }) {
       <h2 id="modal-title">Privacy</h2>
       <p className="dialog-lead">
         {APP_NAME} saves your progress, settings, nickname, recently seen
-        questions and unfinished game on this device. An unfinished game
-        includes the names of everyone playing.
+        questions, today’s Daily Word tries and unfinished games on this device.
+        An unfinished game includes the names of everyone playing.
       </p>
       <p className="dialog-lead">
         There are no accounts, ads, analytics or tracking, and the game does not
@@ -60,8 +60,9 @@ export function PrivacyDialog({ onDone }: { onDone: () => void }) {
       </p>
       <p className="dialog-lead">
         If you share a result, its picture and a line of text go only where you
-        choose. They can include the winner’s name. If sharing is not available,
-        the picture is downloaded instead.
+        choose. They can include the winner’s name. A Daily Word result is only
+        text. If sharing is not available, the picture is downloaded, or the
+        text is copied, instead.
       </p>
       {isLink(SUPPORT_URL) && (
         <p className="dialog-lead">
