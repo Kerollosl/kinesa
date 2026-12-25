@@ -1,0 +1,614 @@
+[
+  {
+    "id": "emoji-1",
+    "category": "bible",
+    "emoji": "🚢🐘🦒🌧️",
+    "answer": "NOAH’S ARK",
+    "kind": "Story",
+    "explanation": "Noah built the ark as God told him, and his family and the animals were kept safe.",
+    "source": "Genesis 6:13–22"
+  },
+  {
+    "id": "emoji-2",
+    "category": "bible",
+    "emoji": "🌞🌊🌿🐦",
+    "answer": "CREATION",
+    "kind": "Story",
+    "explanation": "God made light, sea, plants, animals and people, and saw that it was very good.",
+    "source": "Genesis 1:1–31"
+  },
+  {
+    "id": "emoji-3",
+    "category": "bible",
+    "emoji": "🌳🍃🐍",
+    "answer": "ADAM AND EVE",
+    "kind": "People",
+    "explanation": "Adam and Eve listened to the serpent, then covered themselves with fig leaves.",
+    "source": "Genesis 3:1–7"
+  },
+  {
+    "id": "emoji-4",
+    "category": "bible",
+    "emoji": "🧱🗼🗣️❓",
+    "answer": "TOWER OF BABEL",
+    "kind": "Story",
+    "explanation": "People tried to build a tower up to the sky, and their language was confused.",
+    "source": "Genesis 11:1–9"
+  },
+  {
+    "id": "emoji-5",
+    "category": "bible",
+    "emoji": "⛺🌌⭐👴",
+    "answer": "ABRAHAM",
+    "kind": "Person",
+    "explanation": "God told Abraham to count the stars: so many would his children be.",
+    "source": "Genesis 15:5"
+  },
+  {
+    "id": "emoji-6",
+    "category": "bible",
+    "emoji": "👵👴👶😂",
+    "answer": "ISAAC",
+    "kind": "Person",
+    "explanation": "Sarah laughed for joy when Isaac was born in her old age.",
+    "source": "Genesis 21:1–7"
+  },
+  {
+    "id": "emoji-7",
+    "category": "bible",
+    "emoji": "🏃‍♀️👀🧂",
+    "answer": "LOT’S WIFE",
+    "kind": "Person",
+    "explanation": "She looked back at Sodom and became a pillar of salt.",
+    "source": "Genesis 19:26"
+  },
+  {
+    "id": "emoji-8",
+    "category": "bible",
+    "emoji": "😴🪜☁️👼",
+    "answer": "JACOB’S LADDER",
+    "kind": "Story",
+    "explanation": "Jacob dreamed of a stairway to heaven with angels going up and down on it.",
+    "source": "Genesis 28:10–17"
+  },
+  {
+    "id": "emoji-9",
+    "category": "bible",
+    "emoji": "🧥🌈😴🌾",
+    "answer": "JOSEPH",
+    "kind": "Person",
+    "explanation": "Joseph had a coat of many colors and dreamed of sheaves of grain.",
+    "source": "Genesis 37:3–8"
+  },
+  {
+    "id": "emoji-10",
+    "category": "bible",
+    "emoji": "👶🧺🌿🌊",
+    "answer": "MOSES",
+    "kind": "Person",
+    "explanation": "Moses’ mother hid him in a basket among the reeds of the river.",
+    "source": "Exodus 2:1–10"
+  },
+  {
+    "id": "emoji-11",
+    "category": "bible",
+    "emoji": "🔥🌿👣",
+    "answer": "BURNING BUSH",
+    "kind": "Story",
+    "explanation": "The bush burned but was not consumed, and Moses took off his sandals on holy ground.",
+    "source": "Exodus 3:1–6"
+  },
+  {
+    "id": "emoji-12",
+    "category": "bible",
+    "emoji": "🐸🦟🌩️🌑",
+    "answer": "TEN PLAGUES",
+    "kind": "Story",
+    "explanation": "Frogs, lice, hail and darkness were among the ten plagues of Egypt.",
+    "source": "Exodus 7:14–12:30"
+  },
+  {
+    "id": "emoji-13",
+    "category": "bible",
+    "emoji": "🌊🚶🌊🐎",
+    "answer": "RED SEA",
+    "kind": "Place",
+    "explanation": "The sea opened for Israel, then closed over Pharaoh’s horses and chariots.",
+    "source": "Exodus 14:21–31"
+  },
+  {
+    "id": "emoji-14",
+    "category": "bible",
+    "emoji": "🌅🍞☁️",
+    "answer": "MANNA",
+    "kind": "Thing",
+    "explanation": "God sent bread from heaven every morning to feed Israel in the wilderness.",
+    "source": "Exodus 16:13–31"
+  },
+  {
+    "id": "emoji-15",
+    "category": "bible",
+    "emoji": "⛰️⚡☁️📜",
+    "answer": "MOUNT SINAI",
+    "kind": "Place",
+    "explanation": "There was thunder, lightning and a thick cloud when God gave the commandments.",
+    "source": "Exodus 19:16–20"
+  },
+  {
+    "id": "emoji-16",
+    "category": "bible",
+    "emoji": "✨🐄💃😠",
+    "answer": "GOLDEN CALF",
+    "kind": "Story",
+    "explanation": "Moses came down the mountain to find the people dancing around a gold idol.",
+    "source": "Exodus 32:1–20"
+  },
+  {
+    "id": "emoji-17",
+    "category": "bible",
+    "emoji": "🪟🧵🔴",
+    "answer": "RAHAB",
+    "kind": "Person",
+    "explanation": "Rahab hid the spies and tied a scarlet thread in her window.",
+    "source": "Joshua 2:1–21"
+  },
+  {
+    "id": "emoji-18",
+    "category": "bible",
+    "emoji": "🎺🧱🚶💥",
+    "answer": "JERICHO",
+    "kind": "Place",
+    "explanation": "Israel marched around the city, the trumpets blew, and the walls fell.",
+    "source": "Joshua 6:15–20"
+  },
+  {
+    "id": "emoji-19",
+    "category": "bible",
+    "emoji": "🐑💧🎺🏺",
+    "answer": "GIDEON",
+    "kind": "Person",
+    "explanation": "Gideon laid out a fleece, then won with trumpets and jars.",
+    "source": "Judges 6:36–40; 7:16–22"
+  },
+  {
+    "id": "emoji-20",
+    "category": "bible",
+    "emoji": "💪💇‍♂️🏛️",
+    "answer": "SAMSON",
+    "kind": "Person",
+    "explanation": "Samson lost his strength when his hair was cut, then pulled down the pillars.",
+    "source": "Judges 16:17–30"
+  },
+  {
+    "id": "emoji-21",
+    "category": "bible",
+    "emoji": "🌾👩‍🌾🤝👵",
+    "answer": "RUTH",
+    "kind": "Person",
+    "explanation": "Ruth stayed with Naomi and gathered grain in the fields of Boaz.",
+    "source": "Ruth 1:16; 2:2–3"
+  },
+  {
+    "id": "emoji-22",
+    "category": "bible",
+    "emoji": "👦😴🌙👂",
+    "answer": "SAMUEL",
+    "kind": "Person",
+    "explanation": "God called Samuel by name at night, and he answered, “Speak.”",
+    "source": "1 Samuel 3:1–10"
+  },
+  {
+    "id": "emoji-23",
+    "category": "bible",
+    "emoji": "🐑🎵👑",
+    "answer": "DAVID",
+    "kind": "Person",
+    "explanation": "David was a shepherd who played the harp and became king.",
+    "source": "1 Samuel 16:11–23"
+  },
+  {
+    "id": "emoji-24",
+    "category": "bible",
+    "emoji": "🛡️🗡️🪨🎯",
+    "answer": "GOLIATH",
+    "kind": "Person",
+    "explanation": "The Philistine giant was defeated by David with a sling and a stone.",
+    "source": "1 Samuel 17:4–50"
+  },
+  {
+    "id": "emoji-25",
+    "category": "bible",
+    "emoji": "👑🧠🏛️",
+    "answer": "SOLOMON",
+    "kind": "Person",
+    "explanation": "Solomon asked God for wisdom and built the Temple.",
+    "source": "1 Kings 3:5–12; 6:1"
+  },
+  {
+    "id": "emoji-26",
+    "category": "bible",
+    "emoji": "🐎🔥🌪️☁️",
+    "answer": "ELIJAH",
+    "kind": "Person",
+    "explanation": "Elijah went up to heaven in a whirlwind, with a chariot and horses of fire.",
+    "source": "2 Kings 2:11"
+  },
+  {
+    "id": "emoji-27",
+    "category": "bible",
+    "emoji": "🪖🌊7️⃣✨",
+    "answer": "NAAMAN",
+    "kind": "Person",
+    "explanation": "The commander washed seven times in the Jordan and was healed.",
+    "source": "2 Kings 5:9–14"
+  },
+  {
+    "id": "emoji-28",
+    "category": "bible",
+    "emoji": "🧱🔨🏙️🙏",
+    "answer": "NEHEMIAH",
+    "kind": "Person",
+    "explanation": "Nehemiah prayed, then led the people in rebuilding Jerusalem’s wall.",
+    "source": "Nehemiah 2:17–18; 6:15"
+  },
+  {
+    "id": "emoji-29",
+    "category": "bible",
+    "emoji": "👸👑🙏📜",
+    "answer": "ESTHER",
+    "kind": "Person",
+    "explanation": "Queen Esther fasted, then spoke to the king and saved her people.",
+    "source": "Esther 4:15–16; 8:3–8"
+  },
+  {
+    "id": "emoji-30",
+    "category": "bible",
+    "emoji": "🔥🧍🧍🧍",
+    "answer": "FIERY FURNACE",
+    "kind": "Story",
+    "explanation": "Three young men would not worship the king’s statue, and the fire did not harm them.",
+    "source": "Daniel 3:19–27"
+  },
+  {
+    "id": "emoji-31",
+    "category": "bible",
+    "emoji": "🦁🦁🙏🌙",
+    "answer": "DANIEL",
+    "kind": "Person",
+    "explanation": "Daniel kept praying, and God shut the mouths of the lions.",
+    "source": "Daniel 6:10–23"
+  },
+  {
+    "id": "emoji-32",
+    "category": "bible",
+    "emoji": "⛵🌩️🐟🙏",
+    "answer": "JONAH",
+    "kind": "Person",
+    "explanation": "Jonah ran from God, met a storm, and prayed inside a great fish.",
+    "source": "Jonah 1:1–2:10"
+  },
+  {
+    "id": "emoji-33",
+    "category": "bible",
+    "emoji": "👼💬👩🕊️",
+    "answer": "GABRIEL",
+    "kind": "Angel",
+    "explanation": "Gabriel told the Virgin Mary that the Holy Spirit would come upon her.",
+    "source": "Luke 1:26–38"
+  },
+  {
+    "id": "emoji-34",
+    "category": "bible",
+    "emoji": "⭐🐑🌙👶",
+    "answer": "BETHLEHEM",
+    "kind": "Place",
+    "explanation": "Shepherds were watching their flocks at night when Jesus was born nearby.",
+    "source": "Luke 2:1–16"
+  },
+  {
+    "id": "emoji-35",
+    "category": "bible",
+    "emoji": "⭐🧭🎁🎁",
+    "answer": "WISE MEN",
+    "kind": "People",
+    "explanation": "They followed the star from the east and brought gold, frankincense and myrrh.",
+    "source": "Matthew 2:1–12"
+  },
+  {
+    "id": "emoji-36",
+    "category": "bible",
+    "emoji": "🌙👪🏜️",
+    "answer": "HOLY FAMILY",
+    "kind": "People",
+    "explanation": "Joseph took Mary and the child Jesus by night to safety in Egypt.",
+    "source": "Matthew 2:13–15"
+  },
+  {
+    "id": "emoji-37",
+    "category": "bible",
+    "emoji": "🏜️🍯🦗💧",
+    "answer": "JOHN THE BAPTIST",
+    "kind": "Person",
+    "explanation": "John lived in the wilderness, ate locusts and wild honey, and baptized in the Jordan.",
+    "source": "Matthew 3:1–6"
+  },
+  {
+    "id": "emoji-38",
+    "category": "feasts",
+    "emoji": "💧🕊️☁️🌊",
+    "answer": "JORDAN",
+    "kind": "Place",
+    "explanation": "When Jesus was baptized in the Jordan, the Spirit came down like a dove.",
+    "source": "Matthew 3:13–17"
+  },
+  {
+    "id": "emoji-39",
+    "category": "bible",
+    "emoji": "💍💧🍷🎉",
+    "answer": "WEDDING AT CANA",
+    "kind": "Story",
+    "explanation": "Jesus turned water into wine, the first of His signs in John’s Gospel.",
+    "source": "John 2:1–11"
+  },
+  {
+    "id": "emoji-40",
+    "category": "bible",
+    "emoji": "🎣🔑🐓",
+    "answer": "PETER",
+    "kind": "Person",
+    "explanation": "Peter was a fisherman, was given the keys of the Kingdom, and wept when the rooster crowed.",
+    "source": "Matthew 4:18; 16:19; 26:74–75"
+  },
+  {
+    "id": "emoji-41",
+    "category": "bible",
+    "emoji": "💰🪑🚶📖",
+    "answer": "MATTHEW",
+    "kind": "Person",
+    "explanation": "Matthew got up from the tax office and followed Jesus. A Gospel bears his name.",
+    "source": "Matthew 9:9"
+  },
+  {
+    "id": "emoji-42",
+    "category": "bible",
+    "emoji": "🌬️🌊🚶⛵",
+    "answer": "WALKING ON WATER",
+    "kind": "Story",
+    "explanation": "Jesus came to His disciples across the stormy sea.",
+    "source": "Matthew 14:22–33"
+  },
+  {
+    "id": "emoji-43",
+    "category": "bible",
+    "emoji": "🍞🍞🐟🐟",
+    "answer": "LOAVES AND FISH",
+    "kind": "Story",
+    "explanation": "Jesus fed five thousand men and their families, with twelve baskets left over.",
+    "source": "Matthew 14:15–21"
+  },
+  {
+    "id": "emoji-44",
+    "category": "bible",
+    "emoji": "💰🌳👀",
+    "answer": "ZACCHAEUS",
+    "kind": "Person",
+    "explanation": "The tax collector climbed a tree to see Jesus pass by.",
+    "source": "Luke 19:1–10"
+  },
+  {
+    "id": "emoji-45",
+    "category": "bible",
+    "emoji": "😢🪨🗣️🚶",
+    "answer": "LAZARUS",
+    "kind": "Person",
+    "explanation": "Jesus wept, had the stone moved, and called Lazarus out of the tomb.",
+    "source": "John 11:33–44"
+  },
+  {
+    "id": "emoji-46",
+    "category": "bible",
+    "emoji": "🧂💡",
+    "answer": "SALT AND LIGHT",
+    "kind": "Saying",
+    "explanation": "Jesus told His followers that they are the salt of the earth and the light of the world.",
+    "source": "Matthew 5:13–16"
+  },
+  {
+    "id": "emoji-47",
+    "category": "bible",
+    "emoji": "🏠🪨🌧️💪",
+    "answer": "HOUSE ON THE ROCK",
+    "kind": "Parable",
+    "explanation": "The wise man’s house stood firm because he built it on rock.",
+    "source": "Matthew 7:24–27"
+  },
+  {
+    "id": "emoji-48",
+    "category": "bible",
+    "emoji": "👨‍🌾🌱🪨🐦",
+    "answer": "THE SOWER",
+    "kind": "Parable",
+    "explanation": "The seed fell by the road, on rock, among thorns, and on good soil.",
+    "source": "Matthew 13:3–9"
+  },
+  {
+    "id": "emoji-49",
+    "category": "bible",
+    "emoji": "🤏🌱🌳🐦",
+    "answer": "MUSTARD SEED",
+    "kind": "Parable",
+    "explanation": "A tiny seed grows until the birds can live in its branches, like the Kingdom.",
+    "source": "Matthew 13:31–32"
+  },
+  {
+    "id": "emoji-50",
+    "category": "bible",
+    "emoji": "🐑❓🔦🎉",
+    "answer": "LOST SHEEP",
+    "kind": "Parable",
+    "explanation": "The shepherd leaves the ninety-nine to find the one that is lost.",
+    "source": "Luke 15:3–7"
+  },
+  {
+    "id": "emoji-51",
+    "category": "bible",
+    "emoji": "🧹🔦🪙🎉",
+    "answer": "LOST COIN",
+    "kind": "Parable",
+    "explanation": "A woman lights a lamp and sweeps the whole house to find one coin.",
+    "source": "Luke 15:8–10"
+  },
+  {
+    "id": "emoji-52",
+    "category": "bible",
+    "emoji": "🐖😢🏠🤗",
+    "answer": "PRODIGAL SON",
+    "kind": "Parable",
+    "explanation": "He came home from feeding pigs, and his father ran to hug him.",
+    "source": "Luke 15:11–32"
+  },
+  {
+    "id": "emoji-53",
+    "category": "bible",
+    "emoji": "🛣️🤕🩹🏨",
+    "answer": "GOOD SAMARITAN",
+    "kind": "Parable",
+    "explanation": "A stranger bandaged the wounded man and took him to an inn.",
+    "source": "Luke 10:30–37"
+  },
+  {
+    "id": "emoji-54",
+    "category": "bible",
+    "emoji": "💼🔍🐚💎",
+    "answer": "PEARL",
+    "kind": "Parable",
+    "explanation": "A merchant sold everything he had to buy one pearl of great price.",
+    "source": "Matthew 13:45–46"
+  },
+  {
+    "id": "emoji-55",
+    "category": "symbols",
+    "emoji": "❤️🐑🌿🐺",
+    "answer": "GOOD SHEPHERD",
+    "kind": "Title of Christ",
+    "explanation": "Jesus said the good shepherd lays down His life for the sheep.",
+    "source": "John 10:11–15"
+  },
+  {
+    "id": "emoji-56",
+    "category": "symbols",
+    "emoji": "🍇🌿✂️",
+    "answer": "TRUE VINE",
+    "kind": "Title of Christ",
+    "explanation": "Jesus is the vine, and those who stay in Him bear much fruit.",
+    "source": "John 15:1–5"
+  },
+  {
+    "id": "emoji-57",
+    "category": "feasts",
+    "emoji": "🌴🌿🙌",
+    "answer": "PALM SUNDAY",
+    "kind": "Feast",
+    "explanation": "The crowd took palm branches and went out to meet Jesus.",
+    "source": "John 12:12–15"
+  },
+  {
+    "id": "emoji-58",
+    "category": "feasts",
+    "emoji": "🍞🍷🕯️🌙",
+    "answer": "LAST SUPPER",
+    "kind": "Event",
+    "explanation": "Jesus shared the bread and the cup with His apostles on the night before He suffered.",
+    "source": "Luke 22:14–20"
+  },
+  {
+    "id": "emoji-59",
+    "category": "bible",
+    "emoji": "🌙🌳🙏😴",
+    "answer": "GETHSEMANE",
+    "kind": "Place",
+    "explanation": "Jesus prayed in the garden while His disciples fell asleep.",
+    "source": "Matthew 26:36–46"
+  },
+  {
+    "id": "emoji-60",
+    "category": "feasts",
+    "emoji": "🪨🌅👼",
+    "answer": "EMPTY TOMB",
+    "kind": "Event",
+    "explanation": "At dawn the angel had rolled away the stone. Christ is risen!",
+    "source": "Matthew 28:1–7"
+  },
+  {
+    "id": "emoji-61",
+    "category": "feasts",
+    "emoji": "⛰️👀☁️",
+    "answer": "ASCENSION",
+    "kind": "Feast",
+    "explanation": "The apostles watched as a cloud received Jesus out of their sight.",
+    "source": "Acts 1:9–12"
+  },
+  {
+    "id": "emoji-62",
+    "category": "feasts",
+    "emoji": "💨🔥🗣️🌍",
+    "answer": "PENTECOST",
+    "kind": "Feast",
+    "explanation": "A rushing wind, tongues like fire, and people from every nation understood.",
+    "source": "Acts 2:1–11"
+  },
+  {
+    "id": "emoji-63",
+    "category": "bible",
+    "emoji": "🛣️✨🙈",
+    "answer": "DAMASCUS",
+    "kind": "Place",
+    "explanation": "A light from heaven stopped Saul on the road, and he could not see for three days.",
+    "source": "Acts 9:1–9"
+  },
+  {
+    "id": "emoji-64",
+    "category": "bible",
+    "emoji": "🟣🧵🙏",
+    "answer": "LYDIA",
+    "kind": "Person",
+    "explanation": "Lydia sold purple cloth. God opened her heart to Paul’s words, and she was baptized.",
+    "source": "Acts 16:14–15"
+  },
+  {
+    "id": "emoji-65",
+    "category": "bible",
+    "emoji": "⛵🌩️🏝️🐍",
+    "answer": "SHIPWRECK",
+    "kind": "Story",
+    "explanation": "Paul’s ship broke up at Malta, where a snake bit him and he was not harmed.",
+    "source": "Acts 27:41–28:5"
+  },
+  {
+    "id": "emoji-66",
+    "category": "symbols",
+    "emoji": "🛡️🗡️🪖🙏",
+    "answer": "ARMOR OF GOD",
+    "kind": "Saying",
+    "explanation": "Paul describes the shield of faith, the helmet of salvation and the sword of the Spirit.",
+    "source": "Ephesians 6:11–18"
+  },
+  {
+    "id": "emoji-67",
+    "category": "symbols",
+    "emoji": "🔥💨⛓️⛪",
+    "answer": "CENSER",
+    "kind": "Thing",
+    "explanation": "Incense rises from the censer like the prayers of the saints.",
+    "source": "Revelation 8:3–4; Psalm 141:2"
+  },
+  {
+    "id": "emoji-68",
+    "category": "saints",
+    "emoji": "🏜️⛪🙏🤫",
+    "answer": "MONASTERY",
+    "kind": "Place",
+    "explanation": "St. Athanasius wrote that monks filled the desert until it became like a city.",
+    "source": "St. Athanasius, Life of Anthony 14"
+  }
+]

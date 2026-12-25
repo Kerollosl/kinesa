@@ -1,0 +1,76 @@
+[
+  {
+    "id": "event-review-1",
+    "game": "timeline",
+    "entry": {
+      "text": "St. Mark is martyred in Alexandria",
+      "when": "AD 68"
+    },
+    "source": "Coptic Synaxarium, 30 Baramouda",
+    "reviewNote": "Confirm the year the Church wants to teach (AD 68 is the usual Coptic date) before placing it between Paul’s shipwreck and the Era of the Martyrs."
+  },
+  {
+    "id": "emoji-review-1",
+    "game": "emoji",
+    "entry": {
+      "emoji": "📅🎉🔴🌴",
+      "answer": "NAYROUZ"
+    },
+    "source": "Coptic custom of red dates at Nayrouz",
+    "reviewNote": "The link between red dates and the martyrs is a popular custom. Confirm the wording before using it in an explanation."
+  },
+  {
+    "id": "list-review-1",
+    "game": "top-answers",
+    "entry": {
+      "prompt": "Name one of the prayer hours of the Agpeya",
+      "answers": [
+        "First hour (Prime)",
+        "Third hour",
+        "Sixth hour",
+        "Ninth hour",
+        "Eleventh hour (Vespers)",
+        "Twelfth hour (Compline)",
+        "Midnight"
+      ]
+    },
+    "source": "Agpeya",
+    "reviewNote": "Decide whether the Veil prayer, which the Agpeya notes is for monks, belongs on the list."
+  },
+  {
+    "id": "list-review-2",
+    "game": "top-answers",
+    "entry": {
+      "prompt": "Name one of the seven minor feasts of the Lord",
+      "answers": [
+        "Circumcision",
+        "Entry into the Temple",
+        "Entry into Egypt",
+        "Wedding at Cana",
+        "Transfiguration",
+        "Covenant Thursday",
+        "Thomas Sunday"
+      ]
+    },
+    "source": "Coptic Orthodox calendar",
+    "reviewNote": "Confirm the seven names and their preferred English wording."
+  },
+  {
+    "id": "list-review-3",
+    "game": "top-answers",
+    "entry": {
+      "prompt": "Name a fast of the Coptic Church",
+      "answers": [
+        "Great Lent",
+        "Nativity Fast",
+        "Apostles’ Fast",
+        "Fast of the Virgin Mary",
+        "Fast of Nineveh",
+        "Wednesdays and Fridays",
+        "Paramoun"
+      ]
+    },
+    "source": "Coptic Orthodox fasting tradition",
+    "reviewNote": "Lists differ on whether Holy Week and the Paramoun are counted separately. Confirm the list to teach."
+  }
+]

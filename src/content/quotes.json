@@ -1,0 +1,524 @@
+[
+  {
+    "id": "quote-1",
+    "category": "bible",
+    "quote": "Where you go, I will go; and where you stay, I will stay.",
+    "speaker": "Ruth",
+    "others": ["Naomi", "Hannah", "Esther"],
+    "explanation": "Ruth would not leave her mother-in-law Naomi, even when it meant living in a new land.",
+    "source": "Ruth 1:16 (World English Bible)"
+  },
+  {
+    "id": "quote-2",
+    "category": "bible",
+    "quote": "Who knows if you haven’t come to the kingdom for such a time as this?",
+    "speaker": "Mordecai",
+    "others": ["Nehemiah", "Daniel", "Boaz"],
+    "explanation": "Mordecai urged his cousin Queen Esther to speak up and save her people.",
+    "source": "Esther 4:14 (World English Bible)"
+  },
+  {
+    "id": "quote-3",
+    "category": "bible",
+    "quote": "I will go in to the king, which is against the law; and if I perish, I perish.",
+    "speaker": "Esther",
+    "others": ["Ruth", "Deborah", "Hannah"],
+    "explanation": "Esther asked everyone to fast for three days before she risked her life for her people.",
+    "source": "Esther 4:16 (World English Bible)"
+  },
+  {
+    "id": "quote-4",
+    "category": "bible",
+    "quote": "Speak; for your servant hears.",
+    "speaker": "Samuel",
+    "others": ["David", "Solomon", "Elisha"],
+    "explanation": "The boy Samuel answered God this way at night, just as Eli had taught him.",
+    "source": "1 Samuel 3:10 (World English Bible)"
+  },
+  {
+    "id": "quote-5",
+    "category": "bible",
+    "quote": "You come to me with a sword, with a spear, and with a javelin",
+    "speaker": "David",
+    "others": ["Samson", "Gideon", "Saul"],
+    "explanation": "David said this to Goliath, and told him that he came in the name of the Lord.",
+    "source": "1 Samuel 17:45 (World English Bible)"
+  },
+  {
+    "id": "quote-6",
+    "category": "bible",
+    "quote": "Am I my brother’s keeper?",
+    "speaker": "Cain",
+    "others": ["Esau", "Aaron", "Joseph"],
+    "explanation": "Cain said this when God asked him where his brother Abel was.",
+    "source": "Genesis 4:9 (World English Bible)"
+  },
+  {
+    "id": "quote-7",
+    "category": "bible",
+    "quote": "God will provide himself the lamb for a burnt offering, my son.",
+    "speaker": "Abraham",
+    "others": ["Isaac", "Jacob", "Noah"],
+    "explanation": "Abraham answered Isaac on the way up the mountain, trusting God to provide.",
+    "source": "Genesis 22:8 (World English Bible)"
+  },
+  {
+    "id": "quote-8",
+    "category": "bible",
+    "quote": "You meant evil against me, but God meant it for good",
+    "speaker": "Joseph",
+    "others": ["Moses", "David", "Daniel"],
+    "explanation": "Joseph forgave the brothers who had sold him, and saw how God had used it to save lives.",
+    "source": "Genesis 50:20 (World English Bible)"
+  },
+  {
+    "id": "quote-9",
+    "category": "bible",
+    "quote": "I won’t let you go unless you bless me.",
+    "speaker": "Jacob",
+    "others": ["Esau", "Isaac", "Moses"],
+    "explanation": "Jacob wrestled until daybreak and asked for a blessing. He was given the name Israel.",
+    "source": "Genesis 32:26 (World English Bible)"
+  },
+  {
+    "id": "quote-10",
+    "category": "bible",
+    "quote": "Who am I, that I should go to Pharaoh",
+    "speaker": "Moses",
+    "others": ["Aaron", "Joseph", "Joshua"],
+    "explanation": "At the burning bush Moses felt too small for the task. God promised to be with him.",
+    "source": "Exodus 3:11 (World English Bible)"
+  },
+  {
+    "id": "quote-11",
+    "category": "bible",
+    "quote": "Moreover I will not let Israel go.",
+    "speaker": "Pharaoh",
+    "others": ["Goliath", "Nebuchadnezzar", "King Herod"],
+    "explanation": "Pharaoh refused Moses and Aaron the first time they asked him to free the people.",
+    "source": "Exodus 5:2 (World English Bible)"
+  },
+  {
+    "id": "quote-12",
+    "category": "bible",
+    "quote": "Choose today whom you will serve",
+    "speaker": "Joshua",
+    "others": ["Moses", "Elijah", "Samuel"],
+    "explanation": "Near the end of his life Joshua called Israel to decide, and promised that his own house would serve the Lord.",
+    "source": "Joshua 24:15 (World English Bible)"
+  },
+  {
+    "id": "quote-13",
+    "category": "bible",
+    "quote": "Strengthen me, please, only this once, God",
+    "speaker": "Samson",
+    "others": ["David", "Gideon", "Saul"],
+    "explanation": "Blind and in chains, Samson prayed for strength one last time.",
+    "source": "Judges 16:28 (World English Bible)"
+  },
+  {
+    "id": "quote-14",
+    "category": "bible",
+    "quote": "I prayed for this child",
+    "speaker": "Hannah",
+    "others": ["Sarah", "Rachel", "Ruth"],
+    "explanation": "Hannah brought young Samuel to the house of the Lord, as she had promised.",
+    "source": "1 Samuel 1:27 (World English Bible)"
+  },
+  {
+    "id": "quote-15",
+    "category": "bible",
+    "quote": "Give your servant therefore an understanding heart to judge your people",
+    "speaker": "Solomon",
+    "others": ["David", "Saul", "Josiah"],
+    "explanation": "God told Solomon to ask for anything, and he asked for wisdom to lead well.",
+    "source": "1 Kings 3:9 (World English Bible)"
+  },
+  {
+    "id": "quote-16",
+    "category": "bible",
+    "quote": "How long will you waver between the two sides?",
+    "speaker": "Elijah",
+    "others": ["Elisha", "Moses", "Joshua"],
+    "explanation": "Elijah asked the people on Mount Carmel to choose between the Lord and Baal.",
+    "source": "1 Kings 18:21 (World English Bible)"
+  },
+  {
+    "id": "quote-17",
+    "category": "bible",
+    "quote": "Behold, not even half was told me!",
+    "speaker": "The Queen of Sheba",
+    "others": ["Esther", "Deborah", "Pharaoh’s daughter"],
+    "explanation": "The Queen of Sheba came to test Solomon, and his wisdom was greater than all she had heard.",
+    "source": "1 Kings 10:7 (World English Bible)"
+  },
+  {
+    "id": "quote-18",
+    "category": "bible",
+    "quote": "Please let a double portion of your spirit be on me.",
+    "speaker": "Elisha",
+    "others": ["Joshua", "Samuel", "Solomon"],
+    "explanation": "Elisha asked this of his teacher Elijah, just before Elijah was taken up to heaven.",
+    "source": "2 Kings 2:9 (World English Bible)"
+  },
+  {
+    "id": "quote-19",
+    "category": "bible",
+    "quote": "I know that there is no God in all the earth, but in Israel.",
+    "speaker": "Naaman",
+    "others": ["Nebuchadnezzar", "Goliath", "Cornelius"],
+    "explanation": "Naaman, a Syrian commander, said this after he was healed in the Jordan.",
+    "source": "2 Kings 5:15 (World English Bible)"
+  },
+  {
+    "id": "quote-20",
+    "category": "bible",
+    "quote": "I know that my Redeemer lives.",
+    "speaker": "Job",
+    "others": ["David", "Jonah", "Jeremiah"],
+    "explanation": "Job held on to hope in God in the middle of his suffering.",
+    "source": "Job 19:25 (World English Bible)"
+  },
+  {
+    "id": "quote-21",
+    "category": "bible",
+    "quote": "Here I am. Send me!",
+    "speaker": "Isaiah",
+    "others": ["Jeremiah", "Jonah", "Moses"],
+    "explanation": "Isaiah answered when he heard the Lord ask, “Whom shall I send?”",
+    "source": "Isaiah 6:8 (World English Bible)"
+  },
+  {
+    "id": "quote-22",
+    "category": "bible",
+    "quote": "I don’t know how to speak; for I am a child.",
+    "speaker": "Jeremiah",
+    "others": ["Isaiah", "Samuel", "Daniel"],
+    "explanation": "Jeremiah felt too young to be a prophet. God told him not to be afraid.",
+    "source": "Jeremiah 1:6 (World English Bible)"
+  },
+  {
+    "id": "quote-23",
+    "category": "bible",
+    "quote": "My God has sent his angel, and has shut the lions’ mouths",
+    "speaker": "Daniel",
+    "others": ["Samson", "David", "Jonah"],
+    "explanation": "Daniel was kept safe all night in the den, after he refused to stop praying.",
+    "source": "Daniel 6:22 (World English Bible)"
+  },
+  {
+    "id": "quote-24",
+    "category": "bible",
+    "quote": "Look, I see four men loose, walking in the middle of the fire",
+    "speaker": "King Nebuchadnezzar",
+    "others": ["King Darius", "Pharaoh", "King Saul"],
+    "explanation": "Three young men were thrown into the furnace, but the king saw a fourth walking with them.",
+    "source": "Daniel 3:25 (World English Bible)"
+  },
+  {
+    "id": "quote-25",
+    "category": "bible",
+    "quote": "I am doing a great work, so that I can’t come down.",
+    "speaker": "Nehemiah",
+    "others": ["Ezra", "Solomon", "Noah"],
+    "explanation": "Nehemiah would not let his enemies draw him away from rebuilding Jerusalem’s wall.",
+    "source": "Nehemiah 6:3 (World English Bible)"
+  },
+  {
+    "id": "quote-26",
+    "category": "bible",
+    "quote": "Let it be done to me according to your word.",
+    "speaker": "St. Mary",
+    "others": ["Elizabeth", "Hannah", "Mary Magdalene"],
+    "explanation": "The Virgin Mary accepted God’s plan when Gabriel told her she would bear the Savior.",
+    "source": "Luke 1:38 (World English Bible)"
+  },
+  {
+    "id": "quote-27",
+    "category": "bible",
+    "quote": "My soul magnifies the Lord.",
+    "speaker": "St. Mary",
+    "others": ["Anna the prophetess", "Hannah", "Miriam"],
+    "explanation": "This begins the Virgin Mary’s song of praise, often called the Magnificat.",
+    "source": "Luke 1:46 (World English Bible)"
+  },
+  {
+    "id": "quote-28",
+    "category": "bible",
+    "quote": "Blessed are you among women, and blessed is the fruit of your womb!",
+    "speaker": "Elizabeth",
+    "others": ["Anna the prophetess", "Mary Magdalene", "Martha"],
+    "explanation": "Elizabeth greeted the Virgin Mary with these words, filled with the Holy Spirit.",
+    "source": "Luke 1:42 (World English Bible)"
+  },
+  {
+    "id": "quote-29",
+    "category": "bible",
+    "quote": "Don’t be afraid, Mary, for you have found favor with God.",
+    "speaker": "The angel Gabriel",
+    "others": ["Simeon", "Joseph", "Zacharias"],
+    "explanation": "Gabriel brought Mary the news that she would be the mother of Jesus.",
+    "source": "Luke 1:30 (World English Bible)"
+  },
+  {
+    "id": "quote-30",
+    "category": "bible",
+    "quote": "I am an old man, and my wife is well advanced in years.",
+    "speaker": "Zacharias",
+    "others": ["Simeon", "Joseph", "Nicodemus"],
+    "explanation": "Zacharias found it hard to believe that he and Elizabeth would have a son, John.",
+    "source": "Luke 1:18 (World English Bible)"
+  },
+  {
+    "id": "quote-31",
+    "category": "bible",
+    "quote": "My eyes have seen your salvation",
+    "speaker": "Simeon",
+    "others": ["Zacharias", "Joseph", "Nicodemus"],
+    "explanation": "Simeon said this as he held the child Jesus in the Temple.",
+    "source": "Luke 2:30 (World English Bible)"
+  },
+  {
+    "id": "quote-32",
+    "category": "bible",
+    "quote": "Bring me word, so that I also may come and worship him.",
+    "speaker": "King Herod",
+    "others": ["Pontius Pilate", "Caesar Augustus", "King Agrippa"],
+    "explanation": "Herod said this to the wise men, but he really meant to harm the child.",
+    "source": "Matthew 2:8 (World English Bible)"
+  },
+  {
+    "id": "quote-33",
+    "category": "bible",
+    "quote": "I need to be baptized by you, and you come to me?",
+    "speaker": "John the Baptist",
+    "others": ["Peter", "Andrew", "Philip"],
+    "explanation": "John felt unworthy to baptize Jesus in the Jordan.",
+    "source": "Matthew 3:14 (World English Bible)"
+  },
+  {
+    "id": "quote-34",
+    "category": "bible",
+    "quote": "He must increase, but I must decrease.",
+    "speaker": "John the Baptist",
+    "others": ["Peter", "Paul", "Andrew"],
+    "explanation": "John was glad that people were leaving him to follow Jesus.",
+    "source": "John 3:30 (World English Bible)"
+  },
+  {
+    "id": "quote-35",
+    "category": "bible",
+    "quote": "Can any good thing come out of Nazareth?",
+    "speaker": "Nathanael",
+    "others": ["Philip", "Thomas", "Nicodemus"],
+    "explanation": "Philip simply answered, “Come and see,” and Nathanael soon believed.",
+    "source": "John 1:46 (World English Bible)"
+  },
+  {
+    "id": "quote-36",
+    "category": "bible",
+    "quote": "How can a man be born when he is old?",
+    "speaker": "Nicodemus",
+    "others": ["Nathanael", "Zacharias", "Pontius Pilate"],
+    "explanation": "Nicodemus came to Jesus at night and heard about being born of water and Spirit.",
+    "source": "John 3:4 (World English Bible)"
+  },
+  {
+    "id": "quote-37",
+    "category": "bible",
+    "quote": "Come, see a man who told me everything that I did.",
+    "speaker": "The Samaritan woman",
+    "others": ["Mary Magdalene", "Martha", "Lydia"],
+    "explanation": "After meeting Jesus at the well, she ran to tell her whole city.",
+    "source": "John 4:29 (World English Bible)"
+  },
+  {
+    "id": "quote-38",
+    "category": "bible",
+    "quote": "There is a boy here who has five barley loaves and two fish",
+    "speaker": "Andrew",
+    "others": ["Philip", "Peter", "Judas Iscariot"],
+    "explanation": "Andrew pointed out the boy’s small lunch, and Jesus fed five thousand with it.",
+    "source": "John 6:9 (World English Bible)"
+  },
+  {
+    "id": "quote-39",
+    "category": "bible",
+    "quote": "Lord, to whom would we go? You have the words of eternal life.",
+    "speaker": "Peter",
+    "others": ["John", "Thomas", "Andrew"],
+    "explanation": "Many had walked away, and Jesus asked the twelve if they would leave too.",
+    "source": "John 6:68 (World English Bible)"
+  },
+  {
+    "id": "quote-40",
+    "category": "bible",
+    "quote": "I have come to believe that you are the Christ, God’s Son",
+    "speaker": "Martha",
+    "others": ["The Samaritan woman", "Mary Magdalene", "Lydia"],
+    "explanation": "Martha said this to Jesus before He raised her brother Lazarus.",
+    "source": "John 11:27 (World English Bible)"
+  },
+  {
+    "id": "quote-41",
+    "category": "bible",
+    "quote": "Why wasn’t this ointment sold for three hundred denarii, and given to the poor?",
+    "speaker": "Judas Iscariot",
+    "others": ["Peter", "Matthew", "Zacchaeus"],
+    "explanation": "Mary had anointed Jesus’ feet. John adds that Judas did not really care for the poor.",
+    "source": "John 12:5 (World English Bible)"
+  },
+  {
+    "id": "quote-42",
+    "category": "bible",
+    "quote": "Lord, show us the Father, and that will be enough for us.",
+    "speaker": "Philip",
+    "others": ["Thomas", "Peter", "Andrew"],
+    "explanation": "Jesus answered him, “He who has seen me has seen the Father.”",
+    "source": "John 14:8 (World English Bible)"
+  },
+  {
+    "id": "quote-43",
+    "category": "bible",
+    "quote": "What is truth?",
+    "speaker": "Pontius Pilate",
+    "others": ["King Herod", "Nicodemus", "Caiaphas"],
+    "explanation": "Pilate asked Jesus this, then went out and said he found no charge against Him.",
+    "source": "John 18:38 (World English Bible)"
+  },
+  {
+    "id": "quote-44",
+    "category": "bible",
+    "quote": "What I have written, I have written.",
+    "speaker": "Pontius Pilate",
+    "others": ["Caiaphas", "Luke", "Matthew"],
+    "explanation": "Pilate would not change the sign on the cross: “The King of the Jews.”",
+    "source": "John 19:22 (World English Bible)"
+  },
+  {
+    "id": "quote-45",
+    "category": "bible",
+    "quote": "My Lord and my God!",
+    "speaker": "Thomas",
+    "others": ["Peter", "John", "Mary Magdalene"],
+    "explanation": "Thomas had doubted, then saw the risen Jesus and His wounds.",
+    "source": "John 20:28 (World English Bible)"
+  },
+  {
+    "id": "quote-46",
+    "category": "bible",
+    "quote": "Lord, if it is you, command me to come to you on the waters.",
+    "speaker": "Peter",
+    "others": ["Andrew", "John", "Thomas"],
+    "explanation": "Peter stepped out of the boat and walked toward Jesus on the sea.",
+    "source": "Matthew 14:28 (World English Bible)"
+  },
+  {
+    "id": "quote-47",
+    "category": "bible",
+    "quote": "Just say the word, and my servant will be healed.",
+    "speaker": "The centurion of Capernaum",
+    "others": ["Jairus", "Cornelius", "Nicodemus"],
+    "explanation": "Jesus marveled at this Roman officer’s faith.",
+    "source": "Matthew 8:8 (World English Bible)"
+  },
+  {
+    "id": "quote-48",
+    "category": "bible",
+    "quote": "I have sinned in that I betrayed innocent blood.",
+    "speaker": "Judas Iscariot",
+    "others": ["Peter", "Pontius Pilate", "Caiaphas"],
+    "explanation": "Judas tried to return the thirty pieces of silver to the priests.",
+    "source": "Matthew 27:4 (World English Bible)"
+  },
+  {
+    "id": "quote-49",
+    "category": "bible",
+    "quote": "Half of my goods I give to the poor.",
+    "speaker": "Zacchaeus",
+    "others": ["Matthew", "Nicodemus", "Joseph of Arimathea"],
+    "explanation": "The tax collector’s life changed when Jesus came to his house.",
+    "source": "Luke 19:8 (World English Bible)"
+  },
+  {
+    "id": "quote-50",
+    "category": "bible",
+    "quote": "Lord, remember me when you come into your Kingdom.",
+    "speaker": "The thief on the cross",
+    "others": ["The centurion", "Judas Iscariot", "Barabbas"],
+    "explanation": "Jesus promised him, “Today you will be with me in Paradise.”",
+    "source": "Luke 23:42 (World English Bible)"
+  },
+  {
+    "id": "quote-51",
+    "category": "bible",
+    "quote": "Rabboni, that I may see again.",
+    "speaker": "Bartimaeus",
+    "others": ["Zacchaeus", "Thomas", "Lazarus"],
+    "explanation": "Blind Bartimaeus called out to Jesus near Jericho, and he was healed.",
+    "source": "Mark 10:51 (World English Bible)"
+  },
+  {
+    "id": "quote-52",
+    "category": "bible",
+    "quote": "I have no silver or gold, but what I have, that I give you.",
+    "speaker": "Peter",
+    "others": ["Barnabas", "Stephen", "Zacchaeus"],
+    "explanation": "Peter said this to the lame man at the Temple gate, who then stood up and walked.",
+    "source": "Acts 3:6 (World English Bible)"
+  },
+  {
+    "id": "quote-53",
+    "category": "bible",
+    "quote": "Lord, don’t hold this sin against them!",
+    "speaker": "Stephen",
+    "others": ["Peter", "James", "Barnabas"],
+    "explanation": "The first martyr prayed for the people who were stoning him.",
+    "source": "Acts 7:60 (World English Bible)"
+  },
+  {
+    "id": "quote-54",
+    "category": "bible",
+    "quote": "Behold, here is water. What is keeping me from being baptized?",
+    "speaker": "The Ethiopian official",
+    "others": ["Cornelius", "Lydia", "The jailer at Philippi"],
+    "explanation": "Philip had explained Isaiah to him on the road, and baptized him there.",
+    "source": "Acts 8:36 (World English Bible)"
+  },
+  {
+    "id": "quote-55",
+    "category": "bible",
+    "quote": "Brother Saul, the Lord, who appeared to you on the road by which you came, has sent me",
+    "speaker": "Ananias of Damascus",
+    "others": ["Barnabas", "Peter", "Silas"],
+    "explanation": "Ananias was afraid of Saul at first, but he went to him and called him brother.",
+    "source": "Acts 9:17 (World English Bible)"
+  },
+  {
+    "id": "quote-56",
+    "category": "bible",
+    "quote": "With a little persuasion are you trying to make me a Christian?",
+    "speaker": "King Agrippa",
+    "others": ["Festus", "Pontius Pilate", "Cornelius"],
+    "explanation": "Paul had just told the king how he met the risen Jesus.",
+    "source": "Acts 26:28 (World English Bible)"
+  },
+  {
+    "id": "quote-57",
+    "category": "bible",
+    "quote": "I have fought the good fight.",
+    "speaker": "Paul",
+    "others": ["Peter", "Timothy", "Stephen"],
+    "explanation": "Paul wrote this to Timothy near the end of his life.",
+    "source": "2 Timothy 4:7 (World English Bible)"
+  },
+  {
+    "id": "quote-58",
+    "category": "bible",
+    "quote": "I can do all things through Christ, who strengthens me.",
+    "speaker": "Paul",
+    "others": ["Peter", "John", "James"],
+    "explanation": "Paul wrote this from prison, about being content with much or with little.",
+    "source": "Philippians 4:13 (World English Bible)"
+  }
+]

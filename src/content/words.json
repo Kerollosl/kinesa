@@ -1,0 +1,912 @@
+[
+  {
+    "id": "word-1",
+    "category": "bible",
+    "word": "ADAM",
+    "clue": "The first man",
+    "source": "1 Corinthians 15:45"
+  },
+  {
+    "id": "word-2",
+    "category": "bible",
+    "word": "EDEN",
+    "clue": "The garden God planted",
+    "source": "Genesis 2:8"
+  },
+  {
+    "id": "word-3",
+    "category": "bible",
+    "word": "ABEL",
+    "clue": "The brother who kept sheep",
+    "source": "Genesis 4:2"
+  },
+  {
+    "id": "word-4",
+    "category": "bible",
+    "word": "NOAH",
+    "clue": "He found favor before the flood",
+    "source": "Genesis 6:8"
+  },
+  {
+    "id": "word-5",
+    "category": "bible",
+    "word": "ALTAR",
+    "clue": "Noah built one after the flood",
+    "source": "Genesis 8:20"
+  },
+  {
+    "id": "word-6",
+    "category": "bible",
+    "word": "RAINBOW",
+    "clue": "The sign of God’s promise to Noah",
+    "source": "Genesis 9:13"
+  },
+  {
+    "id": "word-7",
+    "category": "bible",
+    "word": "BABEL",
+    "clue": "Where languages were confused",
+    "source": "Genesis 11:9"
+  },
+  {
+    "id": "word-8",
+    "category": "bible",
+    "word": "CANAAN",
+    "clue": "The land God led Abram to",
+    "source": "Genesis 12:5"
+  },
+  {
+    "id": "word-9",
+    "category": "bible",
+    "word": "SARAH",
+    "clue": "The mother of Isaac",
+    "source": "Genesis 17:15"
+  },
+  {
+    "id": "word-10",
+    "category": "bible",
+    "word": "ISAAC",
+    "clue": "His name is linked with laughter",
+    "source": "Genesis 21:3"
+  },
+  {
+    "id": "word-11",
+    "category": "bible",
+    "word": "ESAU",
+    "clue": "Jacob’s twin brother",
+    "source": "Genesis 25:25"
+  },
+  {
+    "id": "word-12",
+    "category": "bible",
+    "word": "JACOB",
+    "clue": "He was renamed Israel",
+    "source": "Genesis 32:28"
+  },
+  {
+    "id": "word-13",
+    "category": "bible",
+    "word": "RACHEL",
+    "clue": "Jacob worked seven years for her",
+    "source": "Genesis 29:18"
+  },
+  {
+    "id": "word-14",
+    "category": "bible",
+    "word": "LEAH",
+    "clue": "Rachel’s older sister",
+    "source": "Genesis 29:16"
+  },
+  {
+    "id": "word-15",
+    "category": "bible",
+    "word": "JUDAH",
+    "clue": "The son of Jacob whose tribe David came from",
+    "source": "Genesis 29:35; Matthew 1:2–6"
+  },
+  {
+    "id": "word-16",
+    "category": "bible",
+    "word": "JOSEPH",
+    "clue": "He had a coat of many colors",
+    "source": "Genesis 37:3"
+  },
+  {
+    "id": "word-17",
+    "category": "bible",
+    "word": "EGYPT",
+    "clue": "Where Joseph was taken",
+    "source": "Genesis 39:1"
+  },
+  {
+    "id": "word-18",
+    "category": "bible",
+    "word": "MOSES",
+    "clue": "His name is linked with being drawn out of water",
+    "source": "Exodus 2:10"
+  },
+  {
+    "id": "word-19",
+    "category": "bible",
+    "word": "AARON",
+    "clue": "The brother who spoke for Moses",
+    "source": "Exodus 4:14"
+  },
+  {
+    "id": "word-20",
+    "category": "bible",
+    "word": "PHARAOH",
+    "clue": "He would not let the people go",
+    "source": "Exodus 5:2"
+  },
+  {
+    "id": "word-21",
+    "category": "bible",
+    "word": "LOCUSTS",
+    "clue": "One of the plagues of Egypt",
+    "source": "Exodus 10:4"
+  },
+  {
+    "id": "word-22",
+    "category": "bible",
+    "word": "MIRIAM",
+    "clue": "She led the women with a tambourine",
+    "source": "Exodus 15:20"
+  },
+  {
+    "id": "word-23",
+    "category": "bible",
+    "word": "MANNA",
+    "clue": "Bread from heaven in the wilderness",
+    "source": "Exodus 16:31"
+  },
+  {
+    "id": "word-24",
+    "category": "bible",
+    "word": "SINAI",
+    "clue": "The mountain of the commandments",
+    "source": "Exodus 19:20"
+  },
+  {
+    "id": "word-25",
+    "category": "bible",
+    "word": "INCENSE",
+    "clue": "Burned on the golden altar",
+    "source": "Exodus 30:7"
+  },
+  {
+    "id": "word-26",
+    "category": "bible",
+    "word": "CALEB",
+    "clue": "A faithful spy who trusted God",
+    "source": "Numbers 14:24"
+  },
+  {
+    "id": "word-27",
+    "category": "bible",
+    "word": "JOSHUA",
+    "clue": "He led Israel after Moses",
+    "source": "Joshua 1:1"
+  },
+  {
+    "id": "word-28",
+    "category": "bible",
+    "word": "RAHAB",
+    "clue": "She hid the spies",
+    "source": "Joshua 2:1"
+  },
+  {
+    "id": "word-29",
+    "category": "bible",
+    "word": "JORDAN",
+    "clue": "Israel crossed this river on dry ground",
+    "source": "Joshua 3:17"
+  },
+  {
+    "id": "word-30",
+    "category": "bible",
+    "word": "JERICHO",
+    "clue": "The city whose walls fell",
+    "source": "Joshua 6:2"
+  },
+  {
+    "id": "word-31",
+    "category": "bible",
+    "word": "DEBORAH",
+    "clue": "A prophetess who judged Israel",
+    "source": "Judges 4:4"
+  },
+  {
+    "id": "word-32",
+    "category": "bible",
+    "word": "GIDEON",
+    "clue": "He fought with only three hundred men",
+    "source": "Judges 7:7"
+  },
+  {
+    "id": "word-33",
+    "category": "bible",
+    "word": "FLEECE",
+    "clue": "Gideon laid this out overnight",
+    "source": "Judges 6:37"
+  },
+  {
+    "id": "word-34",
+    "category": "bible",
+    "word": "SAMSON",
+    "clue": "The strong man of the Book of Judges",
+    "source": "Judges 13:24"
+  },
+  {
+    "id": "word-35",
+    "category": "bible",
+    "word": "NAOMI",
+    "clue": "Ruth’s mother-in-law",
+    "source": "Ruth 1:2"
+  },
+  {
+    "id": "word-36",
+    "category": "bible",
+    "word": "RUTH",
+    "clue": "She gathered grain in the fields",
+    "source": "Ruth 2:2"
+  },
+  {
+    "id": "word-37",
+    "category": "bible",
+    "word": "BOAZ",
+    "clue": "He was kind to Ruth",
+    "source": "Ruth 2:1"
+  },
+  {
+    "id": "word-38",
+    "category": "bible",
+    "word": "HANNAH",
+    "clue": "She prayed for a son",
+    "source": "1 Samuel 1:15"
+  },
+  {
+    "id": "word-39",
+    "category": "bible",
+    "word": "SAMUEL",
+    "clue": "He heard God call him at night",
+    "source": "1 Samuel 3:10"
+  },
+  {
+    "id": "word-40",
+    "category": "bible",
+    "word": "SAUL",
+    "clue": "Israel’s first king",
+    "source": "1 Samuel 11:15"
+  },
+  {
+    "id": "word-41",
+    "category": "bible",
+    "word": "DAVID",
+    "clue": "The shepherd who became king",
+    "source": "1 Samuel 16:13"
+  },
+  {
+    "id": "word-42",
+    "category": "bible",
+    "word": "HARP",
+    "clue": "David played this for Saul",
+    "source": "1 Samuel 16:23"
+  },
+  {
+    "id": "word-43",
+    "category": "bible",
+    "word": "SLING",
+    "clue": "David’s weapon",
+    "source": "1 Samuel 17:40"
+  },
+  {
+    "id": "word-44",
+    "category": "bible",
+    "word": "GOLIATH",
+    "clue": "The giant from Gath",
+    "source": "1 Samuel 17:4"
+  },
+  {
+    "id": "word-45",
+    "category": "bible",
+    "word": "CEDAR",
+    "clue": "Wood from Lebanon used in the Temple",
+    "source": "1 Kings 6:9"
+  },
+  {
+    "id": "word-46",
+    "category": "bible",
+    "word": "SOLOMON",
+    "clue": "He asked God for wisdom",
+    "source": "1 Kings 3:5"
+  },
+  {
+    "id": "word-47",
+    "category": "bible",
+    "word": "RAVENS",
+    "clue": "They fed Elijah by the brook",
+    "source": "1 Kings 17:6"
+  },
+  {
+    "id": "word-48",
+    "category": "bible",
+    "word": "CARMEL",
+    "clue": "The mountain where Elijah prayed for fire",
+    "source": "1 Kings 18:20"
+  },
+  {
+    "id": "word-49",
+    "category": "bible",
+    "word": "ELIJAH",
+    "clue": "Taken up in a whirlwind",
+    "source": "2 Kings 2:11"
+  },
+  {
+    "id": "word-50",
+    "category": "bible",
+    "word": "CHARIOT",
+    "clue": "One of fire came for Elijah",
+    "source": "2 Kings 2:11"
+  },
+  {
+    "id": "word-51",
+    "category": "bible",
+    "word": "ELISHA",
+    "clue": "He asked for a double portion",
+    "source": "2 Kings 2:9"
+  },
+  {
+    "id": "word-52",
+    "category": "bible",
+    "word": "NAAMAN",
+    "clue": "He washed seven times in the Jordan",
+    "source": "2 Kings 5:1"
+  },
+  {
+    "id": "word-53",
+    "category": "bible",
+    "word": "JOSIAH",
+    "clue": "He became king at eight years old",
+    "source": "2 Kings 22:1"
+  },
+  {
+    "id": "word-54",
+    "category": "bible",
+    "word": "EZRA",
+    "clue": "A scribe who taught God’s law",
+    "source": "Ezra 7:10"
+  },
+  {
+    "id": "word-55",
+    "category": "bible",
+    "word": "ESTHER",
+    "clue": "The queen who saved her people",
+    "source": "Esther 2:17"
+  },
+  {
+    "id": "word-56",
+    "category": "bible",
+    "word": "ISAIAH",
+    "clue": "He said, “Here I am. Send me!”",
+    "source": "Isaiah 1:1; 6:8"
+  },
+  {
+    "id": "word-57",
+    "category": "bible",
+    "word": "EZEKIEL",
+    "clue": "He saw a valley of dry bones",
+    "source": "Ezekiel 1:3; 37:1"
+  },
+  {
+    "id": "word-58",
+    "category": "bible",
+    "word": "DANIEL",
+    "clue": "He was safe among the lions",
+    "source": "Daniel 6:16"
+  },
+  {
+    "id": "word-59",
+    "category": "bible",
+    "word": "LIONS",
+    "clue": "They did not harm Daniel",
+    "source": "Daniel 6:22"
+  },
+  {
+    "id": "word-60",
+    "category": "bible",
+    "word": "FURNACE",
+    "clue": "Three young men were safe inside it",
+    "source": "Daniel 3:26"
+  },
+  {
+    "id": "word-61",
+    "category": "bible",
+    "word": "HOSEA",
+    "clue": "The first of the twelve minor prophets",
+    "source": "Hosea 1:1"
+  },
+  {
+    "id": "word-62",
+    "category": "bible",
+    "word": "JOEL",
+    "clue": "He foretold God pouring out His Spirit",
+    "source": "Joel 1:1; 2:28"
+  },
+  {
+    "id": "word-63",
+    "category": "bible",
+    "word": "AMOS",
+    "clue": "A prophet who had been a herdsman",
+    "source": "Amos 7:14"
+  },
+  {
+    "id": "word-64",
+    "category": "bible",
+    "word": "JONAH",
+    "clue": "He tried to sail away from God",
+    "source": "Jonah 1:3"
+  },
+  {
+    "id": "word-65",
+    "category": "bible",
+    "word": "NINEVEH",
+    "clue": "The great city that repented",
+    "source": "Jonah 3:5"
+  },
+  {
+    "id": "word-66",
+    "category": "bible",
+    "word": "MICAH",
+    "clue": "He named Bethlehem as the ruler’s birthplace",
+    "source": "Micah 1:1; 5:2"
+  },
+  {
+    "id": "word-67",
+    "category": "bible",
+    "word": "HERALD",
+    "clue": "One who announces a message",
+    "source": "Daniel 3:4"
+  },
+  {
+    "id": "word-68",
+    "category": "bible",
+    "word": "GABRIEL",
+    "clue": "The angel sent to Nazareth",
+    "source": "Luke 1:26"
+  },
+  {
+    "id": "word-69",
+    "category": "bible",
+    "word": "MANGER",
+    "clue": "Where the newborn Jesus was laid",
+    "source": "Luke 2:7 (“manger” in the King James Version)"
+  },
+  {
+    "id": "word-70",
+    "category": "bible",
+    "word": "SIMEON",
+    "clue": "He held the child Jesus in the Temple",
+    "source": "Luke 2:25"
+  },
+  {
+    "id": "word-71",
+    "category": "bible",
+    "word": "MYRRH",
+    "clue": "One of the wise men’s gifts",
+    "source": "Matthew 2:11"
+  },
+  {
+    "id": "word-72",
+    "category": "bible",
+    "word": "HEROD",
+    "clue": "The king who feared a newborn",
+    "source": "Matthew 2:1"
+  },
+  {
+    "id": "word-73",
+    "category": "bible",
+    "word": "STAR",
+    "clue": "The wise men followed it",
+    "source": "Matthew 2:9"
+  },
+  {
+    "id": "word-74",
+    "category": "bible",
+    "word": "HONEY",
+    "clue": "John the Baptist ate it wild",
+    "source": "Matthew 3:4"
+  },
+  {
+    "id": "word-75",
+    "category": "bible",
+    "word": "ANDREW",
+    "clue": "Simon Peter’s brother",
+    "source": "Matthew 4:18"
+  },
+  {
+    "id": "word-76",
+    "category": "bible",
+    "word": "PETER",
+    "clue": "The fisherman called the Rock",
+    "source": "Matthew 16:18"
+  },
+  {
+    "id": "word-77",
+    "category": "bible",
+    "word": "JAMES",
+    "clue": "A son of Zebedee",
+    "source": "Matthew 4:21"
+  },
+  {
+    "id": "word-78",
+    "category": "bible",
+    "word": "MERCY",
+    "clue": "The merciful will obtain it",
+    "source": "Matthew 5:7"
+  },
+  {
+    "id": "word-79",
+    "category": "bible",
+    "word": "SALT",
+    "clue": "“You are the ___ of the earth”",
+    "source": "Matthew 5:13"
+  },
+  {
+    "id": "word-80",
+    "category": "bible",
+    "word": "LIGHT",
+    "clue": "“You are the ___ of the world”",
+    "source": "Matthew 5:14"
+  },
+  {
+    "id": "word-81",
+    "category": "bible",
+    "word": "MATTHEW",
+    "clue": "Called from the tax office",
+    "source": "Matthew 9:9"
+  },
+  {
+    "id": "word-82",
+    "category": "bible",
+    "word": "MUSTARD",
+    "clue": "A tiny seed in a parable",
+    "source": "Matthew 13:31"
+  },
+  {
+    "id": "word-83",
+    "category": "bible",
+    "word": "PEARL",
+    "clue": "One of great price, in a parable",
+    "source": "Matthew 13:46"
+  },
+  {
+    "id": "word-84",
+    "category": "bible",
+    "word": "TALENTS",
+    "clue": "The servants were given these to use",
+    "source": "Matthew 25:15"
+  },
+  {
+    "id": "word-85",
+    "category": "bible",
+    "word": "OLIVES",
+    "clue": "The mount near Jerusalem is named for these",
+    "source": "Matthew 26:30"
+  },
+  {
+    "id": "word-86",
+    "category": "bible",
+    "word": "CANA",
+    "clue": "Where water became wine",
+    "source": "John 2:1"
+  },
+  {
+    "id": "word-87",
+    "category": "bible",
+    "word": "PHILIP",
+    "clue": "He told Nathanael, “Come and see”",
+    "source": "John 1:46"
+  },
+  {
+    "id": "word-88",
+    "category": "bible",
+    "word": "BREAD",
+    "clue": "Jesus called Himself the ___ of life",
+    "source": "John 6:35"
+  },
+  {
+    "id": "word-89",
+    "category": "bible",
+    "word": "SHEEP",
+    "clue": "The Good Shepherd knows them",
+    "source": "John 10:27"
+  },
+  {
+    "id": "word-90",
+    "category": "bible",
+    "word": "MARTHA",
+    "clue": "She was busy serving",
+    "source": "Luke 10:40"
+  },
+  {
+    "id": "word-91",
+    "category": "bible",
+    "word": "LAZARUS",
+    "clue": "Jesus called him out of the tomb",
+    "source": "John 11:43"
+  },
+  {
+    "id": "word-92",
+    "category": "bible",
+    "word": "DONKEY",
+    "clue": "Jesus rode one into Jerusalem",
+    "source": "John 12:14"
+  },
+  {
+    "id": "word-93",
+    "category": "bible",
+    "word": "TOWEL",
+    "clue": "Jesus used it when He washed feet",
+    "source": "John 13:4"
+  },
+  {
+    "id": "word-94",
+    "category": "bible",
+    "word": "TRUTH",
+    "clue": "The way, the ___, and the life",
+    "source": "John 14:6"
+  },
+  {
+    "id": "word-95",
+    "category": "bible",
+    "word": "VINE",
+    "clue": "Jesus is the true one",
+    "source": "John 15:1"
+  },
+  {
+    "id": "word-96",
+    "category": "bible",
+    "word": "THORNS",
+    "clue": "The soldiers twisted a crown of these",
+    "source": "John 19:2"
+  },
+  {
+    "id": "word-97",
+    "category": "bible",
+    "word": "PILATE",
+    "clue": "He asked, “What is truth?”",
+    "source": "John 18:38"
+  },
+  {
+    "id": "word-98",
+    "category": "bible",
+    "word": "STONE",
+    "clue": "It was rolled away from the tomb",
+    "source": "Luke 24:2"
+  },
+  {
+    "id": "word-99",
+    "category": "bible",
+    "word": "RISEN",
+    "clue": "“He isn’t here, but is ___”",
+    "source": "Luke 24:6"
+  },
+  {
+    "id": "word-100",
+    "category": "bible",
+    "word": "THOMAS",
+    "clue": "He needed to see the wounds",
+    "source": "John 20:24"
+  },
+  {
+    "id": "word-101",
+    "category": "bible",
+    "word": "WIND",
+    "clue": "The sound that filled the house at Pentecost",
+    "source": "Acts 2:2"
+  },
+  {
+    "id": "word-102",
+    "category": "bible",
+    "word": "SPIRIT",
+    "clue": "The Holy ___ filled the apostles",
+    "source": "Acts 2:4"
+  },
+  {
+    "id": "word-103",
+    "category": "bible",
+    "word": "STEPHEN",
+    "clue": "The first martyr",
+    "source": "Acts 7:59"
+  },
+  {
+    "id": "word-104",
+    "category": "bible",
+    "word": "CANDACE",
+    "clue": "The queen of the Ethiopians",
+    "source": "Acts 8:27"
+  },
+  {
+    "id": "word-105",
+    "category": "bible",
+    "word": "ANTIOCH",
+    "clue": "Where disciples were first called Christians",
+    "source": "Acts 11:26"
+  },
+  {
+    "id": "word-106",
+    "category": "bible",
+    "word": "LYDIA",
+    "clue": "A seller of purple",
+    "source": "Acts 16:14"
+  },
+  {
+    "id": "word-107",
+    "category": "bible",
+    "word": "SILAS",
+    "clue": "He sang in prison with Paul",
+    "source": "Acts 16:25"
+  },
+  {
+    "id": "word-108",
+    "category": "bible",
+    "word": "CORINTH",
+    "clue": "Paul wrote two letters to this city",
+    "source": "Acts 18:1; 1 Corinthians 1:2"
+  },
+  {
+    "id": "word-109",
+    "category": "bible",
+    "word": "EPHESUS",
+    "clue": "One of the seven churches of Revelation",
+    "source": "Revelation 2:1"
+  },
+  {
+    "id": "word-110",
+    "category": "bible",
+    "word": "MALTA",
+    "clue": "The island of Paul’s shipwreck",
+    "source": "Acts 28:1"
+  },
+  {
+    "id": "word-111",
+    "category": "bible",
+    "word": "ROME",
+    "clue": "Paul wrote to the believers there",
+    "source": "Romans 1:7"
+  },
+  {
+    "id": "word-112",
+    "category": "bible",
+    "word": "HOPE",
+    "clue": "Faith, ___ and love remain",
+    "source": "1 Corinthians 13:13"
+  },
+  {
+    "id": "word-113",
+    "category": "bible",
+    "word": "GRACE",
+    "clue": "“By ___ you have been saved”",
+    "source": "Ephesians 2:8"
+  },
+  {
+    "id": "word-114",
+    "category": "bible",
+    "word": "SHIELD",
+    "clue": "The piece of armor that stands for faith",
+    "source": "Ephesians 6:16"
+  },
+  {
+    "id": "word-115",
+    "category": "bible",
+    "word": "HELMET",
+    "clue": "The piece of armor that stands for salvation",
+    "source": "Ephesians 6:17"
+  },
+  {
+    "id": "word-116",
+    "category": "bible",
+    "word": "PEACE",
+    "clue": "God’s gift that passes understanding",
+    "source": "Philippians 4:7"
+  },
+  {
+    "id": "word-117",
+    "category": "bible",
+    "word": "TIMOTHY",
+    "clue": "Paul called him a true child in faith",
+    "source": "1 Timothy 1:2"
+  },
+  {
+    "id": "word-118",
+    "category": "bible",
+    "word": "TITUS",
+    "clue": "Paul left him in Crete",
+    "source": "Titus 1:4–5"
+  },
+  {
+    "id": "word-119",
+    "category": "bible",
+    "word": "FAITH",
+    "clue": "“Assurance of things hoped for”",
+    "source": "Hebrews 11:1"
+  },
+  {
+    "id": "word-120",
+    "category": "bible",
+    "word": "PATMOS",
+    "clue": "The island where John saw Revelation",
+    "source": "Revelation 1:9"
+  },
+  {
+    "id": "word-121",
+    "category": "bible",
+    "word": "CROWN",
+    "clue": "The ___ of life is promised to the faithful",
+    "source": "Revelation 2:10"
+  },
+  {
+    "id": "word-122",
+    "category": "bible",
+    "word": "OMEGA",
+    "clue": "The last letter, paired with Alpha",
+    "source": "Revelation 22:13"
+  },
+  {
+    "id": "word-123",
+    "category": "traditions",
+    "word": "AGPEYA",
+    "clue": "The Coptic book of the hours of prayer",
+    "source": "Coptic Book of Hours (Agpeya)"
+  },
+  {
+    "id": "word-124",
+    "category": "traditions",
+    "word": "HAIKAL",
+    "clue": "The sanctuary of a Coptic church",
+    "source": "Coptic church architecture: haikal (sanctuary)"
+  },
+  {
+    "id": "word-125",
+    "category": "traditions",
+    "word": "QORBAN",
+    "clue": "The bread of the Eucharist",
+    "source": "Coptic liturgical tradition: qorban (offering)"
+  },
+  {
+    "id": "word-126",
+    "category": "traditions",
+    "word": "TASBEHA",
+    "clue": "The Midnight Praises",
+    "source": "Coptic Psalmody (Tasbeha)"
+  },
+  {
+    "id": "word-127",
+    "category": "feasts",
+    "word": "KIAHK",
+    "clue": "The Coptic month of the Nativity",
+    "source": "Coptic calendar: 4th month, Kiahk"
+  },
+  {
+    "id": "word-128",
+    "category": "feasts",
+    "word": "NAYROUZ",
+    "clue": "The Coptic New Year",
+    "source": "Coptic calendar: Nayrouz on 1 Thout"
+  },
+  {
+    "id": "word-129",
+    "category": "saints",
+    "word": "SCETIS",
+    "clue": "The desert of St. Macarius",
+    "source": "Palladius, Lausiac History 17; Wadi el-Natrun (Scetis)"
+  },
+  {
+    "id": "word-130",
+    "category": "symbols",
+    "word": "ICHTHYS",
+    "clue": "Greek for fish, an early Christian symbol",
+    "source": "Tertullian, On Baptism 1; early Christian ichthys acrostic"
+  }
+]

@@ -1,0 +1,495 @@
+[
+  {
+    "id": "event-1",
+    "order": 1,
+    "category": "bible",
+    "text": "God creates the heavens and the earth",
+    "source": "Genesis 1:1–31"
+  },
+  {
+    "id": "event-2",
+    "order": 2,
+    "category": "bible",
+    "text": "Cain and Abel bring their offerings",
+    "source": "Genesis 4:1–8"
+  },
+  {
+    "id": "event-3",
+    "order": 3,
+    "category": "bible",
+    "text": "Noah builds the ark",
+    "source": "Genesis 6:13–22"
+  },
+  {
+    "id": "event-4",
+    "order": 4,
+    "category": "bible",
+    "text": "People build the tower of Babel",
+    "source": "Genesis 11:1–9"
+  },
+  {
+    "id": "event-5",
+    "order": 5,
+    "category": "bible",
+    "text": "God calls Abram to a new land",
+    "source": "Genesis 12:1–5"
+  },
+  {
+    "id": "event-6",
+    "order": 6,
+    "category": "bible",
+    "text": "Isaac is born to Abraham and Sarah",
+    "source": "Genesis 21:1–7"
+  },
+  {
+    "id": "event-7",
+    "order": 7,
+    "category": "bible",
+    "text": "Jacob dreams of a ladder to heaven",
+    "source": "Genesis 28:10–17"
+  },
+  {
+    "id": "event-8",
+    "order": 8,
+    "category": "bible",
+    "text": "Joseph is sold by his brothers",
+    "source": "Genesis 37:23–28"
+  },
+  {
+    "id": "event-9",
+    "order": 9,
+    "category": "bible",
+    "text": "Joseph is put in charge of Egypt",
+    "source": "Genesis 41:39–43"
+  },
+  {
+    "id": "event-10",
+    "order": 10,
+    "category": "bible",
+    "text": "Jacob’s whole family moves to Egypt",
+    "source": "Genesis 46:1–7"
+  },
+  {
+    "id": "event-11",
+    "order": 11,
+    "category": "bible",
+    "text": "Baby Moses is found in the river",
+    "source": "Exodus 2:1–10"
+  },
+  {
+    "id": "event-12",
+    "order": 12,
+    "category": "bible",
+    "text": "Moses sees the burning bush",
+    "source": "Exodus 3:1–6"
+  },
+  {
+    "id": "event-13",
+    "order": 13,
+    "category": "bible",
+    "text": "Israel keeps the first Passover",
+    "source": "Exodus 12:21–28"
+  },
+  {
+    "id": "event-14",
+    "order": 14,
+    "category": "bible",
+    "text": "Israel crosses the Red Sea",
+    "source": "Exodus 14:21–31"
+  },
+  {
+    "id": "event-15",
+    "order": 15,
+    "category": "bible",
+    "text": "God gives the Ten Commandments",
+    "source": "Exodus 20:1–17"
+  },
+  {
+    "id": "event-16",
+    "order": 16,
+    "category": "bible",
+    "text": "Twelve spies explore Canaan",
+    "source": "Numbers 13:1–25"
+  },
+  {
+    "id": "event-17",
+    "order": 17,
+    "category": "bible",
+    "text": "Israel crosses the Jordan",
+    "source": "Joshua 3:14–17"
+  },
+  {
+    "id": "event-18",
+    "order": 18,
+    "category": "bible",
+    "text": "The walls of Jericho fall",
+    "source": "Joshua 6:15–20"
+  },
+  {
+    "id": "event-19",
+    "order": 19,
+    "category": "bible",
+    "text": "Gideon wins with only 300 men",
+    "source": "Judges 7:1–22"
+  },
+  {
+    "id": "event-20",
+    "order": 20,
+    "category": "bible",
+    "text": "God calls the boy Samuel at night",
+    "source": "1 Samuel 3:1–10"
+  },
+  {
+    "id": "event-21",
+    "order": 21,
+    "category": "bible",
+    "text": "Saul is anointed king",
+    "source": "1 Samuel 10:1"
+  },
+  {
+    "id": "event-22",
+    "order": 22,
+    "category": "bible",
+    "text": "Samuel anoints young David",
+    "source": "1 Samuel 16:11–13"
+  },
+  {
+    "id": "event-23",
+    "order": 23,
+    "category": "bible",
+    "text": "David defeats Goliath",
+    "source": "1 Samuel 17:45–50"
+  },
+  {
+    "id": "event-24",
+    "order": 24,
+    "category": "bible",
+    "text": "David brings the ark to Jerusalem",
+    "source": "2 Samuel 6:12–15"
+  },
+  {
+    "id": "event-25",
+    "order": 25,
+    "category": "bible",
+    "text": "Solomon builds the Temple",
+    "source": "1 Kings 6:1, 37–38"
+  },
+  {
+    "id": "event-26",
+    "order": 26,
+    "category": "bible",
+    "text": "Israel splits into two kingdoms",
+    "source": "1 Kings 12:16–20"
+  },
+  {
+    "id": "event-27",
+    "order": 27,
+    "category": "bible",
+    "text": "Elijah prays on Mount Carmel",
+    "source": "1 Kings 18:36–39"
+  },
+  {
+    "id": "event-28",
+    "order": 28,
+    "category": "bible",
+    "text": "Elijah is taken up to heaven",
+    "source": "2 Kings 2:11"
+  },
+  {
+    "id": "event-29",
+    "order": 29,
+    "category": "bible",
+    "text": "Naaman is healed in the Jordan",
+    "source": "2 Kings 5:9–14"
+  },
+  {
+    "id": "event-30",
+    "order": 30,
+    "category": "bible",
+    "text": "Assyria captures Samaria",
+    "source": "2 Kings 17:5–6"
+  },
+  {
+    "id": "event-31",
+    "order": 31,
+    "category": "bible",
+    "text": "King Josiah hears the Book of the Law",
+    "source": "2 Kings 22:8–13"
+  },
+  {
+    "id": "event-32",
+    "order": 32,
+    "category": "bible",
+    "text": "Babylon burns Solomon’s Temple",
+    "source": "2 Kings 25:8–10"
+  },
+  {
+    "id": "event-33",
+    "order": 33,
+    "category": "bible",
+    "text": "King Cyrus lets the exiles go home",
+    "source": "Ezra 1:1–4"
+  },
+  {
+    "id": "event-34",
+    "order": 34,
+    "category": "bible",
+    "text": "The second Temple is finished",
+    "source": "Ezra 6:14–16"
+  },
+  {
+    "id": "event-35",
+    "order": 35,
+    "category": "bible",
+    "text": "Nehemiah finishes Jerusalem’s wall",
+    "source": "Nehemiah 6:15"
+  },
+  {
+    "id": "event-36",
+    "order": 36,
+    "category": "bible",
+    "text": "Gabriel tells Zacharias he will have a son",
+    "source": "Luke 1:11–20"
+  },
+  {
+    "id": "event-37",
+    "order": 37,
+    "category": "bible",
+    "text": "Gabriel brings the good news to Mary",
+    "source": "Luke 1:26–38"
+  },
+  {
+    "id": "event-38",
+    "order": 38,
+    "category": "bible",
+    "text": "John the Baptist is born",
+    "source": "Luke 1:57–66"
+  },
+  {
+    "id": "event-39",
+    "order": 39,
+    "category": "bible",
+    "text": "Jesus is born in Bethlehem",
+    "source": "Luke 2:1–7"
+  },
+  {
+    "id": "event-40",
+    "order": 40,
+    "category": "bible",
+    "text": "The Holy Family flees to Egypt",
+    "source": "Matthew 2:13–15"
+  },
+  {
+    "id": "event-41",
+    "order": 41,
+    "category": "bible",
+    "text": "Jesus, aged twelve, stays behind in the Temple",
+    "source": "Luke 2:41–50"
+  },
+  {
+    "id": "event-42",
+    "order": 42,
+    "category": "bible",
+    "text": "John baptizes Jesus in the Jordan",
+    "source": "Matthew 3:13–17"
+  },
+  {
+    "id": "event-43",
+    "order": 43,
+    "category": "bible",
+    "text": "Jesus turns water into wine at Cana",
+    "source": "John 2:1–11"
+  },
+  {
+    "id": "event-44",
+    "order": 44,
+    "category": "bible",
+    "text": "Jesus feeds the five thousand",
+    "source": "John 6:1–14"
+  },
+  {
+    "id": "event-45",
+    "order": 45,
+    "category": "bible",
+    "text": "Jesus is transfigured on the mountain",
+    "source": "Matthew 17:1–8"
+  },
+  {
+    "id": "event-46",
+    "order": 46,
+    "category": "bible",
+    "text": "Jesus raises Lazarus",
+    "source": "John 11:38–44"
+  },
+  {
+    "id": "event-47",
+    "order": 47,
+    "category": "bible",
+    "text": "Jesus rides into Jerusalem on a donkey",
+    "source": "John 12:12–15"
+  },
+  {
+    "id": "event-48",
+    "order": 48,
+    "category": "bible",
+    "text": "Jesus shares the Last Supper",
+    "source": "Luke 22:14–20"
+  },
+  {
+    "id": "event-49",
+    "order": 49,
+    "category": "bible",
+    "text": "Jesus prays in Gethsemane",
+    "source": "Matthew 26:36–46"
+  },
+  {
+    "id": "event-50",
+    "order": 50,
+    "category": "bible",
+    "text": "Jesus is crucified",
+    "source": "Luke 23:33–46"
+  },
+  {
+    "id": "event-51",
+    "order": 51,
+    "category": "bible",
+    "text": "Jesus rises from the dead",
+    "source": "Matthew 28:1–7"
+  },
+  {
+    "id": "event-52",
+    "order": 52,
+    "category": "bible",
+    "text": "Thomas sees the risen Lord",
+    "source": "John 20:26–29"
+  },
+  {
+    "id": "event-53",
+    "order": 53,
+    "category": "bible",
+    "text": "Jesus ascends into heaven",
+    "source": "Acts 1:9–11"
+  },
+  {
+    "id": "event-54",
+    "order": 54,
+    "category": "bible",
+    "text": "The Holy Spirit comes at Pentecost",
+    "source": "Acts 2:1–4"
+  },
+  {
+    "id": "event-55",
+    "order": 55,
+    "category": "bible",
+    "text": "Stephen becomes the first martyr",
+    "source": "Acts 7:54–60"
+  },
+  {
+    "id": "event-56",
+    "order": 56,
+    "category": "bible",
+    "text": "Saul meets Jesus on the Damascus road",
+    "source": "Acts 9:1–9"
+  },
+  {
+    "id": "event-57",
+    "order": 57,
+    "category": "bible",
+    "text": "Peter baptizes Cornelius",
+    "source": "Acts 10:44–48"
+  },
+  {
+    "id": "event-58",
+    "order": 58,
+    "category": "bible",
+    "text": "The apostles hold a council in Jerusalem",
+    "source": "Acts 15:6–29"
+  },
+  {
+    "id": "event-59",
+    "order": 59,
+    "category": "bible",
+    "text": "Paul is shipwrecked at Malta",
+    "source": "Acts 27:39–28:1"
+  },
+  {
+    "id": "event-60",
+    "order": 60,
+    "category": "history",
+    "text": "Diocletian’s reign begins, year 1 of the Coptic calendar",
+    "when": "AD 284",
+    "source": "Coptic Era of the Martyrs, counted from AD 284"
+  },
+  {
+    "id": "event-61",
+    "order": 61,
+    "category": "history",
+    "text": "The Edict of Milan lets Christians worship freely",
+    "when": "AD 313",
+    "source": "Eusebius, Church History 10.5; Lactantius, On the Deaths of the Persecutors 48"
+  },
+  {
+    "id": "event-62",
+    "order": 62,
+    "category": "history",
+    "text": "The Council of Nicaea meets",
+    "when": "AD 325",
+    "source": "Council of Nicaea (AD 325)"
+  },
+  {
+    "id": "event-63",
+    "order": 63,
+    "category": "history",
+    "text": "St. Anthony the Great departs this life",
+    "when": "AD 356",
+    "source": "St. Jerome, Chronicle (year 356); St. Athanasius, Life of Anthony 89–92"
+  },
+  {
+    "id": "event-64",
+    "order": 64,
+    "category": "history",
+    "text": "The Council of Constantinople meets",
+    "when": "AD 381",
+    "source": "Council of Constantinople (AD 381)"
+  },
+  {
+    "id": "event-65",
+    "order": 65,
+    "category": "history",
+    "text": "The Council of Ephesus meets",
+    "when": "AD 431",
+    "source": "Council of Ephesus (AD 431)"
+  },
+  {
+    "id": "event-66",
+    "order": 66,
+    "category": "history",
+    "text": "The Council of Chalcedon meets",
+    "when": "AD 451",
+    "source": "Council of Chalcedon (AD 451)"
+  },
+  {
+    "id": "event-67",
+    "order": 67,
+    "category": "history",
+    "text": "Pope Kyrillos VI becomes pope",
+    "when": "1959",
+    "source": "Coptic Orthodox Church: 116th Pope of Alexandria, enthroned 10 May 1959"
+  },
+  {
+    "id": "event-68",
+    "order": 68,
+    "category": "history",
+    "text": "Pope Shenouda III becomes pope",
+    "when": "1971",
+    "source": "Coptic Orthodox Church: 117th Pope of Alexandria, enthroned 14 November 1971"
+  },
+  {
+    "id": "event-69",
+    "order": 69,
+    "category": "history",
+    "text": "Pope Tawadros II becomes pope",
+    "when": "2012",
+    "source": "Coptic Orthodox Church: 118th Pope of Alexandria, enthroned 18 November 2012"
+  }
+]
